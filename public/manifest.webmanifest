@@ -1,0 +1,16 @@
+{
+  "name": "Ruta Salvaje — Colombia",
+  "short_name": "Ruta Salvaje",
+  "description": "Field journal for a 24-day Colombia expedition: itinerary, maps, trails, budget.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070d0b",
+  "theme_color": "#0b1512",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

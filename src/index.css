@@ -1,0 +1,290 @@
+@import 'tailwindcss';
+@import 'maplibre-gl/dist/maplibre-gl.css';
+
+/* ═══════════════════════════════════════════════════════════════
+   RUTA SALVAJE — design tokens
+   Aesthetic: botanical expedition journal × modern cartography.
+   Deep jungle ink, oxidised brass, terracotta clay, bone paper.
+   ═══════════════════════════════════════════════════════════════ */
+
+@theme {
+  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+  --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* surfaces — jungle ink */
+  --color-ink-900: #070d0b;
+  --color-ink-800: #0b1512;
+  --color-ink-700: #101f1a;
+  --color-ink-600: #162a23;
+  --color-ink-500: #1e372e;
+  --color-ink-400: #2a4a3e;
+
+  /* paper */
+  --color-bone-100: #f6f1e4;
+  --color-bone-200: #e7dfcd;
+  --color-bone-300: #c9c0ab;
+  --color-bone-400: #9aa198;
+
+  /* accents */
+  --color-brass: #d9a13c;
+  --color-brass-soft: #f0c877;
+  --color-clay: #cf5f36;
+  --color-jade: #38a37f;
+  --color-lagoon: #3ba9c4;
+  --color-orchid: #a67cc9;
+  --color-rose: #d2607f;
+  --color-slate: #7c8f92;
+
+  --radius-card: 18px;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    --safe-t: env(safe-area-inset-top, 0px);
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-ink-900);
+    color: var(--color-bone-100);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-variation-settings: 'SOFT' 40, 'WONK' 1;
+    letter-spacing: -0.015em;
+    line-height: 1.05;
+    margin: 0;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  ::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+}
+
+/* ── atmosphere ─────────────────────────────────────────────── */
+
+/* fine film grain, sits above everything, never intercepts touch */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain-drift 8s steps(6) infinite;
+}
+
+@keyframes grain-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-3%, 2%);
+  }
+  40% {
+    transform: translate(2%, -3%);
+  }
+  60% {
+    transform: translate(-2%, -2%);
+  }
+  80% {
+    transform: translate(3%, 1%);
+  }
+}
+
+/* topographic contour wash for headers / empty space */
+.topo {
+  background-image: radial-gradient(
+      ellipse 120% 80% at 15% -10%,
+      rgb(56 163 127 / 0.16),
+      transparent 60%
+    ),
+    radial-gradient(ellipse 90% 70% at 100% 0%, rgb(217 161 60 / 0.12), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%23e7dfcd' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M-20 60C40 20 90 90 160 70s110-60 190-20'/%3E%3Cpath d='M-20 95C40 55 90 125 160 105s110-60 190-20'/%3E%3Cpath d='M-20 130C40 90 90 160 160 140s110-60 190-20'/%3E%3Cpath d='M-20 170C50 135 95 195 165 178s105-50 185-14'/%3E%3Cpath d='M-20 212C50 177 95 237 165 220s105-50 185-14'/%3E%3Cpath d='M-20 258C50 223 95 283 165 266s105-50 185-14'/%3E%3Cpath d='M-20 304C50 269 95 329 165 312s105-50 185-14'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* hairline card, journal-ish */
+.card {
+  background: linear-gradient(168deg, rgb(30 55 46 / 0.75), rgb(11 21 18 / 0.9));
+  border: 1px solid rgb(231 223 205 / 0.09);
+  border-radius: var(--radius-card);
+  box-shadow:
+    0 1px 0 rgb(246 241 228 / 0.05) inset,
+    0 18px 40px -24px rgb(0 0 0 / 0.9);
+}
+
+.hairline {
+  border-color: rgb(231 223 205 / 0.1);
+}
+
+/* stitched divider like a journal seam */
+.seam {
+  height: 1px;
+  background-image: linear-gradient(
+    to right,
+    transparent,
+    rgb(231 223 205 / 0.22) 12%,
+    rgb(231 223 205 / 0.22) 88%,
+    transparent
+  );
+  mask-image: repeating-linear-gradient(to right, #000 0 7px, transparent 7px 12px);
+}
+
+.tabnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* eyebrow label */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: var(--color-bone-400);
+}
+
+/* ── motion ─────────────────────────────────────────────────── */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: var(--len, 1000);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ── maplibre overrides ─────────────────────────────────────── */
+
+.maplibregl-map {
+  font: inherit;
+  background: var(--color-ink-900);
+}
+
+.maplibregl-ctrl-attrib,
+.maplibregl-ctrl-attrib a {
+  background: rgb(7 13 11 / 0.6) !important;
+  color: var(--color-bone-400) !important;
+  font-size: 9px !important;
+  font-family: var(--font-mono);
+}
+
+.maplibregl-ctrl-attrib-button {
+  display: none !important;
+}
+
+.maplibregl-ctrl-group {
+  background: rgb(11 21 18 / 0.82) !important;
+  border: 1px solid rgb(231 223 205 / 0.12) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+}
+
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid rgb(231 223 205 / 0.1) !important;
+}
+
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(1) sepia(0.3) saturate(0.4) brightness(1.1);
+}
+
+.maplibregl-popup-content {
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.maplibregl-popup-tip {
+  display: none !important;
+}
+
+/* custom marker base */
+.pin {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  will-change: transform;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pin:hover {
+  transform: scale(1.14);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
