@@ -1,16 +1,21 @@
 import { useMemo, useState } from 'react'
-import MapCanvas from '../components/MapCanvas'
+import type { MapMarker } from '../components/MapCanvas'
 import { BaseMapSwitch } from '../components/MapControls'
+import Photo from '../components/Photo'
+import QuickEdit from '../components/QuickEdit'
 import { Page, TopBar } from '../components/Shell'
+import { MapSlot, TopSlot } from '../components/Stage'
 import { Btn, Card, Chip, Empty, Eyebrow, Rule, StatusDot } from '../components/ui'
 import { AREA_MAP } from '../data/areas'
 import { catColor, catGlyph, catLabel } from '../data/categories'
 import { DAYS } from '../data/itinerary'
 import { PLACE_MAP } from '../data/places'
 import { ROUTE_MAP } from '../data/routes'
-import type { Place } from '../data/types'
+import type { ItineraryItem, Place } from '../data/types'
 import { fmtDay, hrs, usd } from '../lib/format'
+import { placeKeys, trailKeys } from '../lib/photos'
 import { back, navigate } from '../lib/router'
+import { useMapScene, vh } from '../store/useMap'
 import { useTrip } from '../store/useTrip'
 
 export default function PlaceView({ id }: { id?: string }) {
@@ -18,7 +23,9 @@ export default function PlaceView({ id }: { id?: string }) {
   if (!place) {
     return (
       <>
-        <TopBar title="Unknown place" onBack={back} />
+        <TopSlot>
+          <TopBar title="Unknown place" onBack={back} />
+        </TopSlot>
         <Page>
           <Empty>No place with that id.</Empty>
         </Page>
@@ -31,67 +38,87 @@ export default function PlaceView({ id }: { id?: string }) {
 function PlaceInner({ place }: { place: Place }) {
   const startDate = useTrip((s) => s.startDate)
   const items = useTrip((s) => s.items)
-  const { cycleStatus, addItem, removeItem } = useTrip()
+  const cycleStatus = useTrip((s) => s.cycleStatus)
+  const addItem = useTrip((s) => s.addItem)
   const [adding, setAdding] = useState(false)
+  const [editing, setEditing] = useState<ItineraryItem | null>(null)
 
   const area = AREA_MAP[place.areaId]
   const c = catColor(place.category)
   const route = place.routeId ? ROUTE_MAP[place.routeId] : undefined
-  const mine = useMemo(() => items.filter((i) => i.placeId === place.id).sort((a, b) => a.day - b.day), [items, place.id])
-
-  const fitCoords = useMemo<[number, number][]>(
-    () => (route ? route.coords : [place.at]),
-    [route, place.at],
+  const mine = useMemo(
+    () => items.filter((i) => i.placeId === place.id).sort((a, b) => a.day - b.day),
+    [items, place.id],
   )
+
+  const markers = useMemo<MapMarker[]>(
+    () => [
+      {
+        id: place.id,
+        at: place.at,
+        color: c,
+        glyph: catGlyph(place.category),
+        rank: 2,
+        pulse: true,
+        label: place.name,
+      },
+      ...(route?.highlights ?? []).map((h, i) => ({
+        id: `${route!.id}-h${i}`,
+        at: h.at,
+        color: '#f0c877',
+        glyph: '·',
+        rank: 0 as const,
+        label: h.name,
+      })),
+    ],
+    [place, c, route],
+  )
+
+  useMapScene({
+    height: vh(0.34, 240, 420),
+    fit: route ? route.coords : [place.at],
+    padding: { top: 56, bottom: 44, left: 44, right: 44 },
+    routes: route ? [route] : [],
+    markers,
+  })
 
   const gmaps = `https://www.google.com/maps/search/?api=1&query=${place.at[1]},${place.at[0]}`
   const osm = `https://www.openstreetmap.org/?mlat=${place.at[1]}&mlon=${place.at[0]}#map=15/${place.at[1]}/${place.at[0]}`
 
   return (
     <>
-      <TopBar title={place.name} sub={`${catLabel(place.category)} · ${area?.name ?? place.areaId}`} onBack={back} accent={c} />
-
-      <div className="relative">
-        <MapCanvas
-          className="h-[34vh] min-h-[220px] w-full"
-          fit={fitCoords}
-          fitPadding={{ top: 56, bottom: 40, left: 40, right: 40 }}
-          routes={route ? [route] : []}
-          markers={[
-            {
-              id: place.id,
-              at: place.at,
-              color: c,
-              glyph: catGlyph(place.category),
-              rank: 2,
-              pulse: true,
-              label: place.name,
-            },
-            ...(route?.highlights ?? []).map((h) => ({
-              id: h.name,
-              at: h.at,
-              color: '#f0c877',
-              glyph: '·',
-              rank: 0 as const,
-              label: h.name,
-            })),
-          ]}
+      <TopSlot>
+        <TopBar
+          title={place.name}
+          sub={`${catLabel(place.category)} · ${area?.short ?? place.areaId}`}
+          onBack={back}
+          accent={c}
         />
-        <div className="pointer-events-none absolute inset-x-0 top-0 p-3">
+      </TopSlot>
+
+      <MapSlot>
+        <div className="pointer-events-auto absolute top-3 left-3">
           <BaseMapSwitch />
         </div>
-        <div className="pointer-events-none absolute inset-x-0 -bottom-px h-14 bg-gradient-to-t from-ink-900 to-transparent" />
-      </div>
+      </MapSlot>
 
       <Page>
-        <div className="flex flex-wrap items-center gap-1.5">
+        <Photo
+          photoKey={placeKeys(place.id, place.routeId)}
+          alt={place.name}
+          color={c}
+          glyph={catGlyph(place.category)}
+          ratio="16 / 9"
+        />
+
+        <div className="mt-4 flex flex-wrap items-center gap-1.5">
           <Chip color={c} active>
             <span className="font-mono">{catGlyph(place.category)}</span>
             {catLabel(place.category)}
           </Chip>
           {area && (
             <Chip color={area.color} active onClick={() => navigate(`/area/${area.id}`)}>
-              {area.name}
+              {area.short}
             </Chip>
           )}
           {place.hours != null && <Chip>{hrs(place.hours)}</Chip>}
@@ -109,9 +136,19 @@ function PlaceInner({ place }: { place: Place }) {
           </div>
         )}
 
-        {place.bestTime && (
+        {place.getThere && (
           <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-brass/25 bg-brass/8 px-3 py-2.5">
-            <span className="mt-[1px] font-mono text-[12px] text-brass">◷</span>
+            <span className="mt-[1px] font-mono text-[12px] text-brass">→</span>
+            <div>
+              <Eyebrow>Getting there</Eyebrow>
+              <div className="text-[13px] leading-relaxed text-bone-100">{place.getThere}</div>
+            </div>
+          </div>
+        )}
+
+        {place.bestTime && (
+          <div className="mt-2 flex items-start gap-2.5 rounded-xl border border-jade/25 bg-jade/8 px-3 py-2.5">
+            <span className="mt-[1px] font-mono text-[12px] text-jade">◷</span>
             <div>
               <Eyebrow>Best time</Eyebrow>
               <div className="text-[13px] text-bone-100">{place.bestTime}</div>
@@ -144,9 +181,18 @@ function PlaceInner({ place }: { place: Place }) {
 
         {route && (
           <>
-            <Rule label="Route" />
-            <Card accent="var(--color-jade)" onClick={() => navigate(`/route/${route.id}`)} className="p-3.5">
-              <div className="flex items-center gap-3">
+            <Rule label="Full trail detail" />
+            <Card onClick={() => navigate(`/route/${route.id}`)} className="overflow-hidden">
+              <Photo
+                photoKey={trailKeys(route.id)}
+                alt={route.name}
+                color="var(--color-jade)"
+                glyph="△"
+                ratio="16 / 7"
+                rounded=""
+                showCredit={false}
+              />
+              <div className="flex items-center gap-3 p-3.5">
                 <span className="font-mono text-[15px] text-jade">△</span>
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-[14px] text-bone-100">{route.name}</div>
@@ -156,6 +202,7 @@ function PlaceInner({ place }: { place: Place }) {
                       route.ascentM && `+${route.ascentM} m`,
                       route.hours && hrs(route.hours),
                       route.difficulty,
+                      route.feeUsd ? usd(route.feeUsd) : 'free',
                     ]
                       .filter(Boolean)
                       .join(' · ')}
@@ -176,11 +223,7 @@ function PlaceInner({ place }: { place: Place }) {
             return (
               <Card key={it.id} className="p-3">
                 <div className="flex items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => navigate(`/day/${it.day}`)}
-                    className="min-w-0 flex-1 text-left"
-                  >
+                  <button type="button" onClick={() => navigate(`/day/${it.day}`)} className="min-w-0 flex-1 text-left">
                     <div className="eyebrow">
                       Day {it.day} · {f.wd} {f.dd} {f.mo} {it.start ? `· ${it.start}` : ''}
                     </div>
@@ -189,11 +232,10 @@ function PlaceInner({ place }: { place: Place }) {
                   <StatusDot status={it.status} onClick={() => cycleStatus(it.id)} />
                   <button
                     type="button"
-                    onClick={() => removeItem(it.id)}
-                    className="font-mono text-[13px] text-bone-400 transition active:scale-90"
-                    aria-label="Remove"
+                    onClick={() => setEditing(it)}
+                    className="rounded-lg border border-bone-100/12 px-2.5 py-1.5 font-mono text-[10.5px] text-bone-200 transition active:scale-95"
                   >
-                    ✕
+                    edit
                   </button>
                 </div>
               </Card>
@@ -208,7 +250,7 @@ function PlaceInner({ place }: { place: Place }) {
         ) : (
           <Card className="mt-3 p-3">
             <Eyebrow>Pick a day</Eyebrow>
-            <div className="mt-2 grid grid-cols-6 gap-1.5">
+            <div className="mt-2 grid grid-cols-7 gap-1.5">
               {DAYS.map((d) => (
                 <button
                   key={d.day}
@@ -217,7 +259,7 @@ function PlaceInner({ place }: { place: Place }) {
                     addItem(place.id, d.day)
                     setAdding(false)
                   }}
-                  className="tabnum rounded-lg border border-bone-100/12 py-2 font-display text-[15px] text-bone-100 transition active:scale-90"
+                  className="tabnum rounded-lg border border-bone-100/12 py-2 font-display text-[14px] text-bone-100 transition active:scale-90"
                   style={{ background: `${AREA_MAP[d.areaId]?.color ?? '#888'}1f` }}
                 >
                   {d.day}
@@ -253,6 +295,8 @@ function PlaceInner({ place }: { place: Place }) {
           {place.at[1].toFixed(4)}° N · {Math.abs(place.at[0]).toFixed(4)}° W
         </div>
       </Page>
+
+      {editing && <QuickEdit item={editing} onClose={() => setEditing(null)} />}
     </>
   )
 }

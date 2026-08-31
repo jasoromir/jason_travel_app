@@ -1,15 +1,23 @@
 import { useMemo, useState } from 'react'
 import ElevationProfile from '../components/ElevationProfile'
-import MapCanvas, { type MapMarker } from '../components/MapCanvas'
+import type { MapMarker } from '../components/MapCanvas'
 import { BaseMapSwitch } from '../components/MapControls'
+import Photo from '../components/Photo'
 import { Page, TopBar } from '../components/Shell'
+import { MapSlot, TopSlot } from '../components/Stage'
+import { ConnectionCard } from '../components/Transport'
 import { Card, Chip, Empty, Eyebrow, Rule } from '../components/ui'
+import { AREA_MAP } from '../data/areas'
 import { DAYS } from '../data/itinerary'
 import { PLACES } from '../data/places'
 import { ROUTE_MAP } from '../data/routes'
+import { CONNECTION_MAP } from '../data/transport'
 import type { RoutePath } from '../data/types'
-import { hrs, km } from '../lib/format'
+import { hrs, km, usd } from '../lib/format'
+import { highlightPhoto, trailKeys } from '../lib/photos'
 import { back, navigate } from '../lib/router'
+import { useMapScene, vh } from '../store/useMap'
+import { useTrip } from '../store/useTrip'
 
 const DIFF_COLOR: Record<string, string> = {
   easy: '#7fc5a8',
@@ -24,6 +32,7 @@ const KIND_LABEL: Record<RoutePath['kind'], string> = {
   flight: 'Flight',
   boat: 'Boat',
   leader: 'Marker',
+  daypath: 'Day order',
 }
 
 export default function RouteView({ id }: { id?: string }) {
@@ -31,7 +40,9 @@ export default function RouteView({ id }: { id?: string }) {
   if (!route) {
     return (
       <>
-        <TopBar title="Unknown route" onBack={back} />
+        <TopSlot>
+          <TopBar title="Unknown route" onBack={back} />
+        </TopSlot>
         <Page>
           <Empty>No route with that id.</Empty>
         </Page>
@@ -43,59 +54,158 @@ export default function RouteView({ id }: { id?: string }) {
 
 function RouteInner({ route }: { route: RoutePath }) {
   const [sel, setSel] = useState<number | null>(null)
+  const overrides = useTrip((s) => s.photoOverrides)
   const color = route.kind === 'hike' ? (DIFF_COLOR[route.difficulty ?? 'moderate'] ?? '#38a37f') : '#d9a13c'
+  const area = route.areaId ? AREA_MAP[route.areaId] : undefined
+  const highlights = route.highlights ?? []
 
   const markers = useMemo<MapMarker[]>(() => {
-    const hl = (route.highlights ?? []).map((h, i) => ({
-      id: `${route.id}-h${i}`,
-      at: h.at,
-      color: sel === i ? '#f6f1e4' : '#f0c877',
-      glyph: String(i + 1),
-      rank: (sel === i ? 2 : 1) as 1 | 2,
-      label: h.name,
-      pulse: sel === i,
-      onClick: () => setSel(sel === i ? null : i),
-    }))
-    if (hl.length) return hl
+    if (highlights.length) {
+      return highlights.map((h, i) => ({
+        id: `${route.id}-h${i}`,
+        at: h.at,
+        color: sel === i ? '#f6f1e4' : '#f0c877',
+        glyph: String(i + 1),
+        rank: (sel === i ? 2 : 1) as 1 | 2,
+        label: h.name,
+        pulse: sel === i,
+        onClick: () => setSel(sel === i ? null : i),
+      }))
+    }
     return [
       { id: 'a', at: route.coords[0], color, glyph: '◍', rank: 1 as const },
       { id: 'b', at: route.coords[route.coords.length - 1], color, glyph: '◉', rank: 1 as const },
     ]
-  }, [route, sel, color])
+  }, [route, sel, color, highlights])
+
+  useMapScene({
+    height: vh(0.44, 280, 500),
+    fit: route.coords,
+    padding: { top: 60, bottom: 56, left: 44, right: 44 },
+    routes: [route],
+    markers,
+  })
 
   const relatedPlaces = useMemo(() => PLACES.filter((p) => p.routeId === route.id), [route.id])
   const relatedDays = useMemo(() => DAYS.filter((d) => d.routeIds?.includes(route.id)), [route.id])
+  const approaches = useMemo(
+    () => (route.approachIds ?? []).map((c) => CONNECTION_MAP[c]).filter(Boolean),
+    [route.approachIds],
+  )
+  const selected = sel != null ? highlights[sel] : undefined
 
   return (
     <>
-      <TopBar
-        title={route.name}
-        sub={`${KIND_LABEL[route.kind]}${route.difficulty ? ` · ${route.difficulty}` : ''}`}
-        onBack={back}
-        accent={color}
-      />
-
-      <div className="relative">
-        <MapCanvas
-          className="h-[48vh] min-h-[300px] w-full"
-          fit={route.coords}
-          fitPadding={{ top: 60, bottom: 60, left: 44, right: 44 }}
-          routes={[route]}
-          markers={markers}
+      <TopSlot>
+        <TopBar
+          title={route.name}
+          sub={`${KIND_LABEL[route.kind]}${route.difficulty ? ` · ${route.difficulty}` : ''}${
+            area ? ` · ${area.short}` : ''
+          }`}
+          onBack={back}
+          accent={color}
         />
-        <div className="pointer-events-none absolute inset-x-0 top-0 p-3">
+      </TopSlot>
+
+      <MapSlot>
+        <div className="pointer-events-auto absolute top-3 left-3">
           <BaseMapSwitch />
         </div>
-        <div className="pointer-events-none absolute inset-x-0 -bottom-px h-14 bg-gradient-to-t from-ink-900 to-transparent" />
-      </div>
+        {selected && (
+          <div className="pointer-events-none absolute inset-x-3 bottom-3">
+            <div className="fade-in flex items-center gap-2.5 rounded-xl border border-brass/40 bg-ink-900/85 p-2 backdrop-blur-md">
+              <div className="w-[64px] shrink-0">
+                <Photo
+                  photoKey={`hl:${route.id}:${sel}`}
+                  alt={selected.name}
+                  color="#f0c877"
+                  glyph="◈"
+                  ratio="1 / 1"
+                  rounded="rounded-lg"
+                  showCredit={false}
+                />
+              </div>
+              <div className="min-w-0">
+                <div className="eyebrow">
+                  waypoint {(sel ?? 0) + 1}
+                  {selected.km != null ? ` · km ${selected.km}` : ''}
+                </div>
+                <div className="truncate text-[13.5px] text-bone-100">{selected.name}</div>
+                <div className="line-clamp-2 text-[11px] leading-snug text-bone-300">{selected.note}</div>
+              </div>
+            </div>
+          </div>
+        )}
+      </MapSlot>
 
       <Page>
-        <div className="grid grid-cols-4 gap-2">
+        <Photo photoKey={trailKeys(route.id)} alt={route.name} color={color} glyph="△" ratio="16 / 9" />
+
+        <div className="mt-4 grid grid-cols-4 gap-2">
           <Metric label="Distance" value={km(route.distanceKm)} />
           <Metric label="Ascent" value={route.ascentM ? `+${route.ascentM} m` : '—'} color={color} />
           <Metric label="Moving" value={hrs(route.hours)} />
           <Metric label="Grade" value={route.difficulty ?? KIND_LABEL[route.kind]} color={color} />
         </div>
+
+        {(route.startName || route.endName) && (
+          <div className="mt-3 space-y-2 rounded-xl border border-bone-100/10 bg-ink-800/50 p-3">
+            {route.startName && (
+              <div className="flex gap-2.5">
+                <span
+                  className="mt-[5px] size-2 shrink-0 rounded-full"
+                  style={{ background: 'var(--color-jade)', boxShadow: '0 0 8px var(--color-jade)' }}
+                />
+                <div>
+                  <div className="eyebrow">Start</div>
+                  <div className="text-[13px] text-bone-100">{route.startName}</div>
+                </div>
+              </div>
+            )}
+            {route.endName && (
+              <div className="flex gap-2.5">
+                <span
+                  className="mt-[5px] size-2 shrink-0 rounded-full"
+                  style={{ background: 'var(--color-clay)', boxShadow: '0 0 8px var(--color-clay)' }}
+                />
+                <div>
+                  <div className="eyebrow">{route.loop ? 'Finish (loop)' : 'Finish'}</div>
+                  <div className="text-[13px] text-bone-100">{route.endName}</div>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* fee + the honest way to pay less */}
+        {(route.fee || route.freeTrick) && (
+          <>
+            <Rule label="What it costs" />
+            <div className="grid gap-2.5">
+              <Card className="p-3.5" accent={route.feeUsd ? 'var(--color-clay)' : 'var(--color-jade)'}>
+                <div className="flex items-baseline justify-between gap-3">
+                  <Eyebrow>Entry, for two</Eyebrow>
+                  <span
+                    className="tabnum font-display text-[20px]"
+                    style={{ color: route.feeUsd ? 'var(--color-clay)' : 'var(--color-jade)' }}
+                  >
+                    {route.feeUsd ? usd(route.feeUsd) : 'free'}
+                  </span>
+                </div>
+                {route.fee && <p className="mt-1.5 text-[12.5px] leading-relaxed text-bone-300">{route.fee}</p>}
+              </Card>
+              {route.freeTrick && (
+                <Card className="border-jade/30 bg-jade/6 p-3.5">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[12px] text-jade">✦</span>
+                    <Eyebrow>How to pay less</Eyebrow>
+                  </div>
+                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-bone-200">{route.freeTrick}</p>
+                </Card>
+              )}
+            </div>
+          </>
+        )}
 
         {route.profile && route.profile.length > 2 && (
           <>
@@ -109,52 +219,139 @@ function RouteInner({ route }: { route: RoutePath }) {
           </>
         )}
 
+        {/* getting there */}
+        {(route.gettingThere?.length || approaches.length > 0) && (
+          <>
+            <Rule label="Getting to the start" />
+            {route.gettingThere && (
+              <ol className="space-y-2.5">
+                {route.gettingThere.map((step, i) => (
+                  <li key={step} className="flex gap-2.5">
+                    <span
+                      className="tabnum mt-[1px] grid size-[22px] shrink-0 place-items-center rounded-full font-mono text-[10px]"
+                      style={{ background: 'rgb(217 161 60 / .16)', color: 'var(--color-brass)' }}
+                    >
+                      {i + 1}
+                    </span>
+                    <span className="text-[13px] leading-relaxed text-bone-200">{step}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
+            {approaches.length > 0 && (
+              <div className="mt-3 space-y-2.5">
+                {approaches.map((c) => (
+                  <ConnectionCard key={c.id} conn={c} compact />
+                ))}
+              </div>
+            )}
+          </>
+        )}
+
+        {/* conditions */}
+        {(route.bestTime || route.shade || route.water) && (
+          <>
+            <Rule label="Conditions" />
+            <div className="space-y-2">
+              {route.bestTime && <Fact glyph="◷" label="Best time" text={route.bestTime} color="var(--color-brass)" />}
+              {route.shade && <Fact glyph="☂" label="Shade" text={route.shade} color="var(--color-jade)" />}
+              {route.water && <Fact glyph="≈" label="Water" text={route.water} color="var(--color-lagoon)" />}
+            </div>
+          </>
+        )}
+
+        {route.gear && route.gear.length > 0 && (
+          <>
+            <Rule label="Take" />
+            <div className="flex flex-wrap gap-1.5">
+              {route.gear.map((g) => (
+                <span
+                  key={g}
+                  className="rounded-lg border border-bone-100/12 bg-ink-800/50 px-2.5 py-1.5 text-[12px] text-bone-200"
+                >
+                  {g}
+                </span>
+              ))}
+            </div>
+          </>
+        )}
+
         {route.notes && (
           <>
             <Rule label="Notes" />
-            <div className="rounded-xl border-l-2 bg-ink-800/50 px-3.5 py-3 text-[13.5px] leading-relaxed text-bone-200" style={{ borderColor: color }}>
+            <div
+              className="rounded-xl border-l-2 bg-ink-800/50 px-3.5 py-3 text-[13.5px] leading-relaxed text-bone-200"
+              style={{ borderColor: color }}
+            >
               {route.notes}
             </div>
           </>
         )}
 
-        {route.highlights && route.highlights.length > 0 && (
+        {highlights.length > 0 && (
           <>
-            <Rule label={`${route.highlights.length} waypoints`} />
-            <div className="relative">
-              <span className="absolute top-3 bottom-3 left-[13px] w-px bg-gradient-to-b from-brass/40 via-brass/15 to-transparent" />
-              <div className="space-y-2">
-                {route.highlights.map((h, i) => (
+            <Rule label={`${highlights.length} waypoints`} />
+            <div className="space-y-2.5">
+              {highlights.map((h, i) => {
+                const on = sel === i
+                const pic = highlightPhoto(route.id, i, overrides)
+                return (
                   <button
                     key={h.name}
                     type="button"
-                    onClick={() => setSel(sel === i ? null : i)}
-                    className="flex w-full gap-3 text-left"
+                    onClick={() => setSel(on ? null : i)}
+                    className="block w-full text-left"
                   >
-                    <span
-                      className="tabnum relative z-10 mt-[2px] grid size-[27px] shrink-0 place-items-center rounded-full font-mono text-[10px] font-semibold transition"
+                    <div
+                      className="flex gap-3 overflow-hidden rounded-2xl border p-2.5 transition"
                       style={{
-                        background: sel === i ? '#f0c877' : 'var(--color-ink-700)',
-                        color: sel === i ? '#070d0b' : 'var(--color-brass-soft)',
-                        border: '1px solid rgba(240,200,119,.45)',
-                        boxShadow: sel === i ? '0 0 16px rgba(240,200,119,.55)' : 'none',
+                        borderColor: on ? 'rgba(240,200,119,.5)' : 'rgb(231 223 205 / 0.1)',
+                        background: on ? 'rgba(240,200,119,.08)' : 'rgb(11 21 18 / 0.5)',
                       }}
                     >
-                      {i + 1}
-                    </span>
-                    <span
-                      className="min-w-0 flex-1 rounded-xl px-3 py-2 transition"
-                      style={{ background: sel === i ? 'rgba(240,200,119,.08)' : 'transparent' }}
-                    >
-                      <span className="block text-[14px] leading-snug text-bone-100">{h.name}</span>
-                      <span className="mt-0.5 block text-[12px] leading-relaxed text-bone-300">{h.note}</span>
-                      <span className="tabnum mt-1 block font-mono text-[9.5px] text-bone-400/70">
-                        {h.at[1].toFixed(4)}, {h.at[0].toFixed(4)}
-                      </span>
-                    </span>
+                      <div className="w-[76px] shrink-0">
+                        {pic ? (
+                          <Photo
+                            photoKey={`hl:${route.id}:${i}`}
+                            alt={h.name}
+                            color="#f0c877"
+                            glyph={String(i + 1)}
+                            ratio="1 / 1"
+                            rounded="rounded-xl"
+                            showCredit={false}
+                          />
+                        ) : (
+                          <div
+                            className="tabnum grid aspect-square place-items-center rounded-xl font-display text-[22px]"
+                            style={{ background: 'rgba(240,200,119,.12)', color: 'var(--color-brass-soft)' }}
+                          >
+                            {i + 1}
+                          </div>
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-baseline gap-2">
+                          <span
+                            className="tabnum grid size-[19px] shrink-0 place-items-center rounded-full font-mono text-[9px]"
+                            style={{
+                              background: on ? '#f0c877' : 'rgba(240,200,119,.16)',
+                              color: on ? '#070d0b' : 'var(--color-brass-soft)',
+                            }}
+                          >
+                            {i + 1}
+                          </span>
+                          <span className="text-[14px] leading-snug text-bone-100">{h.name}</span>
+                        </div>
+                        <p className="mt-1 text-[12px] leading-relaxed text-bone-300">{h.note}</p>
+                        <div className="tabnum mt-1 font-mono text-[9.5px] text-bone-400/70">
+                          {h.km != null ? `km ${h.km} · ` : ''}
+                          {h.at[1].toFixed(4)}, {h.at[0].toFixed(4)}
+                        </div>
+                      </div>
+                    </div>
                   </button>
-                ))}
-              </div>
+                )
+              })}
             </div>
           </>
         )}
@@ -182,9 +379,27 @@ function RouteInner({ route }: { route: RoutePath }) {
           <Eyebrow>Offline</Eyebrow>
           <p className="mt-1 text-[12.5px] leading-relaxed text-bone-300">
             These traces are hand-drawn approximations for orientation. Before any of the long trails, download the
-            area in Organic Maps or Gaia and carry a paper backup — there is no signal on the Ciudad Perdida trek,
-            in Cocora above Acaime, or anywhere on Cerro Kennedy.
+            area in Organic Maps or Gaia and carry a paper backup — there is no signal on the Ciudad Perdida trek, in
+            Cocora above Acaime, or anywhere on Cerro Kennedy.
           </p>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <a
+              href={`https://www.google.com/maps/dir/?api=1&destination=${route.coords[0][1]},${route.coords[0][0]}&travelmode=driving`}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-xl border border-bone-100/12 bg-ink-800/60 px-3 py-2.5 text-center text-[12.5px] text-bone-100 transition active:scale-95"
+            >
+              Directions to start ↗
+            </a>
+            <a
+              href={`https://www.openstreetmap.org/?mlat=${route.coords[0][1]}&mlon=${route.coords[0][0]}#map=14/${route.coords[0][1]}/${route.coords[0][0]}`}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-xl border border-bone-100/12 bg-ink-800/60 px-3 py-2.5 text-center text-[12.5px] text-bone-100 transition active:scale-95"
+            >
+              OpenStreetMap ↗
+            </a>
+          </div>
         </Card>
       </Page>
     </>
@@ -196,10 +411,24 @@ function Metric({ label, value, color }: { label: string; value: string; color?:
     <div className="rounded-xl border border-bone-100/10 bg-ink-800/50 px-2.5 py-2">
       <Eyebrow>{label}</Eyebrow>
       <div
-        className="tabnum mt-0.5 truncate font-display text-[15px] capitalize"
+        className="tabnum mt-0.5 truncate font-display text-[13.5px] capitalize"
         style={{ color: color ?? 'var(--color-bone-100)' }}
       >
         {value}
+      </div>
+    </div>
+  )
+}
+
+function Fact({ glyph, label, text, color }: { glyph: string; label: string; text: string; color: string }) {
+  return (
+    <div className="flex items-start gap-2.5 rounded-xl border border-bone-100/10 bg-ink-800/40 px-3 py-2.5">
+      <span className="mt-[1px] font-mono text-[12px]" style={{ color }}>
+        {glyph}
+      </span>
+      <div className="min-w-0">
+        <Eyebrow>{label}</Eyebrow>
+        <div className="text-[12.5px] leading-relaxed text-bone-200">{text}</div>
       </div>
     </div>
   )

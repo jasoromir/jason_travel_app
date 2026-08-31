@@ -18,6 +18,12 @@ interface TripState {
   seenIntro: boolean
   checks: Record<string, boolean>
   toggleCheck: (key: string) => void
+  /** user-supplied image urls, keyed like photos.json */
+  photoOverrides: Record<string, string>
+  setPhoto: (key: string, url: string) => void
+  /** transport option picked per connection, keyed by connection id */
+  transportPicks: Record<string, number>
+  pickTransport: (connectionId: string, index: number) => void
 
   setStartDate: (iso: string) => void
   setCopPerUsd: (n: number) => void
@@ -56,8 +62,19 @@ export const useTrip = create<TripState>()(
       baseMap: 'atlas',
       seenIntro: false,
       checks: {},
+      photoOverrides: {},
+      transportPicks: {},
 
       toggleCheck: (key) => set((s) => ({ checks: { ...s.checks, [key]: !s.checks[key] } })),
+      setPhoto: (key, url) =>
+        set((s) => {
+          const next = { ...s.photoOverrides }
+          if (url.trim()) next[key] = url.trim()
+          else delete next[key]
+          return { photoOverrides: next }
+        }),
+      pickTransport: (connectionId, index) =>
+        set((s) => ({ transportPicks: { ...s.transportPicks, [connectionId]: index } })),
 
       setStartDate: (iso) => set({ startDate: iso }),
       setCopPerUsd: (n) => set({ copPerUsd: n > 0 ? n : 4100 }),
@@ -115,6 +132,14 @@ export const useTrip = create<TripState>()(
             expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
             copPerUsd: typeof parsed.copPerUsd === 'number' ? parsed.copPerUsd : get().copPerUsd,
             checks: parsed.checks && typeof parsed.checks === 'object' ? parsed.checks : get().checks,
+            photoOverrides:
+              parsed.photoOverrides && typeof parsed.photoOverrides === 'object'
+                ? parsed.photoOverrides
+                : get().photoOverrides,
+            transportPicks:
+              parsed.transportPicks && typeof parsed.transportPicks === 'object'
+                ? parsed.transportPicks
+                : get().transportPicks,
           })
           return { ok: true, message: `Loaded ${parsed.items.length} items and ${parsed.expenses?.length ?? 0} expenses.` }
         } catch (err) {
@@ -122,7 +147,21 @@ export const useTrip = create<TripState>()(
         }
       },
     }),
-    { name: 'ruta-salvaje-v1', version: 1 },
+    {
+      name: 'ruta-salvaje-v1',
+      version: 2,
+      /**
+       * v2 reversed the route (Bogotá → coffee → Antioquia → Sierra → islands)
+       * and grew from 24 to 26 days, so every stored item points at the wrong
+       * day. Reset the plan but keep the things you typed: expenses, checklists,
+       * photos and the shortlist.
+       */
+      migrate: (state, from) => {
+        const s = state as Partial<TripState>
+        if (from >= 2) return s as TripState
+        return { ...s, items: SEED_ITEMS, startDate: DEFAULT_START } as TripState
+      },
+    },
   ),
 )
 
@@ -185,6 +224,8 @@ export function exportPayload(s: TripState) {
       expenses: s.expenses,
       copPerUsd: s.copPerUsd,
       checks: s.checks,
+      photoOverrides: s.photoOverrides,
+      transportPicks: s.transportPicks,
     },
     null,
     2,

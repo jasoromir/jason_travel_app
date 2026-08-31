@@ -1,14 +1,18 @@
 import { useMemo, useState } from 'react'
-import MapCanvas, { type MapMarker } from '../components/MapCanvas'
+import type { MapMarker } from '../components/MapCanvas'
 import { BaseMapSwitch } from '../components/MapControls'
+import Photo from '../components/Photo'
 import { Page, TopBar } from '../components/Shell'
+import { MapSlot, TopSlot } from '../components/Stage'
 import { Btn, Card, Chip, Empty, Eyebrow, Meter, Rule } from '../components/ui'
 import { AREAS, AREA_MAP } from '../data/areas'
 import { catColor, catGlyph } from '../data/categories'
 import { OPTIONS } from '../data/options'
 import type { OptionIdea, RoutePath } from '../data/types'
 import { compactUsd, usd } from '../lib/format'
+import { optionKey } from '../lib/photos'
 import { navigate } from '../lib/router'
+import { useMapScene, vh } from '../store/useMap'
 import { assess, buildRoute, scoreOption, type Appetite } from '../lib/studio'
 import { useTrip } from '../store/useTrip'
 
@@ -93,49 +97,52 @@ export default function Discover() {
     [legs],
   )
 
+  useMapScene({
+    height: vh(0.38, 250, 440),
+    center: [-74.4, 5.4],
+    zoom: 4.7,
+    padding: { top: 60, bottom: 60, left: 40, right: 40 },
+    markers: tab === 'ideas' ? ideaMarkers : studioMarkers,
+    routes: tab === 'studio' && legs.length > 1 ? studioRoute : [],
+  })
+
   return (
     <>
-      <TopBar
-        title="Discover"
-        sub={`${OPTIONS.length} detours worth the days`}
-        right={
-          <div className="flex rounded-full border border-bone-100/12 bg-ink-800/70 p-[3px]">
-            {(['ideas', 'studio'] as const).map((t) => (
-              <button
-                key={t}
-                type="button"
-                onClick={() => setTab(t)}
-                className="rounded-full px-2.5 py-1 font-mono text-[9.5px] tracking-[0.12em] uppercase transition"
-                style={{
-                  background: tab === t ? 'var(--color-brass)' : 'transparent',
-                  color: tab === t ? '#070d0b' : 'var(--color-bone-400)',
-                }}
-              >
-                {t === 'studio' && shortlist.length ? `${t} ${shortlist.length}` : t}
-              </button>
-            ))}
-          </div>
-        }
-      />
-
-      <div className="relative">
-        <MapCanvas
-          className="h-[40vh] min-h-[250px] w-full"
-          center={[-74.2, 5.2]}
-          zoom={4.7}
-          markers={tab === 'ideas' ? ideaMarkers : studioMarkers}
-          routes={tab === 'studio' && legs.length > 1 ? studioRoute : []}
+      <TopSlot>
+        <TopBar
+          title="Discover"
+          sub={`${OPTIONS.length} detours worth the days`}
+          right={
+            <div className="flex rounded-full border border-bone-100/12 bg-ink-800/70 p-[3px]">
+              {(['ideas', 'studio'] as const).map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setTab(t)}
+                  className="rounded-full px-2.5 py-1 font-mono text-[9.5px] tracking-[0.12em] uppercase transition"
+                  style={{
+                    background: tab === t ? 'var(--color-brass)' : 'transparent',
+                    color: tab === t ? '#070d0b' : 'var(--color-bone-400)',
+                  }}
+                >
+                  {t === 'studio' && shortlist.length ? `${t} ${shortlist.length}` : t}
+                </button>
+              ))}
+            </div>
+          }
         />
-        <div className="pointer-events-none absolute inset-x-0 top-0 p-3">
+      </TopSlot>
+
+      <MapSlot>
+        <div className="pointer-events-auto absolute top-3 left-3">
           <BaseMapSwitch />
         </div>
-        <div className="pointer-events-none absolute inset-x-0 -bottom-px h-14 bg-gradient-to-t from-ink-900 to-transparent" />
-      </div>
+      </MapSlot>
 
       {tab === 'ideas' ? (
         <Page>
           <p className="text-[13.5px] leading-relaxed text-bone-200">
-            The 24-day plan is a spine, not a cage. Everything below is a real, well-supported alternative — tap the
+            The 26-day plan is a spine, not a cage. Everything below is a real, well-supported alternative — tap the
             star on the ones that pull at you and the Route Studio will work out where they fit, what they cost, and
             what you would have to give up.
           </p>
@@ -387,8 +394,25 @@ function IdeaCard({
   const [open, setOpen] = useState(false)
   const c = catColor(o.category)
   return (
-    <Card accent={on ? '#f0c877' : c} delay={delay} className={`p-4 pl-5 ${on ? 'border-brass/40' : ''}`}>
-      <div className="flex items-start gap-3">
+    <Card accent={on ? '#f0c877' : c} delay={delay} className={`overflow-hidden ${on ? 'border-brass/40' : ''}`}>
+      <div className="relative">
+        <Photo
+          photoKey={optionKey(o.id)}
+          alt={o.name}
+          color={c}
+          glyph={catGlyph(o.category)}
+          ratio="16 / 8"
+          rounded=""
+          className="w-full"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink-800 via-ink-800/30 to-transparent" />
+        {on && (
+          <div className="absolute top-2.5 left-2.5 rounded-full bg-brass px-2 py-[3px] font-mono text-[9px] tracking-[0.12em] text-ink-900 uppercase">
+            shortlisted
+          </div>
+        )}
+      </div>
+      <div className="flex items-start gap-3 px-4 pt-3">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <span className="font-mono text-[11px]" style={{ color: c }}>
@@ -415,14 +439,14 @@ function IdeaCard({
         </button>
       </div>
 
-      <div className="mt-3 grid grid-cols-3 gap-2">
+      <div className="mt-3 grid grid-cols-3 gap-2 px-4">
         <MicroStat label="Days" value={`${o.daysNeeded}`} />
         <MicroStat label="Cost" value={compactUsd(o.cost)} color="var(--color-clay)" />
         <MicroStat label="Fit" value={score.toFixed(1)} color="var(--color-brass)" />
       </div>
 
       {o.season && (
-        <div className="mt-3 flex items-start gap-2 rounded-lg bg-bone-100/4 px-2.5 py-2">
+        <div className="mt-3 mx-4 flex items-start gap-2 rounded-lg bg-bone-100/4 px-2.5 py-2">
           <span className="mt-[1px] font-mono text-[10px] text-brass">◷</span>
           <span className="text-[11.5px] leading-relaxed text-bone-300">{o.season}</span>
         </div>
@@ -431,14 +455,14 @@ function IdeaCard({
       <button
         type="button"
         onClick={() => setOpen((x) => !x)}
-        className="mt-3 font-mono text-[10px] tracking-[0.1em] text-bone-400 uppercase underline decoration-dotted"
+        className="mt-3 mb-4 ml-4 font-mono text-[10px] tracking-[0.1em] text-bone-400 uppercase underline decoration-dotted"
       >
         {open ? 'less' : 'why go'}
       </button>
 
       {open && (
-        <>
-          <p className="mt-2 text-[13px] leading-relaxed text-bone-200">{o.why}</p>
+        <div className="px-4 pb-4">
+          <p className="text-[13px] leading-relaxed text-bone-200">{o.why}</p>
           {o.swapHint && (
             <div className="mt-2.5 border-l-2 border-brass/50 pl-2.5 text-[12px] leading-relaxed text-bone-300 italic">
               {o.swapHint}
@@ -461,7 +485,7 @@ function IdeaCard({
               </div>
             ))}
           </div>
-        </>
+        </div>
       )}
     </Card>
   )

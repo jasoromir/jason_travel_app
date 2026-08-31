@@ -1,16 +1,24 @@
 import { useMemo, useState } from 'react'
-import MapCanvas, { type MapMarker } from '../components/MapCanvas'
+import type { MapMarker } from '../components/MapCanvas'
 import { BaseMapSwitch } from '../components/MapControls'
+import Photo, { PhotoThumb } from '../components/Photo'
+import QuickEdit from '../components/QuickEdit'
 import { Page, TopBar } from '../components/Shell'
+import { MapSlot, TopSlot } from '../components/Stage'
+import { ConnectionCard } from '../components/Transport'
 import { Card, CatChip, Chip, Empty, Rule, StatusDot } from '../components/ui'
 import { AREA_MAP } from '../data/areas'
 import { CATEGORIES, catColor, catGlyph } from '../data/categories'
 import { DAYS } from '../data/itinerary'
 import { PLACE_MAP, placesInArea } from '../data/places'
-import { ROUTE_MAP } from '../data/routes'
-import type { Area, RoutePath } from '../data/types'
+import { ROUTE_MAP, trailsInArea } from '../data/routes'
+import { connectionsForArea } from '../data/transport'
+import type { Area, ItineraryItem, RoutePath } from '../data/types'
 import { compactUsd, fmtDay, hrs, toMinutes } from '../lib/format'
+import { areaKey, placeKeys, trailKeys } from '../lib/photos'
 import { back, navigate } from '../lib/router'
+import { connectionChips, connectionRoutes, uniqueRoutes } from '../lib/scene'
+import { useMapScene, vh } from '../store/useMap'
 import { estimateFor, useTrip } from '../store/useTrip'
 
 export default function AreaView({ id }: { id?: string }) {
@@ -18,26 +26,30 @@ export default function AreaView({ id }: { id?: string }) {
   if (!area) {
     return (
       <>
-        <TopBar title="Unknown chapter" onBack={back} />
+        <TopSlot>
+          <TopBar title="Unknown chapter" onBack={back} />
+        </TopSlot>
         <Page>
           <Empty>That chapter does not exist. Go back to the route.</Empty>
         </Page>
       </>
     )
   }
-  return <AreaInner area={area} />
+  return <AreaInner key={area.id} area={area} />
 }
 
 function AreaInner({ area }: { area: Area }) {
   const startDate = useTrip((s) => s.startDate)
   const items = useTrip((s) => s.items)
+  const picks = useTrip((s) => s.transportPicks)
   const cycleStatus = useTrip((s) => s.cycleStatus)
   const hidden = useTrip((s) => s.hiddenCategories)
   const toggleCategory = useTrip((s) => s.toggleCategory)
   const [dayFilter, setDayFilter] = useState<number | 'all'>('all')
+  const [editing, setEditing] = useState<ItineraryItem | null>(null)
 
-  const areaDays = DAYS.filter((d) => d.areaId === area.id)
-  const dayNums = new Set(areaDays.map((d) => d.day))
+  const areaDays = useMemo(() => DAYS.filter((d) => d.areaId === area.id), [area.id])
+  const dayNums = useMemo(() => new Set(areaDays.map((d) => d.day)), [areaDays])
 
   const areaItems = useMemo(
     () =>
@@ -49,27 +61,30 @@ function AreaInner({ area }: { area: Area }) {
           return c ? !hidden.includes(c) : true
         })
         .sort((a, b) => a.day - b.day || toMinutes(a.start) - toMinutes(b.start)),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [items, dayFilter, hidden, area.id],
+    [items, dayFilter, hidden, area.id, dayNums],
   )
 
-  const extras = placesInArea(area.id).filter(
-    (p) => p.optionOnly && !areaItems.some((i) => i.placeId === p.id) && !hidden.includes(p.category),
+  const extras = useMemo(
+    () =>
+      placesInArea(area.id).filter(
+        (p) => p.optionOnly && !areaItems.some((i) => i.placeId === p.id) && !hidden.includes(p.category),
+      ),
+    [area.id, areaItems, hidden],
+  )
+
+  const trails = useMemo(() => trailsInArea(area.id), [area.id])
+  const conns = useMemo(
+    () => connectionsForArea(area.id).filter((c) => dayFilter === 'all' || c.day === dayFilter),
+    [area.id, dayFilter],
   )
 
   const routes = useMemo<RoutePath[]>(() => {
-    const ids = new Set<string>()
-    for (const it of areaItems) {
-      const r = PLACE_MAP[it.placeId]?.routeId
-      if (r) ids.add(r)
-    }
-    for (const d of areaDays) {
-      if (dayFilter !== 'all' && d.day !== dayFilter) continue
-      d.routeIds?.forEach((r) => ids.add(r))
-    }
-    return [...ids].map((r) => ROUTE_MAP[r]).filter(Boolean)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [areaItems, dayFilter])
+    const fromItems = areaItems.map((it) => PLACE_MAP[it.placeId]?.routeId).map((r) => (r ? ROUTE_MAP[r] : undefined))
+    const fromDays = areaDays
+      .filter((d) => dayFilter === 'all' || d.day === dayFilter)
+      .flatMap((d) => (d.routeIds ?? []).map((r) => ROUTE_MAP[r]))
+    return [...uniqueRoutes([...fromItems, ...fromDays, ...trails]), ...connectionRoutes(conns, picks)]
+  }, [areaItems, areaDays, dayFilter, trails, conns, picks])
 
   const markers = useMemo<MapMarker[]>(() => {
     const seen = new Set<string>()
@@ -85,6 +100,7 @@ function AreaInner({ area }: { area: Area }) {
         glyph: catGlyph(p.category),
         rank: 1,
         label: p.name,
+        dim: it.status === 'idea' || it.status === 'skipped',
         onClick: () => navigate(`/place/${p.id}`),
       })
     }
@@ -101,43 +117,47 @@ function AreaInner({ area }: { area: Area }) {
         onClick: () => navigate(`/place/${p.id}`),
       })
     }
+    out.push(...connectionChips(conns, picks, () => navigate('/transport')))
     return out
-  }, [areaItems, extras])
+  }, [areaItems, extras, conns, picks])
 
   const fitCoords = useMemo(() => {
-    const pts: [number, number][] = markers.map((m) => m.at)
+    const pts: [number, number][] = markers.filter((m) => !m.chip).map((m) => m.at)
     routes.forEach((r) => pts.push(...r.coords))
     return pts.length ? pts : [area.center]
   }, [markers, routes, area.center])
+
+  useMapScene({
+    height: vh(0.42, 260, 460),
+    fit: fitCoords,
+    padding: { top: 64, bottom: 76, left: 40, right: 40 },
+    routes,
+    markers,
+  })
 
   const spend = areaItems.filter((i) => i.status !== 'skipped').reduce((s, i) => s + estimateFor(i), 0)
 
   return (
     <>
-      <TopBar
-        title={area.name}
-        sub={`Day ${area.days[0]}–${area.days[1]} · ${area.region}`}
-        onBack={back}
-        accent={area.color}
-        right={
-          <div className="text-right">
-            <div className="tabnum font-display text-[16px]" style={{ color: area.color }}>
-              {compactUsd(spend)}
+      <TopSlot>
+        <TopBar
+          title={area.name}
+          sub={`Day ${area.days[0]}–${area.days[1]} · ${area.region.split(' · ')[0]}`}
+          onBack={back}
+          accent={area.color}
+          right={
+            <div className="text-right">
+              <div className="tabnum font-display text-[16px]" style={{ color: area.color }}>
+                {compactUsd(spend)}
+              </div>
+              <div className="eyebrow">est.</div>
             </div>
-            <div className="eyebrow">est.</div>
-          </div>
-        }
-      />
-
-      <div className="relative">
-        <MapCanvas
-          className="h-[46vh] min-h-[280px] w-full"
-          fit={fitCoords}
-          fitPadding={{ top: 60, bottom: 70, left: 40, right: 40 }}
-          routes={routes}
-          markers={markers}
+          }
         />
-        <div className="pointer-events-none absolute inset-x-0 top-0 p-3">
+      </TopSlot>
+
+      <MapSlot>
+        <div className="pointer-events-auto absolute top-3 left-3">
           <BaseMapSwitch />
         </div>
         <div className="no-scrollbar pointer-events-auto absolute inset-x-0 bottom-0 flex gap-1.5 overflow-x-auto p-3">
@@ -156,11 +176,12 @@ function AreaInner({ area }: { area: Area }) {
             </Chip>
           ))}
         </div>
-        <div className="pointer-events-none absolute inset-x-0 -bottom-px h-14 bg-gradient-to-t from-ink-900 to-transparent" />
-      </div>
+      </MapSlot>
 
       <Page>
-        <p className="text-[13.5px] leading-relaxed text-bone-200">{area.intro}</p>
+        <Photo photoKey={areaKey(area.id)} alt={area.name} color={area.color} glyph="◈" ratio="16 / 9" />
+
+        <p className="mt-4 text-[13.5px] leading-relaxed text-bone-200">{area.intro}</p>
 
         <div className="mt-4 space-y-1.5">
           {area.highlights.map((h) => (
@@ -180,10 +201,62 @@ function AreaInner({ area }: { area: Area }) {
           </div>
         )}
 
+        {trails.length > 0 && (
+          <>
+            <Rule label={`${trails.length} trails & waterfalls here`} />
+            <div className="grid grid-cols-2 gap-2.5">
+              {trails.map((r, i) => (
+                <Card key={r.id} delay={i * 35} onClick={() => navigate(`/route/${r.id}`)} className="overflow-hidden">
+                  <Photo
+                    photoKey={trailKeys(r.id)}
+                    alt={r.name}
+                    color="var(--color-jade)"
+                    glyph="△"
+                    ratio="4 / 3"
+                    rounded=""
+                    showCredit={false}
+                  />
+                  <div className="p-2.5">
+                    <div className="text-[12.5px] leading-snug text-bone-100">{r.name}</div>
+                    <div className="mt-1 font-mono text-[9.5px] text-bone-400">
+                      {[r.distanceKm && `${r.distanceKm} km`, r.ascentM && `+${r.ascentM} m`, r.difficulty]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </div>
+                    <div
+                      className="mt-1 font-mono text-[9.5px]"
+                      style={{ color: r.feeUsd ? 'var(--color-clay)' : 'var(--color-jade)' }}
+                    >
+                      {r.feeUsd ? `${compactUsd(r.feeUsd)} entry` : 'free'}
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </>
+        )}
+
+        {conns.length > 0 && (
+          <>
+            <Rule label="Getting around here" />
+            <div className="space-y-2.5">
+              {conns.map((c) => (
+                <ConnectionCard key={c.id} conn={c} compact />
+              ))}
+            </div>
+          </>
+        )}
+
         <Rule label="Filter" />
-        <div className="no-scrollbar flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-1.5">
           {CATEGORIES.filter((c) => c.id !== 'travel').map((c) => (
-            <CatChip key={c.id} id={c.id} active={!hidden.includes(c.id)} onClick={() => toggleCategory(c.id)} size="sm" />
+            <CatChip
+              key={c.id}
+              id={c.id}
+              active={!hidden.includes(c.id)}
+              onClick={() => toggleCategory(c.id)}
+              size="sm"
+            />
           ))}
         </div>
 
@@ -225,17 +298,23 @@ function AreaInner({ area }: { area: Area }) {
                       if (!p) return null
                       const c = catColor(p.category)
                       return (
-                        <Card key={it.id} accent={c} delay={idx * 40} className="p-3 pl-4">
-                          <div className="flex items-start gap-3">
+                        <Card key={it.id} accent={c} delay={idx * 30} className="p-2.5 pl-3.5">
+                          <div className="flex items-start gap-2.5">
+                            <button type="button" onClick={() => navigate(`/place/${p.id}`)} className="shrink-0">
+                              <PhotoThumb
+                                photoKey={placeKeys(p.id, p.routeId)}
+                                alt={p.name}
+                                color={c}
+                                glyph={catGlyph(p.category)}
+                                size={50}
+                              />
+                            </button>
                             <button
                               type="button"
                               onClick={() => navigate(`/place/${p.id}`)}
                               className="min-w-0 flex-1 text-left"
                             >
                               <div className="flex items-center gap-2">
-                                <span className="font-mono text-[11px]" style={{ color: c }}>
-                                  {catGlyph(p.category)}
-                                </span>
                                 <span className="tabnum font-mono text-[10.5px] text-bone-400">
                                   {it.start ?? '—'}
                                   {it.end ? `–${it.end}` : ''}
@@ -244,21 +323,31 @@ function AreaInner({ area }: { area: Area }) {
                                   <span className="font-mono text-[10px] text-bone-400/70">· {hrs(p.hours)}</span>
                                 )}
                               </div>
-                              <div className="mt-1 text-[14.5px] leading-snug text-bone-100">{p.name}</div>
-                              <div className="mt-0.5 text-[11.5px] text-bone-400">{p.hook}</div>
-                              {it.note && (
-                                <div className="mt-1.5 border-l-2 pl-2 text-[11.5px] italic" style={{ borderColor: `${c}66`, color: '#c9c0ab' }}>
-                                  {it.note}
-                                </div>
-                              )}
+                              <div className="mt-0.5 text-[14px] leading-snug text-bone-100">{p.name}</div>
+                              <div className="mt-0.5 line-clamp-2 text-[11.5px] text-bone-400">{p.hook}</div>
                             </button>
                             <div className="flex shrink-0 flex-col items-end gap-1.5">
                               <span className="tabnum font-mono text-[11.5px]" style={{ color: c }}>
                                 {estimateFor(it) ? compactUsd(estimateFor(it)) : 'free'}
                               </span>
                               <StatusDot status={it.status} onClick={() => cycleStatus(it.id)} />
+                              <button
+                                type="button"
+                                onClick={() => setEditing(it)}
+                                className="font-mono text-[10px] text-bone-400 underline decoration-dotted"
+                              >
+                                edit
+                              </button>
                             </div>
                           </div>
+                          {it.note && (
+                            <div
+                              className="mt-2 border-l-2 pl-2 text-[11.5px] whitespace-pre-line italic"
+                              style={{ borderColor: `${c}66`, color: '#c9c0ab' }}
+                            >
+                              {it.note}
+                            </div>
+                          )}
                         </Card>
                       )
                     })}
@@ -275,16 +364,20 @@ function AreaInner({ area }: { area: Area }) {
               {extras.map((p, i) => (
                 <Card
                   key={p.id}
-                  delay={i * 40}
+                  delay={i * 30}
                   onClick={() => navigate(`/place/${p.id}`)}
-                  className="border-dashed p-3"
+                  className="border-dashed p-2.5"
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-[13px]" style={{ color: catColor(p.category) }}>
-                      {catGlyph(p.category)}
-                    </span>
+                  <div className="flex items-center gap-2.5">
+                    <PhotoThumb
+                      photoKey={placeKeys(p.id, p.routeId)}
+                      alt={p.name}
+                      color={catColor(p.category)}
+                      glyph={catGlyph(p.category)}
+                      size={42}
+                    />
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-[14px] text-bone-100">{p.name}</div>
+                      <div className="truncate text-[13.5px] text-bone-100">{p.name}</div>
                       <div className="truncate text-[11.5px] text-bone-400">{p.hook}</div>
                     </div>
                     <span className="tabnum shrink-0 font-mono text-[11px] text-bone-400">
@@ -296,36 +389,9 @@ function AreaInner({ area }: { area: Area }) {
             </div>
           </>
         )}
-
-        {routes.length > 0 && (
-          <>
-            <Rule label="Routes in this chapter" />
-            <div className="space-y-2">
-              {routes.map((r, i) => (
-                <Card key={r.id} delay={i * 40} onClick={() => navigate(`/route/${r.id}`)} className="p-3">
-                  <div className="flex items-center gap-3">
-                    <span
-                      className="font-mono text-[12px]"
-                      style={{ color: r.kind === 'hike' ? 'var(--color-jade)' : 'var(--color-brass)' }}
-                    >
-                      {r.kind === 'hike' ? '△' : r.kind === 'flight' ? '✈' : r.kind === 'boat' ? '⛵' : '→'}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="truncate text-[13.5px] text-bone-100">{r.name}</div>
-                      <div className="font-mono text-[10px] text-bone-400">
-                        {[r.distanceKm && `${r.distanceKm} km`, r.ascentM && `+${r.ascentM} m`, r.hours && hrs(r.hours), r.difficulty]
-                          .filter(Boolean)
-                          .join(' · ')}
-                      </div>
-                    </div>
-                    <span className="font-mono text-[12px] text-bone-400">›</span>
-                  </div>
-                </Card>
-              ))}
-            </div>
-          </>
-        )}
       </Page>
+
+      {editing && <QuickEdit item={editing} onClose={() => setEditing(null)} />}
     </>
   )
 }

@@ -1,5 +1,12 @@
+/*
+ * Layer order matters: maplibre ships unlayered CSS, and unlayered rules beat
+ * anything inside a cascade layer — which is where Tailwind v4 puts its
+ * utilities. Importing maplibre INTO a layer declared before Tailwind's means
+ * `absolute`, `rounded-*` and friends win over `.maplibregl-map` again.
+ */
+@layer maplibre;
+@import 'maplibre-gl/dist/maplibre-gl.css' layer(maplibre);
 @import 'tailwindcss';
-@import 'maplibre-gl/dist/maplibre-gl.css';
 
 /* ═══════════════════════════════════════════════════════════════
    RUTA SALVAJE — design tokens
@@ -272,17 +279,65 @@
   display: none !important;
 }
 
-/* custom marker base */
+@keyframes pin-in {
+  from {
+    opacity: 0;
+    transform: scale(0.55) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/*
+ * Custom marker base. Never touch `transform` on .pin itself — maplibre owns
+ * that property to position the marker, and animating or overriding it makes
+ * pins drift off their coordinates. Scale the inner span instead.
+ */
 .pin {
   display: grid;
   place-items: center;
   cursor: pointer;
-  will-change: transform;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.pin:hover {
+.pin > span {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pin:hover > span {
   transform: scale(1.14);
+}
+
+.pin-in > span {
+  animation: pin-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* bottom sheet */
+@keyframes sheet-up {
+  from {
+    transform: translateY(102%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.sheet {
+  animation: sheet-up 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fade-in 0.24s ease both;
 }
 
 .no-scrollbar {

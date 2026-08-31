@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
+import { PhotoThumb } from '../components/Photo'
 import { Page, TopBar } from '../components/Shell'
+import { TopSlot } from '../components/Stage'
 import { Card, Chip, Eyebrow, Rule } from '../components/ui'
 import { AREAS, AREA_MAP } from '../data/areas'
 import { catColor, catGlyph } from '../data/categories'
@@ -8,6 +10,8 @@ import { PLACE_MAP } from '../data/places'
 import { ROUTE_MAP } from '../data/routes'
 import { compactUsd, currentDay, fmtDay, toMinutes } from '../lib/format'
 import { navigate } from '../lib/router'
+import { placeKeys } from '../lib/photos'
+import { useMapScene } from '../store/useMap'
 import { estimateFor, useTrip } from '../store/useTrip'
 
 export default function Timeline() {
@@ -27,12 +31,17 @@ export default function Timeline() {
 
   const shown = DAYS.filter((d) => filter === 'all' || d.areaId === filter)
 
+  // this screen is a list, not a map — collapse the stage
+  useMapScene({ height: 0 })
+
   return (
     <>
-      <TopBar
-        title="The whole run"
-        sub={`${DAYS.length} days · ${items.filter((i) => i.status !== 'skipped').length} activities`}
-      />
+      <TopSlot>
+        <TopBar
+          title="The whole run"
+          sub={`${DAYS.length} days · ${items.filter((i) => i.status !== 'skipped').length} activities`}
+        />
+      </TopSlot>
       <Page>
         <div className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1">
           <Chip active={filter === 'all'} color="#d9a13c" onClick={() => setFilter('all')} size="sm">
@@ -83,6 +92,8 @@ export default function Timeline() {
               const cats = [...new Set(live.map((i) => PLACE_MAP[i.placeId]?.category).filter(Boolean))]
               const legs = (d.routeIds ?? []).map((r) => ROUTE_MAP[r]).filter(Boolean)
               const sleep = d.sleepPlaceId ? PLACE_MAP[d.sleepPlaceId] : undefined
+              const hero =
+                live.find((i) => PLACE_MAP[i.placeId] && PLACE_MAP[i.placeId].category !== 'sleep') ?? live[0]
               return (
                 <div key={d.day} className="flex gap-3">
                   <span
@@ -98,8 +109,17 @@ export default function Timeline() {
                     <span className="mt-[3px] font-mono text-[8px] tracking-tight opacity-80">{f.wd}</span>
                   </span>
                   <Card accent={a.color} delay={idx * 22} onClick={() => navigate(`/day/${d.day}`)} className="min-w-0 flex-1 p-3 pl-4">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
+                    <div className="flex items-start gap-2.5">
+                      {hero && (
+                        <PhotoThumb
+                          photoKey={placeKeys(hero.placeId, PLACE_MAP[hero.placeId]?.routeId)}
+                          alt={PLACE_MAP[hero.placeId]?.name ?? ''}
+                          color={catColor(PLACE_MAP[hero.placeId]?.category ?? 'see')}
+                          glyph={catGlyph(PLACE_MAP[hero.placeId]?.category ?? 'see')}
+                          size={46}
+                        />
+                      )}
+                      <div className="min-w-0 flex-1">
                         <Eyebrow>
                           {f.dd} {f.mo} · {a.short}
                         </Eyebrow>

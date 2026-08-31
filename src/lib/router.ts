@@ -29,7 +29,17 @@ export function back() {
 }
 
 export interface Match {
-  view: 'overview' | 'area' | 'day' | 'place' | 'route' | 'discover' | 'budget' | 'settings' | 'timeline'
+  view:
+    | 'overview'
+    | 'area'
+    | 'day'
+    | 'place'
+    | 'route'
+    | 'discover'
+    | 'budget'
+    | 'settings'
+    | 'timeline'
+    | 'transport'
   id?: string
 }
 
@@ -47,6 +57,8 @@ export function matchRoute(path: string): Match {
       return { view: 'route', id: seg[1] }
     case 'discover':
       return { view: 'discover' }
+    case 'transport':
+      return { view: 'transport' }
     case 'budget':
       return { view: 'budget' }
     case 'settings':

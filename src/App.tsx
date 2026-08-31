@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { TabBar } from './components/Shell'
+import Stage from './components/Stage'
 import { matchRoute, useHashRoute } from './lib/router'
 import AreaView from './views/AreaView'
 import Budget from './views/Budget'
@@ -10,6 +11,7 @@ import PlaceView from './views/PlaceView'
 import RouteView from './views/RouteView'
 import Settings from './views/Settings'
 import Timeline from './views/Timeline'
+import TransportView from './views/TransportView'
 
 export default function App() {
   const { path } = useHashRoute()
@@ -25,15 +27,20 @@ export default function App() {
 
   return (
     <div className="grain min-h-full">
+      {/* one map for the whole app — the views only describe what goes on it */}
+      <Stage />
+
       {m.view === 'overview' && <Overview />}
       {m.view === 'timeline' && <Timeline />}
       {m.view === 'area' && <AreaView id={m.id} />}
       {m.view === 'day' && <DayView id={m.id} />}
       {m.view === 'place' && <PlaceView id={m.id} />}
       {m.view === 'route' && <RouteView id={m.id} />}
+      {m.view === 'transport' && <TransportView />}
       {m.view === 'discover' && <Discover />}
       {m.view === 'budget' && <Budget />}
       {m.view === 'settings' && <Settings />}
+
       <TabBar active={tab} />
     </div>
   )

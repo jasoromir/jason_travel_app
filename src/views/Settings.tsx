@@ -1,10 +1,13 @@
 import { useRef, useState } from 'react'
 import { BaseMapSwitch } from '../components/MapControls'
 import { Page, TopBar } from '../components/Shell'
+import { TopSlot } from '../components/Stage'
 import { Btn, Card, Eyebrow, Meter, Rule, inputCls } from '../components/ui'
 import { DAYS, TRAVELLERS, TRIP_NAME } from '../data/itinerary'
 import { PRACTICAL, PREP } from '../data/prep'
 import { fmtDayLong } from '../lib/format'
+import { photoCount } from '../lib/photos'
+import { useMapScene } from '../store/useMap'
 import { exportPayload, useTrip } from '../store/useTrip'
 
 export default function Settings() {
@@ -27,9 +30,13 @@ export default function Settings() {
     setMsg('Exported. Send it to each other so both phones match.')
   }
 
+  useMapScene({ height: 0 })
+
   return (
     <>
-      <TopBar title="You & the small print" sub={`${TRAVELLERS.join(' & ')} · ${TRIP_NAME}`} />
+      <TopSlot>
+        <TopBar title="You & the small print" sub={`${TRAVELLERS.join(' & ')} · ${TRIP_NAME}`} />
+      </TopSlot>
       <Page>
         <Card className="p-4">
           <Eyebrow>Trip dates</Eyebrow>
@@ -172,7 +179,7 @@ export default function Settings() {
           onClick={() => {
             if (!confirmReset) {
               setConfirmReset(true)
-              setMsg('Tap again to wipe your edits and restore the original 24-day plan.')
+              setMsg('Tap again to wipe your edits and restore the original 26-day plan.')
               return
             }
             s.resetPlan()
@@ -193,11 +200,12 @@ export default function Settings() {
         <div className="text-center">
           <div className="font-display text-[19px] text-bone-100">{TRIP_NAME}</div>
           <p className="mx-auto mt-1.5 max-w-xs text-[11.5px] leading-relaxed text-bone-400">
-            Built as a field journal, not a booking engine. Maps © OpenStreetMap, CARTO, OpenTopoMap and Esri. Every
-            price is an estimate for two people and every trace is hand-drawn — verify locally, then correct it here.
+            Built as a field journal, not a booking engine. Maps © Esri, OpenTopoMap and OpenStreetMap; photos from
+            Wikimedia Commons with author and licence on each one. Every price is an estimate for two people and every
+            trace is hand-drawn — verify locally, then correct it here.
           </p>
           <div className="mt-3 font-mono text-[9px] tracking-[0.2em] text-bone-400/50 uppercase">
-            {s.items.length} items · {s.expenses.length} expenses · {doneChecks} checks
+            {s.items.length} items · {s.expenses.length} expenses · {photoCount} photos · {doneChecks} checks
           </div>
         </div>
       </Page>

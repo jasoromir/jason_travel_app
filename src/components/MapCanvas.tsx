@@ -1,6 +1,6 @@
 import { Map as MlMap, Marker, NavigationControl, type GeoJSONSource } from 'maplibre-gl'
 import '../lib/maplibre-setup'
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, type CSSProperties } from 'react'
 import type { RoutePath } from '../data/types'
 import { BASE_LAYERS, BASE_STYLE, arc, boundsOf, fc, routeFeature } from '../lib/mapstyle'
 import { useTrip, type BaseMap } from '../store/useTrip'
@@ -13,10 +13,11 @@ export interface MapMarker {
   /** 0 = dot, 1 = normal pin, 2 = hero pin */
   rank?: 0 | 1 | 2
   label?: string
-  sub?: string
   onClick?: () => void
   dim?: boolean
   pulse?: boolean
+  /** render a text pill instead of a circular pin — used for leg price/time */
+  chip?: string
 }
 
 interface Props {
@@ -28,8 +29,8 @@ interface Props {
   routes?: RoutePath[]
   markers?: MapMarker[]
   className?: string
+  style?: CSSProperties
   interactive?: boolean
-  /** draw travel legs as arcs when they are flights/boats */
   showNav?: boolean
   onBackgroundClick?: () => void
 }
@@ -37,15 +38,28 @@ interface Props {
 function markerEl(m: MapMarker) {
   const el = document.createElement('button')
   el.type = 'button'
-  el.className = 'pin'
+  el.className = 'pin pin-in'
   const rank = m.rank ?? 1
   const size = rank === 2 ? 42 : rank === 1 ? 30 : 14
-  el.style.width = `${size}px`
+  // a grouped pin says "4–7", so let it grow sideways
+  const wide = m.glyph.length > 2
+  el.style.width = wide ? `${size + 16}px` : `${size}px`
   el.style.height = `${size}px`
-  el.style.opacity = m.dim ? '0.42' : '1'
+  el.style.opacity = m.dim ? '0.45' : '1'
   el.setAttribute('aria-label', m.label ?? m.id)
 
-  if (rank === 0) {
+  if (m.chip) {
+    el.style.width = 'auto'
+    el.style.height = 'auto'
+    el.innerHTML = `<span style="
+      display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+      padding:3px 7px;border-radius:99px;
+      background:rgba(7,13,11,.86);border:1px solid ${m.color}88;
+      color:${m.color};font-family:'IBM Plex Mono',monospace;font-size:10px;
+      letter-spacing:.02em;box-shadow:0 2px 10px rgba(7,13,11,.8);
+      backdrop-filter:blur(6px);
+    ">${m.glyph} ${m.chip}</span>`
+  } else if (rank === 0) {
     el.innerHTML = `<span style="display:block;width:10px;height:10px;border-radius:99px;background:${m.color};box-shadow:0 0 0 3px rgba(7,13,11,.75), 0 0 14px ${m.color}"></span>`
   } else {
     const ring = m.pulse
@@ -60,7 +74,7 @@ function markerEl(m: MapMarker) {
           background:radial-gradient(circle at 32% 26%, ${m.color}, ${m.color}bb 62%, ${m.color}66);
           border:1.5px solid rgba(246,241,228,.72);
           box-shadow:0 3px 12px rgba(7,13,11,.85), 0 0 18px ${m.color}55;
-          color:#070d0b;font-size:${rank === 2 ? 17 : 13}px;font-weight:700;line-height:1;
+          color:#070d0b;font-size:${wide ? 13 : rank === 2 ? 17 : 13}px;font-weight:700;line-height:1;
           font-family:'IBM Plex Mono',monospace;
         ">${m.glyph}</span>
       </span>`
@@ -82,6 +96,7 @@ export default function MapCanvas({
   routes = [],
   markers = [],
   className = '',
+  style,
   interactive = true,
   showNav = true,
   onBackgroundClick,
@@ -90,16 +105,23 @@ export default function MapCanvas({
   const map = useRef<MlMap | null>(null)
   const markerRefs = useRef<Marker[]>([])
   const ready = useRef(false)
+  const first = useRef(true)
+  const latest = useRef({ routes, markers, center, zoom, fit, fitPadding })
+  latest.current = { routes, markers, center, zoom, fit, fitPadding }
   const baseMap = useTrip((s) => s.baseMap)
 
   const markerKey = useMemo(
-    () => markers.map((m) => `${m.id}:${m.rank ?? 1}:${m.color}:${m.dim ? 1 : 0}:${m.pulse ? 1 : 0}`).join('|'),
+    () =>
+      markers
+        .map((m) => `${m.id}:${m.rank ?? 1}:${m.color}:${m.glyph}:${m.chip ?? ''}:${m.dim ? 1 : 0}:${m.pulse ? 1 : 0}`)
+        .join('|'),
     [markers],
   )
   const routeKey = useMemo(() => routes.map((r) => r.id).join('|'), [routes])
-  const fitKey = useMemo(() => (fit ? JSON.stringify(boundsOf(fit)) : ''), [fit])
+  const fitKey = useMemo(() => (fit?.length ? JSON.stringify(boundsOf(fit)) : ''), [fit])
+  const padKey = useMemo(() => JSON.stringify(fitPadding), [fitPadding])
 
-  // ── create ────────────────────────────────────────────────────
+  // ── created once, lives for the whole session ─────────────────
   useEffect(() => {
     if (!host.current || map.current) return
     const m = new MlMap({
@@ -108,11 +130,12 @@ export default function MapCanvas({
       center,
       zoom,
       interactive,
-      attributionControl: { compact: false },
+      attributionControl: { compact: true },
       maxZoom: 16.5,
       minZoom: 3,
       dragRotate: false,
       pitchWithRotate: false,
+      fadeDuration: 200,
     })
     map.current = m
     if (import.meta.env.DEV) (window as unknown as { __map?: MlMap }).__map = m
@@ -155,7 +178,14 @@ export default function MapCanvas({
         layout: { 'line-cap': 'round' },
         paint: { 'line-color': '#3ba9c4', 'line-width': 2, 'line-dasharray': [0.6, 2.2], 'line-opacity': 0.9 },
       })
-
+      m.addLayer({
+        id: 'legs-daypath',
+        type: 'line',
+        source: 'legs',
+        filter: ['==', ['get', 'kind'], 'daypath'],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': '#f6f1e4', 'line-width': 1.6, 'line-dasharray': [1.5, 2], 'line-opacity': 0.62 },
+      })
       m.addLayer({
         id: 'legs-leader',
         type: 'line',
@@ -194,14 +224,24 @@ export default function MapCanvas({
         paint: { 'line-color': '#f6f1e4', 'line-width': 3.2, 'line-dasharray': [0.4, 3.4], 'line-opacity': 0.5 },
       })
 
-      // apply whatever data / basemap were already requested
-      syncRoutes()
-      syncBase()
+      applyRoutes()
+      applyBase()
+      applyCamera(false)
     })
 
     if (onBackgroundClick) m.on('click', () => onBackgroundClick())
 
+    // the stage animates its height between views — keep the canvas in step
+    const ro = new ResizeObserver((entries) => {
+      // views without a map collapse the stage to 0 — resizing a WebGL canvas
+      // to nothing is pointless and upsets some drivers
+      if ((entries[0]?.contentRect.height ?? 0) < 40) return
+      map.current?.resize()
+    })
+    ro.observe(host.current)
+
     return () => {
+      ro.disconnect()
       markerRefs.current.forEach((mk) => mk.remove())
       markerRefs.current = []
       ready.current = false
@@ -212,26 +252,30 @@ export default function MapCanvas({
   }, [])
 
   // ── routes ────────────────────────────────────────────────────
-  function syncRoutes() {
+  function applyRoutes() {
     const m = map.current
     if (!m || !ready.current) return
-    const legs = routes
+    const rs = latest.current.routes
+    const legs = rs
       .filter((r) => r.kind !== 'hike')
       .map((r) => {
         const f = routeFeature(r)
         if ((r.kind === 'flight' || r.kind === 'boat') && r.coords.length === 2) {
-          f.geometry = { type: 'LineString', coordinates: arc(r.coords[0], r.coords[1], r.kind === 'flight' ? 0.2 : 0.12) }
+          f.geometry = {
+            type: 'LineString',
+            coordinates: arc(r.coords[0], r.coords[1], r.kind === 'flight' ? 0.2 : 0.12),
+          }
         }
         return f
       })
-    const trails = routes.filter((r) => r.kind === 'hike').map(routeFeature)
+    const trails = rs.filter((r) => r.kind === 'hike').map(routeFeature)
     ;(m.getSource('legs') as GeoJSONSource | undefined)?.setData(fc(legs))
     ;(m.getSource('trails') as GeoJSONSource | undefined)?.setData(fc(trails))
   }
-  useEffect(syncRoutes, [routeKey])
+  useEffect(applyRoutes, [routeKey])
 
   // ── basemap ───────────────────────────────────────────────────
-  function syncBase() {
+  function applyBase() {
     const m = map.current
     if (!m || !ready.current) return
     const want: Record<BaseMap, string[]> = {
@@ -240,12 +284,10 @@ export default function MapCanvas({
       satellite: ['base-satellite'],
     }
     for (const id of BASE_LAYERS) {
-      if (m.getLayer(id)) {
-        m.setLayoutProperty(id, 'visibility', want[baseMap].includes(id) ? 'visible' : 'none')
-      }
+      if (m.getLayer(id)) m.setLayoutProperty(id, 'visibility', want[baseMap].includes(id) ? 'visible' : 'none')
     }
   }
-  useEffect(syncBase, [baseMap])
+  useEffect(applyBase, [baseMap])
 
   // ── markers ───────────────────────────────────────────────────
   useEffect(() => {
@@ -259,24 +301,27 @@ export default function MapCanvas({
   }, [markerKey])
 
   // ── camera ────────────────────────────────────────────────────
-  useEffect(() => {
+  function applyCamera(animate = true) {
     const m = map.current
     if (!m) return
-    if (fit && fit.length) {
-      const b = boundsOf(fit)
+    const { fit: f, fitPadding: pad, center: c, zoom: z } = latest.current
+    const duration = animate && !first.current ? 1000 : 0
+    if (f?.length) {
+      const b = boundsOf(f)
       if (b) {
-        m.fitBounds(b, {
-          padding: fitPadding,
-          duration: 1100,
-          maxZoom: fit.length === 1 ? 13.5 : 16,
-          essential: true,
-        })
+        m.fitBounds(b, { padding: pad, duration, maxZoom: f.length === 1 ? 14 : 16, essential: true })
+        first.current = false
         return
       }
     }
-    m.easeTo({ center, zoom, duration: 1000, essential: true })
+    m.easeTo({ center: c, zoom: z, duration, essential: true })
+    first.current = false
+  }
+  useEffect(() => {
+    applyCamera()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fitKey, center[0], center[1], zoom])
+  }, [fitKey, center[0], center[1], zoom, padKey])
 
-  return <div ref={host} className={className} />
+  // inline positioning so it cannot be lost to a stylesheet ordering surprise
+  return <div ref={host} className={className} style={style} />
 }

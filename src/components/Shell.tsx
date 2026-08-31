@@ -5,8 +5,9 @@ import type { Match } from '../lib/router'
 const TABS: { key: Match['view']; to: string; label: string; glyph: string }[] = [
   { key: 'overview', to: '/', label: 'Route', glyph: '◍' },
   { key: 'timeline', to: '/timeline', label: 'Days', glyph: '☰' },
-  { key: 'discover', to: '/discover', label: 'Discover', glyph: '✧' },
-  { key: 'budget', to: '/budget', label: 'Budget', glyph: '₡' },
+  { key: 'transport', to: '/transport', label: 'Move', glyph: '→' },
+  { key: 'discover', to: '/discover', label: 'Find', glyph: '✧' },
+  { key: 'budget', to: '/budget', label: 'Money', glyph: '₡' },
   { key: 'settings', to: '/settings', label: 'You', glyph: '⚙' },
 ]
 
@@ -39,7 +40,7 @@ export function TabBar({ active }: { active: Match['view'] }) {
                 {t.glyph}
               </span>
               <span
-                className="text-[9.5px] tracking-[0.1em] uppercase"
+                className="text-[9px] tracking-[0.06em] uppercase"
                 style={{ color: on ? 'var(--color-bone-100)' : 'var(--color-bone-400)' }}
               >
                 {t.label}
@@ -67,7 +68,7 @@ export function TopBar({
 }) {
   return (
     <header
-      className="sticky top-0 z-30 border-b border-bone-100/8 bg-ink-900/78 backdrop-blur-xl"
+      className="border-b border-bone-100/8 bg-ink-900/80 backdrop-blur-xl"
       style={{ paddingTop: 'var(--safe-t)' }}
     >
       <div className="mx-auto flex max-w-2xl items-center gap-3 px-4 py-3">

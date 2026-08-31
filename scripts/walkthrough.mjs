@@ -33,16 +33,19 @@ await shot('01-overview')
 await shot('02-overview-chapters', 900)
 await shot('03-overview-deep', 1900)
 
-await go('#/area/ciudad-perdida')
+await go('#/area/eje-cafetero')
 await shot('04-area')
-await shot('05-area-list', 780)
+await shot('05-area-trails', 760)
 
 await go('#/area/tayrona')
-await shot('06-area-tayrona', 600)
+await shot('06-area-tayrona', 620)
 
 await go('#/day/11')
 await shot('07-day')
-await shot('08-day-timeline', 760)
+await shot('08-day-timeline', 700)
+
+await go('#/day/20')
+await shot('08b-day20', 640)
 
 await go('#/place/cp-trek')
 await shot('09-place')
@@ -50,10 +53,16 @@ await shot('10-place-notes', 700)
 
 await go('#/route/trek-ciudad-perdida')
 await shot('11-route')
-await shot('12-route-profile', 620)
+await shot('12-route-fee', 620)
+await shot('12b-route-waypoints', 1500)
 
-await go('#/route/hike-cocora')
-await shot('13-route-cocora', 500)
+await go('#/route/hike-quebrada-valencia')
+await shot('13-route-valencia', 480)
+
+await go('#/transport')
+await shot('13b-transport')
+await shot('13c-transport-list', 700)
+await shot('13d-transport-deep', 1500)
 
 await go('#/discover')
 await shot('14-discover')

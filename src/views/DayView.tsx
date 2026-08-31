@@ -1,16 +1,24 @@
 import { useMemo, useState } from 'react'
-import MapCanvas, { type MapMarker } from '../components/MapCanvas'
+import type { MapMarker } from '../components/MapCanvas'
 import { BaseMapSwitch } from '../components/MapControls'
+import { PhotoThumb } from '../components/Photo'
+import QuickEdit from '../components/QuickEdit'
 import { Page, TopBar } from '../components/Shell'
+import { MapSlot, TopSlot } from '../components/Stage'
+import { ConnectionCard } from '../components/Transport'
 import { Btn, Card, Empty, Eyebrow, Rule, StatusDot, inputCls } from '../components/ui'
 import { AREA_MAP } from '../data/areas'
 import { catColor, catGlyph } from '../data/categories'
 import { DAYS } from '../data/itinerary'
 import { PLACES, PLACE_MAP } from '../data/places'
 import { ROUTE_MAP } from '../data/routes'
-import type { DaySpec, RoutePath } from '../data/types'
+import { CONNECTION_MAP } from '../data/transport'
+import type { DaySpec, ItineraryItem, RoutePath } from '../data/types'
 import { compactUsd, fmtDay, hrs, toMinutes, usd } from '../lib/format'
+import { placeKeys } from '../lib/photos'
 import { back, navigate } from '../lib/router'
+import { connectionChips, connectionRoutes, dayPath, thinChips, uniqueRoutes } from '../lib/scene'
+import { useMapScene, vh } from '../store/useMap'
 import { estimateFor, useTrip } from '../store/useTrip'
 
 export default function DayView({ id }: { id?: string }) {
@@ -19,7 +27,9 @@ export default function DayView({ id }: { id?: string }) {
   if (!spec) {
     return (
       <>
-        <TopBar title="No such day" onBack={back} />
+        <TopSlot>
+          <TopBar title="No such day" onBack={back} />
+        </TopSlot>
         <Page>
           <Empty>The trip runs from day 1 to day {DAYS.length}.</Empty>
         </Page>
@@ -33,8 +43,10 @@ function DayInner({ spec }: { spec: DaySpec }) {
   const area = AREA_MAP[spec.areaId]
   const startDate = useTrip((s) => s.startDate)
   const allItems = useTrip((s) => s.items)
-  const { cycleStatus, updateItem, removeItem, addItem } = useTrip()
-  const [editing, setEditing] = useState<string | null>(null)
+  const picks = useTrip((s) => s.transportPicks)
+  const cycleStatus = useTrip((s) => s.cycleStatus)
+  const addItem = useTrip((s) => s.addItem)
+  const [editing, setEditing] = useState<ItineraryItem | null>(null)
   const [picker, setPicker] = useState(false)
   const [q, setQ] = useState('')
 
@@ -43,43 +55,65 @@ function DayInner({ spec }: { spec: DaySpec }) {
     [allItems, spec.day],
   )
 
+  const conns = useMemo(
+    () => (spec.connectionIds ?? []).map((c) => CONNECTION_MAP[c]).filter(Boolean),
+    [spec.connectionIds],
+  )
+
   const routes = useMemo<RoutePath[]>(() => {
-    const ids = new Set<string>(spec.routeIds ?? [])
-    items.forEach((i) => {
-      const r = PLACE_MAP[i.placeId]?.routeId
-      if (r) ids.add(r)
-    })
-    return [...ids].map((r) => ROUTE_MAP[r]).filter(Boolean)
-  }, [items, spec.routeIds])
+    const fromSpec = (spec.routeIds ?? []).map((r) => ROUTE_MAP[r])
+    const fromItems = items.map((i) => PLACE_MAP[i.placeId]?.routeId).map((r) => (r ? ROUTE_MAP[r] : undefined))
+    return [
+      ...uniqueRoutes([...fromSpec, ...fromItems]),
+      ...connectionRoutes(conns, picks),
+      ...dayPath(items),
+    ]
+  }, [items, spec.routeIds, conns, picks])
 
   const markers = useMemo<MapMarker[]>(() => {
     const out: MapMarker[] = []
-    items.forEach((it, idx) => {
-      const p = PLACE_MAP[it.placeId]
-      if (!p) return
-      out.push({
-        id: `${it.id}`,
-        at: p.at,
-        color: catColor(p.category),
-        glyph: String(idx + 1),
-        rank: 1,
-        label: p.name,
-        dim: it.status === 'skipped',
-        onClick: () => navigate(`/place/${p.id}`),
+    items
+      .filter((i) => i.status !== 'skipped')
+      .forEach((it, idx) => {
+        const p = PLACE_MAP[it.placeId]
+        if (!p) return
+        out.push({
+          id: it.id,
+          at: p.at,
+          color: catColor(p.category),
+          glyph: String(idx + 1),
+          rank: 1,
+          label: p.name,
+          dim: it.status === 'idea',
+          onClick: () => navigate(`/place/${p.id}`),
+        })
       })
-    })
+    out.push(...thinChips(connectionChips(conns, picks, () => navigate('/transport')), 0.45))
     return out
-  }, [items])
+  }, [items, conns, picks])
 
   const fitCoords = useMemo(() => {
-    const pts: [number, number][] = markers.map((m) => m.at)
+    const pts: [number, number][] = markers.filter((m) => !m.chip).map((m) => m.at)
     routes.forEach((r) => pts.push(...r.coords))
     return pts.length ? pts : [area?.center ?? [-74, 6]]
   }, [markers, routes, area])
 
+  useMapScene({
+    height: vh(0.4, 260, 460),
+    fit: fitCoords,
+    padding: { top: 66, bottom: 78, left: 46, right: 46 },
+    routes,
+    markers,
+  })
+
   const f = fmtDay(startDate, spec.day)
   const spend = items.filter((i) => i.status !== 'skipped').reduce((s, i) => s + estimateFor(i), 0)
-  const busy = items.reduce((s, i) => s + (PLACE_MAP[i.placeId]?.hours ?? 0), 0)
+  const moveSpend = conns.reduce((s, c) => {
+    const i = picks[c.id]
+    const chosen = i != null && c.options[i] ? [c.options[i]] : c.options.filter((o) => o.chosen)
+    return s + chosen.reduce((t, o) => t + o.price, 0)
+  }, 0)
+  const busy = items.filter((i) => i.status !== 'skipped').reduce((s, i) => s + (PLACE_MAP[i.placeId]?.hours ?? 0), 0)
   const sleep = spec.sleepPlaceId ? PLACE_MAP[spec.sleepPlaceId] : undefined
 
   const candidates = useMemo(() => {
@@ -92,26 +126,25 @@ function DayInner({ spec }: { spec: DaySpec }) {
 
   return (
     <>
-      <TopBar
-        title={spec.title}
-        sub={`Day ${spec.day} of ${DAYS.length} · ${f.wd} ${f.dd} ${f.mo}`}
-        onBack={back}
-        accent={area?.color}
-      />
-
-      <div className="relative">
-        <MapCanvas
-          className="h-[38vh] min-h-[240px] w-full"
-          fit={fitCoords}
-          fitPadding={{ top: 56, bottom: 40, left: 40, right: 40 }}
-          routes={routes}
-          markers={markers}
+      <TopSlot>
+        <TopBar
+          title={spec.title}
+          sub={`Day ${spec.day} of ${DAYS.length} · ${f.wd} ${f.dd} ${f.mo}`}
+          onBack={back}
+          accent={area?.color}
         />
-        <div className="pointer-events-none absolute inset-x-0 top-0 p-3">
+      </TopSlot>
+
+      <MapSlot>
+        <div className="pointer-events-auto absolute top-3 left-3">
           <BaseMapSwitch />
         </div>
-        <div className="pointer-events-none absolute inset-x-0 -bottom-px h-14 bg-gradient-to-t from-ink-900 to-transparent" />
-      </div>
+        {items.length > 1 && (
+          <div className="absolute top-3 right-3 rounded-lg border border-bone-100/12 bg-ink-900/75 px-2 py-1 font-mono text-[9px] tracking-[0.1em] text-bone-300 uppercase backdrop-blur-md">
+            ···· order of the day
+          </div>
+        )}
+      </MapSlot>
 
       <Page>
         <button
@@ -119,7 +152,10 @@ function DayInner({ spec }: { spec: DaySpec }) {
           onClick={() => area && navigate(`/area/${area.id}`)}
           className="flex w-full items-center gap-2 text-left"
         >
-          <span className="size-2 rounded-full" style={{ background: area?.color, boxShadow: `0 0 8px ${area?.color}` }} />
+          <span
+            className="size-2 rounded-full"
+            style={{ background: area?.color, boxShadow: `0 0 8px ${area?.color}` }}
+          />
           <span className="text-[12px] tracking-[0.06em] text-bone-300 uppercase">{area?.name}</span>
           <span className="font-mono text-[11px] text-bone-400">›</span>
         </button>
@@ -127,17 +163,15 @@ function DayInner({ spec }: { spec: DaySpec }) {
         <p className="mt-3 text-[14px] leading-relaxed text-bone-200">{spec.brief}</p>
 
         <div className="mt-4 grid grid-cols-3 gap-2">
-          <MiniStat label="Est. spend" value={usd(spend)} color={area?.color} />
-          <MiniStat label="Booked hours" value={hrs(busy)} />
-          <MiniStat label="Activities" value={String(items.length)} />
+          <MiniStat label="Activities" value={usd(spend)} color={area?.color} />
+          <MiniStat label="Moving" value={moveSpend ? usd(moveSpend) : '—'} color="var(--color-brass)" />
+          <MiniStat label="Hours out" value={hrs(busy)} />
         </div>
 
         {sleep && (
-          <Card className="mt-3 p-3" accent={catColor('sleep')} onClick={() => navigate(`/place/${sleep.id}`)}>
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-[14px]" style={{ color: catColor('sleep') }}>
-                ☾
-              </span>
+          <Card className="mt-3 p-2.5" accent={catColor('sleep')} onClick={() => navigate(`/place/${sleep.id}`)}>
+            <div className="flex items-center gap-2.5">
+              <PhotoThumb photoKey={placeKeys(sleep.id)} alt={sleep.name} color={catColor('sleep')} glyph="☾" size={42} />
               <div className="min-w-0 flex-1">
                 <Eyebrow>Tonight</Eyebrow>
                 <div className="truncate text-[14px] text-bone-100">{sleep.name}</div>
@@ -147,130 +181,116 @@ function DayInner({ spec }: { spec: DaySpec }) {
           </Card>
         )}
 
+        {conns.length > 0 && (
+          <>
+            <Rule label={conns.length === 1 ? 'Today’s move' : `Today’s ${conns.length} moves`} />
+            <div className="space-y-2.5">
+              {conns.map((c) => (
+                <ConnectionCard key={c.id} conn={c} compact />
+              ))}
+            </div>
+          </>
+        )}
+
         <Rule label="The day, hour by hour" />
 
         {items.length === 0 && <Empty>Nothing scheduled. Add something below.</Empty>}
 
         <div className="relative">
           {items.length > 1 && (
-            <span className="absolute top-4 bottom-4 left-[46px] w-px bg-gradient-to-b from-bone-100/20 via-bone-100/10 to-transparent" />
+            <span className="absolute top-5 bottom-5 left-[46px] w-px bg-gradient-to-b from-bone-100/20 via-bone-100/10 to-transparent" />
           )}
           <div className="space-y-2.5">
             {items.map((it, idx) => {
               const p = PLACE_MAP[it.placeId]
               if (!p) return null
               const c = catColor(p.category)
-              const open = editing === it.id
+              const isIdea = it.status === 'idea'
               return (
                 <div key={it.id} className="relative flex gap-3">
-                  <div className="w-[34px] shrink-0 pt-1 text-right">
+                  <div className="w-[34px] shrink-0 pt-2 text-right">
                     <div className="tabnum font-mono text-[11px] leading-tight text-bone-200">{it.start ?? '··'}</div>
                     {it.end && <div className="tabnum font-mono text-[9px] text-bone-400">{it.end}</div>}
                   </div>
                   <span
-                    className="relative z-10 mt-[6px] size-[9px] shrink-0 rounded-full"
-                    style={{ background: c, boxShadow: `0 0 0 3px var(--color-ink-900), 0 0 12px ${c}` }}
+                    className="relative z-10 mt-[10px] size-[9px] shrink-0 rounded-full"
+                    style={{
+                      background: isIdea ? 'transparent' : c,
+                      border: isIdea ? `1.5px solid ${c}` : 'none',
+                      boxShadow: `0 0 0 3px var(--color-ink-900)${isIdea ? '' : `, 0 0 12px ${c}`}`,
+                    }}
                   />
-                  <Card accent={c} delay={idx * 40} className="min-w-0 flex-1 p-3 pl-3.5">
-                    <div className="flex items-start gap-2">
-                      <button type="button" onClick={() => navigate(`/place/${p.id}`)} className="min-w-0 flex-1 text-left">
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono text-[11px]" style={{ color: c }}>
+                  <Card
+                    accent={c}
+                    delay={idx * 30}
+                    className={`min-w-0 flex-1 p-2.5 pl-3 ${isIdea ? 'border-dashed opacity-80' : ''}`}
+                  >
+                    <div className="flex items-start gap-2.5">
+                      <button type="button" onClick={() => navigate(`/place/${p.id}`)} className="shrink-0">
+                        <PhotoThumb
+                          photoKey={placeKeys(p.id, p.routeId)}
+                          alt={p.name}
+                          color={c}
+                          glyph={catGlyph(p.category)}
+                          size={52}
+                        />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => navigate(`/place/${p.id}`)}
+                        className="min-w-0 flex-1 text-left"
+                      >
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-mono text-[10px]" style={{ color: c }}>
                             {catGlyph(p.category)}
                           </span>
                           <span className="eyebrow">{p.category}</span>
                         </div>
-                        <div className="mt-1 text-[14.5px] leading-snug text-bone-100">{p.name}</div>
-                        <div className="mt-0.5 text-[11.5px] text-bone-400">{p.hook}</div>
-                        {it.note && (
-                          <div
-                            className="mt-1.5 border-l-2 pl-2 text-[11.5px] italic"
-                            style={{ borderColor: `${c}66`, color: '#c9c0ab' }}
-                          >
-                            {it.note}
-                          </div>
-                        )}
+                        <div className="mt-0.5 text-[14.5px] leading-snug text-bone-100">{p.name}</div>
+                        <div className="mt-0.5 line-clamp-2 text-[11.5px] text-bone-400">{p.hook}</div>
                       </button>
                       <div className="flex shrink-0 flex-col items-end gap-1.5">
                         <span className="tabnum font-mono text-[11.5px]" style={{ color: c }}>
                           {estimateFor(it) ? compactUsd(estimateFor(it)) : 'free'}
                         </span>
                         <StatusDot status={it.status} onClick={() => cycleStatus(it.id)} />
-                        <button
-                          type="button"
-                          onClick={() => setEditing(open ? null : it.id)}
-                          className="font-mono text-[10px] text-bone-400 underline decoration-dotted"
-                        >
-                          {open ? 'close' : 'edit'}
-                        </button>
                       </div>
                     </div>
 
-                    {open && (
-                      <div className="mt-3 space-y-2 border-t border-bone-100/10 pt-3">
-                        <div className="grid grid-cols-2 gap-2">
-                          <label className="block">
-                            <Eyebrow className="mb-1">Start</Eyebrow>
-                            <input
-                              type="time"
-                              value={it.start ?? ''}
-                              onChange={(e) => updateItem(it.id, { start: e.target.value || undefined })}
-                              className={inputCls}
-                            />
-                          </label>
-                          <label className="block">
-                            <Eyebrow className="mb-1">End</Eyebrow>
-                            <input
-                              type="time"
-                              value={it.end ?? ''}
-                              onChange={(e) => updateItem(it.id, { end: e.target.value || undefined })}
-                              className={inputCls}
-                            />
-                          </label>
-                        </div>
-                        <label className="block">
-                          <Eyebrow className="mb-1">Note</Eyebrow>
-                          <input
-                            value={it.note ?? ''}
-                            placeholder="Booking ref, who to ask for, what to bring…"
-                            onChange={(e) => updateItem(it.id, { note: e.target.value || undefined })}
-                            className={inputCls}
-                          />
-                        </label>
-                        <div className="grid grid-cols-2 gap-2">
-                          <label className="block">
-                            <Eyebrow className="mb-1">Budget override (USD)</Eyebrow>
-                            <input
-                              type="number"
-                              inputMode="decimal"
-                              value={it.budget ?? ''}
-                              placeholder={String(p.cost)}
-                              onChange={(e) =>
-                                updateItem(it.id, { budget: e.target.value === '' ? undefined : Number(e.target.value) })
-                              }
-                              className={inputCls}
-                            />
-                          </label>
-                          <label className="block">
-                            <Eyebrow className="mb-1">Move to day</Eyebrow>
-                            <select
-                              value={it.day}
-                              onChange={(e) => updateItem(it.id, { day: Number(e.target.value) })}
-                              className={inputCls}
-                            >
-                              {DAYS.map((d) => (
-                                <option key={d.day} value={d.day} className="bg-ink-800">
-                                  Day {d.day} — {d.title}
-                                </option>
-                              ))}
-                            </select>
-                          </label>
-                        </div>
-                        <Btn variant="outline" color="#cf5f36" onClick={() => removeItem(it.id)} className="w-full">
-                          Remove from plan
-                        </Btn>
+                    {p.getThere && (
+                      <div className="mt-2 flex items-start gap-1.5 rounded-lg bg-bone-100/4 px-2 py-1.5">
+                        <span className="mt-[1px] font-mono text-[9px] text-brass">→</span>
+                        <span className="text-[11px] leading-relaxed text-bone-300">{p.getThere}</span>
                       </div>
                     )}
+
+                    {it.note && (
+                      <div
+                        className="mt-2 border-l-2 pl-2 text-[11.5px] whitespace-pre-line italic"
+                        style={{ borderColor: `${c}66`, color: '#c9c0ab' }}
+                      >
+                        {it.note}
+                      </div>
+                    )}
+
+                    <div className="mt-2 flex gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setEditing(it)}
+                        className="flex-1 rounded-lg border border-bone-100/12 py-1.5 text-[11.5px] text-bone-200 transition active:scale-95"
+                      >
+                        Edit · time, note, budget
+                      </button>
+                      {p.routeId && (
+                        <button
+                          type="button"
+                          onClick={() => navigate(`/route/${p.routeId}`)}
+                          className="rounded-lg border border-jade/30 bg-jade/10 px-3 py-1.5 text-[11.5px] text-jade transition active:scale-95"
+                        >
+                          △ trail
+                        </button>
+                      )}
+                    </div>
                   </Card>
                 </div>
               )
@@ -308,15 +328,19 @@ function DayInner({ spec }: { spec: DaySpec }) {
                     setPicker(false)
                     setQ('')
                   }}
-                  className="flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left transition active:bg-bone-100/5"
+                  className="flex w-full items-center gap-2.5 rounded-lg px-1.5 py-1.5 text-left transition active:bg-bone-100/5"
                 >
-                  <span className="font-mono text-[12px]" style={{ color: catColor(p.category) }}>
-                    {catGlyph(p.category)}
-                  </span>
+                  <PhotoThumb
+                    photoKey={placeKeys(p.id, p.routeId)}
+                    alt={p.name}
+                    color={catColor(p.category)}
+                    glyph={catGlyph(p.category)}
+                    size={36}
+                  />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[13.5px] text-bone-100">{p.name}</span>
                     <span className="block truncate text-[11px] text-bone-400">
-                      {AREA_MAP[p.areaId]?.name ?? p.areaId}
+                      {AREA_MAP[p.areaId]?.short ?? p.areaId}
                     </span>
                   </span>
                   <span className="tabnum shrink-0 font-mono text-[11px] text-bone-400">
@@ -348,6 +372,8 @@ function DayInner({ spec }: { spec: DaySpec }) {
           </Btn>
         </div>
       </Page>
+
+      {editing && <QuickEdit item={editing} onClose={() => setEditing(null)} />}
     </>
   )
 }

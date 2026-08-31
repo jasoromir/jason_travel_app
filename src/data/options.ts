@@ -10,6 +10,7 @@ export const OPTIONS: OptionIdea[] = [
   {
     id: 'opt-nuqui',
     name: 'Nuquí & Guachalito, Pacific Chocó',
+    wiki: 'Nuquí',
     region: 'Chocó · Pacific coast',
     at: [-77.38, 5.63],
     category: 'water',
@@ -29,6 +30,7 @@ export const OPTIONS: OptionIdea[] = [
   {
     id: 'opt-providencia',
     name: 'Providencia & Santa Catalina',
+    wiki: 'Providencia_Island,_Colombia',
     region: 'San Andrés archipelago · Caribbean',
     at: [-81.37, 13.35],
     category: 'water',
@@ -48,6 +50,7 @@ export const OPTIONS: OptionIdea[] = [
   {
     id: 'opt-cocuy',
     name: 'PNN El Cocuy',
+    wiki: 'El_Cocuy_National_Park',
     region: 'Boyacá · Eastern Cordillera',
     at: [-72.31, 6.42],
     category: 'hike',
@@ -67,6 +70,7 @@ export const OPTIONS: OptionIdea[] = [
   {
     id: 'opt-barichara',
     name: 'Barichara, San Gil & Cañón del Chicamocha',
+    wiki: 'Barichara',
     region: 'Santander',
     at: [-73.223, 6.635],
     category: 'adventure',
@@ -86,6 +90,7 @@ export const OPTIONS: OptionIdea[] = [
   {
     id: 'opt-guajira',
     name: 'Cabo de la Vela & Punta Gallinas',
+    wiki: 'Cabo_de_la_Vela',
     region: 'La Guajira · the desert',
     at: [-72.16, 12.21],
     category: 'adventure',
@@ -105,6 +110,7 @@ export const OPTIONS: OptionIdea[] = [
   {
     id: 'opt-canocristales',
     name: 'Caño Cristales',
+    wiki: 'Caño_Cristales',
     region: 'Meta · Serranía de la Macarena',
     at: [-73.791, 2.266],
     category: 'see',
@@ -124,6 +130,7 @@ export const OPTIONS: OptionIdea[] = [
   {
     id: 'opt-sanagustin',
     name: 'San Agustín & Tierradentro',
+    wiki: 'San_Agustín,_Huila',
     region: 'Huila / Cauca',
     at: [-76.275, 1.888],
     category: 'spirit',
@@ -143,6 +150,7 @@ export const OPTIONS: OptionIdea[] = [
   {
     id: 'opt-tatacoa',
     name: 'Desierto de la Tatacoa',
+    wiki: 'Tatacoa_Desert',
     region: 'Huila',
     at: [-75.167, 3.233],
     category: 'see',
@@ -162,6 +170,7 @@ export const OPTIONS: OptionIdea[] = [
   {
     id: 'opt-jardin',
     name: 'Jardín',
+    wiki: 'Jardín',
     region: 'Antioquia',
     at: [-75.819, 5.598],
     category: 'culture',
@@ -181,6 +190,7 @@ export const OPTIONS: OptionIdea[] = [
   {
     id: 'opt-villadeleyva',
     name: 'Villa de Leyva & Ráquira',
+    wiki: 'Villa_de_Leyva',
     region: 'Boyacá',
     at: [-73.524, 5.633],
     category: 'culture',
@@ -200,6 +210,7 @@ export const OPTIONS: OptionIdea[] = [
   {
     id: 'opt-capurgana',
     name: 'Capurganá & Sapzurro',
+    wiki: 'Capurganá',
     region: 'Chocó · Darién Gap',
     at: [-77.352, 8.632],
     category: 'water',
@@ -217,27 +228,9 @@ export const OPTIONS: OptionIdea[] = [
     culture: 4,
   },
   {
-    id: 'opt-leticia',
-    name: 'Amazonas — Leticia & Puerto Nariño',
-    region: 'Amazonas',
-    at: [-70.03, -4.215],
-    category: 'spirit',
-    hook: 'Pink river dolphins, night canoes, three borders on one river',
-    why:
-      'Only reachable by air. Stay in a Ticuna community upriver, canoe flooded forest at dawn, swim with boto dolphins in Lago Tarapoto, walk with a guide who names 40 medicinal plants in an hour. Colombia\'s deepest cultural and ecological detour, and the least like the rest of the trip.',
-    daysNeeded: 5,
-    cost: 1100,
-    pairsWith: ['bogota'],
-    season: 'High water Mar–Jun (canoe the canopy) · low water Aug–Oct (beaches, walking)',
-    swapHint: 'Return flight from Bogotá. A trip in its own right — do it instead of the coffee region, not as well as.',
-    adventure: 4,
-    nature: 5,
-    spirit: 5,
-    culture: 5,
-  },
-  {
     id: 'opt-guaviare',
     name: 'San José del Guaviare',
+    wiki: 'San_José_del_Guaviare',
     region: 'Guaviare · Orinoquía–Amazon transition',
     at: [-72.64, 2.57],
     category: 'see',
@@ -257,6 +250,7 @@ export const OPTIONS: OptionIdea[] = [
   {
     id: 'opt-nevados',
     name: 'Paramillo del Quindío / PNN Los Nevados',
+    wiki: 'Los_Nevados_National_Natural_Park',
     region: 'Quindío / Caldas',
     at: [-75.4, 4.7],
     category: 'hike',
@@ -276,6 +270,7 @@ export const OPTIONS: OptionIdea[] = [
   {
     id: 'opt-mompox',
     name: 'Santa Cruz de Mompox',
+    wiki: 'Mompós',
     region: 'Bolívar · Río Magdalena',
     at: [-74.426, 9.242],
     category: 'culture',
@@ -295,6 +290,7 @@ export const OPTIONS: OptionIdea[] = [
   {
     id: 'opt-cali',
     name: 'Cali & the Pacific south-west',
+    wiki: 'Cali',
     region: 'Valle del Cauca',
     at: [-76.522, 3.437],
     category: 'culture',
@@ -314,6 +310,7 @@ export const OPTIONS: OptionIdea[] = [
   {
     id: 'opt-silvia',
     name: 'Silvia — Guambiano market Tuesday',
+    wiki: 'Silvia,_Cauca',
     region: 'Cauca',
     at: [-76.383, 2.613],
     category: 'culture',
@@ -333,6 +330,7 @@ export const OPTIONS: OptionIdea[] = [
   {
     id: 'opt-lajas',
     name: 'Santuario de Las Lajas',
+    wiki: 'Las_Lajas_Shrine',
     region: 'Nariño · Ecuadorian border',
     at: [-77.586, 0.805],
     category: 'spirit',
@@ -352,6 +350,7 @@ export const OPTIONS: OptionIdea[] = [
   {
     id: 'opt-yage',
     name: 'Yagé / ayahuasca ceremony, Putumayo lineage',
+    wiki: 'Ayahuasca',
     region: 'Putumayo (or a taita visiting near Bogotá)',
     at: [-76.65, 0.85],
     category: 'spirit',
@@ -371,6 +370,7 @@ export const OPTIONS: OptionIdea[] = [
   {
     id: 'opt-islafuerte',
     name: 'Isla Fuerte',
+    wiki: 'Isla_Fuerte',
     region: 'Córdoba · Caribbean',
     at: [-76.18, 9.39],
     category: 'water',
@@ -390,6 +390,7 @@ export const OPTIONS: OptionIdea[] = [
   {
     id: 'opt-honda-magdalena',
     name: 'Río Magdalena manatee & birding, Honda',
+    wiki: 'Honda,_Tolima',
     region: 'Tolima',
     at: [-74.735, 5.207],
     category: 'see',
@@ -409,6 +410,7 @@ export const OPTIONS: OptionIdea[] = [
   {
     id: 'opt-buritaca',
     name: 'Buritaca & Costeño Beach surf',
+    wiki: 'Palomino,_La_Guajira',
     region: 'Magdalena',
     at: [-73.769, 11.243],
     category: 'wellness',
@@ -428,6 +430,7 @@ export const OPTIONS: OptionIdea[] = [
   {
     id: 'opt-sanvicente',
     name: 'Termales San Vicente',
+    wiki: 'Santa_Rosa_de_Cabal',
     region: 'Risaralda',
     at: [-75.517, 4.867],
     category: 'wellness',

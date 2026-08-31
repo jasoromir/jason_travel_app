@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Page, TopBar } from '../components/Shell'
+import { TopSlot } from '../components/Stage'
 import { Btn, Card, Chip, Empty, Eyebrow, Meter, Rule, inputCls } from '../components/ui'
 import { AREAS } from '../data/areas'
 import { CATEGORIES, CATEGORY_MAP, catColor, catGlyph } from '../data/categories'
@@ -8,6 +9,9 @@ import { PLACE_MAP } from '../data/places'
 import type { CategoryId, Expense } from '../data/types'
 import { compactUsd, fmtDay, isoForDay, todayISO, usd } from '../lib/format'
 import { navigate } from '../lib/router'
+import { CONNECTIONS } from '../data/transport'
+import { pickedOption } from '../lib/scene'
+import { useMapScene } from '../store/useMap'
 import { actualByCategory, estimateFor, plannedByCategory, toUsd, useTrip } from '../store/useTrip'
 
 export default function Budget() {
@@ -20,16 +24,25 @@ export default function Budget() {
   const [showForm, setShowForm] = useState(false)
   const [mode, setMode] = useState<'estimate' | 'actual'>('estimate')
 
+  const picks = useTrip((s) => s.transportPicks)
   const live = items.filter((i) => i.status !== 'skipped')
   const plannedActivities = live.reduce((s, i) => s + estimateFor(i), 0)
   const fixed = BUDGET_EXTRAS.reduce((s, e) => s + e.amount, 0)
-  const estTotal = plannedActivities + fixed
+  const transport = useMemo(
+    () => CONNECTIONS.reduce((sum, c) => sum + (pickedOption(c, picks)?.price ?? 0), 0),
+    [picks],
+  )
+  const estTotal = plannedActivities + fixed + transport
+
+  // no map on the money screen
+  useMapScene({ height: 0 })
 
   const byCatPlan = useMemo(() => {
     const base = plannedByCategory(live)
     for (const e of BUDGET_EXTRAS) base[e.category] = (base[e.category] ?? 0) + e.amount
+    base.travel = (base.travel ?? 0) + transport
     return base
-  }, [live])
+  }, [live, transport])
 
   const byCatActual = useMemo(() => actualByCategory(expenses, copPerUsd), [expenses, copPerUsd])
   const actualTotal = useMemo(() => expenses.reduce((s, e) => s + toUsd(e, copPerUsd), 0), [expenses, copPerUsd])
@@ -75,6 +88,7 @@ export default function Budget() {
 
   return (
     <>
+      <TopSlot>
       <TopBar
         title="Budget"
         sub="Plan vs. reality"
@@ -97,6 +111,7 @@ export default function Budget() {
           </div>
         }
       />
+      </TopSlot>
 
       <Page>
         <div className="topo card overflow-hidden p-4">
@@ -118,15 +133,23 @@ export default function Budget() {
             <Meter value={actualTotal} max={estTotal} color="#38a37f" height={8} />
           </div>
           <div className="seam my-4" />
-          <div className="grid grid-cols-3 gap-3">
-            <Cell label="Activities" value={compactUsd(plannedActivities)} />
-            <Cell label="Fixed & transit" value={compactUsd(fixed)} color="var(--color-slate)" />
+          <div className="grid grid-cols-2 gap-x-4 gap-y-3">
+            <Cell label="Activities & beds" value={compactUsd(plannedActivities)} />
+            <Cell label="Internal transport" value={compactUsd(transport)} color="var(--color-brass)" />
+            <Cell label="Flights, insurance, food" value={compactUsd(fixed)} color="var(--color-slate)" />
             <Cell
               label="Left to spend"
               value={compactUsd(Math.max(0, estTotal - actualTotal))}
-              color="var(--color-brass)"
+              color="var(--color-jade)"
             />
           </div>
+          <button
+            type="button"
+            onClick={() => navigate('/transport')}
+            className="mt-3 w-full rounded-xl border border-bone-100/12 bg-ink-900/40 px-3 py-2 text-left text-[12px] text-bone-300 transition active:scale-[0.98]"
+          >
+            {CONNECTIONS.length} connections priced · tap to switch a flight for a bus →
+          </button>
         </div>
 
         <Rule label="By category" />
