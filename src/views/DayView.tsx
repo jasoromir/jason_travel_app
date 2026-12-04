@@ -17,7 +17,7 @@ import type { DaySpec, ItineraryItem, RoutePath } from '../data/types'
 import { compactUsd, fmtDay, hrs, toMinutes, usd } from '../lib/format'
 import { placeKeys } from '../lib/photos'
 import { back, navigate } from '../lib/router'
-import { connectionChips, connectionRoutes, dayPath, thinChips, uniqueRoutes } from '../lib/scene'
+import { connectionRoutes, dayPath, localFit, uniqueRoutes } from '../lib/scene'
 import { useMapScene, vh } from '../store/useMap'
 import { estimateFor, useTrip } from '../store/useTrip'
 
@@ -84,18 +84,21 @@ function DayInner({ spec }: { spec: DaySpec }) {
           glyph: String(idx + 1),
           rank: 1,
           label: p.name,
+          sub: it.start,
+          showLabel: it.status !== 'idea',
+          priority: 10 - idx / 100,
           dim: it.status === 'idea',
           onClick: () => navigate(`/place/${p.id}`),
         })
       })
-    out.push(...thinChips(connectionChips(conns, picks, () => navigate('/transport')), 0.45))
     return out
-  }, [items, conns, picks])
+  }, [items])
 
   const fitCoords = useMemo(() => {
-    const pts: [number, number][] = markers.filter((m) => !m.chip).map((m) => m.at)
-    routes.forEach((r) => pts.push(...r.coords))
-    return pts.length ? pts : [area?.center ?? [-74, 6]]
+    const pts: [number, number][] = markers.filter((m) => !m.dim).map((m) => m.at)
+    routes.filter((r) => r.kind === 'hike').forEach((r) => pts.push(...r.coords))
+    const local = localFit(pts)
+    return local.length ? local : [area?.center ?? [-74, 6]]
   }, [markers, routes, area])
 
   useMapScene({

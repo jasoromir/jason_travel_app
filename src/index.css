@@ -313,6 +313,31 @@
   animation: pin-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* label next to a pin — a div, so the pin's span hover/entry transforms never touch it */
+.pin-label {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: inherit;
+  white-space: nowrap;
+  pointer-events: none;
+  text-align: left;
+  line-height: 1.1;
+  color: var(--color-bone-100);
+  text-shadow: 0 1px 2px #070d0b, 0 0 6px #070d0b, 0 0 12px #070d0b;
+}
+.pin-label b {
+  font: 600 12px/1.1 var(--font-sans);
+}
+.pin-label i {
+  font: 500 9.5px/1.2 var(--font-mono);
+  font-style: normal;
+  letter-spacing: 0.06em;
+  color: var(--color-brass-soft);
+}
+
 /* bottom sheet */
 @keyframes sheet-up {
   from {

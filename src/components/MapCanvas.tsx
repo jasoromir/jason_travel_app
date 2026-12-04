@@ -18,6 +18,12 @@ export interface MapMarker {
   pulse?: boolean
   /** render a text pill instead of a circular pin — used for leg price/time */
   chip?: string
+  /** print the label next to the pin; hidden automatically when it would collide */
+  showLabel?: boolean
+  /** small second line under the label, e.g. "Day 9–12" */
+  sub?: string
+  /** higher wins when labels collide (default: rank) */
+  priority?: number
 }
 
 interface Props {
@@ -35,18 +41,73 @@ interface Props {
   onBackgroundClick?: () => void
 }
 
+const escapeHtml = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] as string)
+
+/**
+ * Labels and price pills never overlap: walk them in priority order and hide
+ * any that would cover a pin or a label already placed. Pins always stay.
+ */
+function declutterDom(container: HTMLElement) {
+  const pins = [...container.querySelectorAll<HTMLElement>('.pin')]
+  pins.sort((a, b) => Number(b.dataset.prio) - Number(a.dataset.prio))
+  const box = container.getBoundingClientRect()
+  const kept: DOMRect[] = []
+  for (const el of pins) if (!el.dataset.chip) kept.push(el.getBoundingClientRect())
+  const overlaps = (r: DOMRect) =>
+    kept.some((k) => r.left < k.right - 1 && r.right > k.left + 1 && r.top < k.bottom - 1 && r.bottom > k.top + 1)
+  for (const el of pins) {
+    const target = el.dataset.chip ? el : el.querySelector<HTMLElement>('.pin-label')
+    if (!target) continue
+    target.style.visibility = 'visible'
+    const fits = (r: DOMRect) =>
+      !(r.right > box.right - 4 || r.left < box.left + 4 || r.top < box.top || r.bottom > box.bottom) && !overlaps(r)
+    // labels try the right of the pin first, then the left
+    const sides = el.dataset.chip ? ['as-is'] : ['right', 'left', 'below', 'above']
+    let placed = false
+    for (const side of sides) {
+      const st = target.style
+      if (side === 'right' || side === 'left') {
+        st.top = '50%'
+        st.bottom = 'auto'
+        st.transform = 'translateY(-50%)'
+        st.left = side === 'right' ? `${target.dataset.gap}px` : 'auto'
+        st.right = side === 'left' ? `${target.dataset.gap}px` : 'auto'
+        st.textAlign = side === 'right' ? 'left' : 'right'
+        st.alignItems = side === 'right' ? 'flex-start' : 'flex-end'
+      } else if (side === 'below' || side === 'above') {
+        st.left = '50%'
+        st.right = 'auto'
+        st.transform = 'translateX(-50%)'
+        st.top = side === 'below' ? 'calc(100% + 3px)' : 'auto'
+        st.bottom = side === 'above' ? 'calc(100% + 3px)' : 'auto'
+        st.textAlign = 'center'
+        st.alignItems = 'center'
+      }
+      const r = target.getBoundingClientRect()
+      if (fits(r)) {
+        kept.push(r)
+        placed = true
+        break
+      }
+    }
+    if (!placed) target.style.visibility = 'hidden'
+  }
+}
+
 function markerEl(m: MapMarker) {
   const el = document.createElement('button')
   el.type = 'button'
   el.className = 'pin pin-in'
   const rank = m.rank ?? 1
-  const size = rank === 2 ? 42 : rank === 1 ? 30 : 14
+  const size = rank === 2 ? 40 : rank === 1 ? 26 : 14
   // a grouped pin says "4–7", so let it grow sideways
   const wide = m.glyph.length > 2
   el.style.width = wide ? `${size + 16}px` : `${size}px`
   el.style.height = `${size}px`
   el.style.opacity = m.dim ? '0.45' : '1'
   el.setAttribute('aria-label', m.label ?? m.id)
+  el.dataset.prio = String(m.priority ?? (m.chip ? -1 : rank))
+  if (m.chip) el.dataset.chip = '1'
 
   if (m.chip) {
     el.style.width = 'auto'
@@ -74,10 +135,18 @@ function markerEl(m: MapMarker) {
           background:radial-gradient(circle at 32% 26%, ${m.color}, ${m.color}bb 62%, ${m.color}66);
           border:1.5px solid rgba(246,241,228,.72);
           box-shadow:0 3px 12px rgba(7,13,11,.85), 0 0 18px ${m.color}55;
-          color:#070d0b;font-size:${wide ? 13 : rank === 2 ? 17 : 13}px;font-weight:700;line-height:1;
+          color:#070d0b;font-size:${wide ? 12 : rank === 2 ? 16 : 12}px;font-weight:700;line-height:1;
           font-family:'IBM Plex Mono',monospace;
         ">${m.glyph}</span>
       </span>`
+  }
+  if (m.showLabel && m.label && !m.chip) {
+    const lab = document.createElement('div')
+    lab.className = 'pin-label'
+    lab.dataset.gap = String((wide ? size + 16 : size) + 6)
+    lab.style.left = `${lab.dataset.gap}px`
+    lab.innerHTML = `<b>${escapeHtml(m.label)}</b>${m.sub ? `<i>${escapeHtml(m.sub)}</i>` : ''}`
+    el.appendChild(lab)
   }
   if (m.onClick) {
     el.addEventListener('click', (ev) => {
@@ -113,7 +182,7 @@ export default function MapCanvas({
   const markerKey = useMemo(
     () =>
       markers
-        .map((m) => `${m.id}:${m.rank ?? 1}:${m.color}:${m.glyph}:${m.chip ?? ''}:${m.dim ? 1 : 0}:${m.pulse ? 1 : 0}`)
+        .map((m) => `${m.id}:${m.rank ?? 1}:${m.color}:${m.glyph}:${m.chip ?? ''}:${m.dim ? 1 : 0}:${m.pulse ? 1 : 0}:${m.showLabel ? m.label : ''}:${m.sub ?? ''}`)
         .join('|'),
     [markers],
   )
@@ -231,6 +300,17 @@ export default function MapCanvas({
 
     if (onBackgroundClick) m.on('click', () => onBackgroundClick())
 
+    // keep labels readable while panning and zooming
+    let raf = 0
+    m.on('move', () => {
+      if (raf) return
+      raf = requestAnimationFrame(() => {
+        raf = 0
+        declutterDom(m.getContainer())
+      })
+    })
+    m.on('moveend', () => declutterDom(m.getContainer()))
+
     // the stage animates its height between views — keep the canvas in step
     const ro = new ResizeObserver((entries) => {
       // views without a map collapse the stage to 0 — resizing a WebGL canvas
@@ -297,6 +377,7 @@ export default function MapCanvas({
     markerRefs.current = markers.map((mk) =>
       new Marker({ element: markerEl(mk), anchor: 'center' }).setLngLat(mk.at).addTo(m),
     )
+    requestAnimationFrame(() => declutterDom(m.getContainer()))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [markerKey])
 

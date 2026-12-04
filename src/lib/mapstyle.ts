@@ -49,19 +49,16 @@ export const BASE_STYLE: StyleSpecification = {
       id: 'base-atlas',
       type: 'raster',
       source: 'atlas',
-      paint: {
-        'raster-opacity': 1,
-        'raster-saturation': -0.1,
-        'raster-contrast': 0.16,
-        'raster-hue-rotate': 118,
-        'raster-brightness-max': 0.72,
-      },
+      // brighter than before so coastlines, rivers and borders read on a phone in the sun
+      paint: { 'raster-opacity': 1, 'raster-saturation': 0, 'raster-contrast': 0.12, 'raster-hue-rotate': 105, 'raster-brightness-min': 0.03, 'raster-brightness-max': 0.95 },
     },
     {
       id: 'base-atlas-labels',
       type: 'raster',
       source: 'atlasLabels',
-      paint: { 'raster-opacity': 0.85, 'raster-saturation': -1, 'raster-brightness-min': 0.25 },
+      // Esri's dark labels get blurry when zoomed in over Colombia; our own pin labels take over there
+      maxzoom: 10.5,
+      paint: { 'raster-opacity': 1, 'raster-saturation': -1, 'raster-brightness-min': 0.42, 'raster-contrast': 0.2 },
     },
     {
       id: 'base-terrain',

@@ -31,9 +31,9 @@ export default function App() {
   }, [])
 
   const tab: typeof m.view =
-    m.view === 'area' || m.view === 'day' || m.view === 'place' || m.view === 'route'
+    m.view === 'area' || m.view === 'day' || m.view === 'place' || m.view === 'route' || m.view === 'timeline' || m.view === 'transport' || m.view === 'discover' || m.view === 'budget'
       ? 'overview'
-      : m.view === 'discover' || m.view === 'budget' || m.view === 'settings'
+      : m.view === 'settings'
         ? 'kit'
         : m.view
 

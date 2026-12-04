@@ -17,7 +17,7 @@ import type { Area, ItineraryItem, RoutePath } from '../data/types'
 import { compactUsd, fmtDay, hrs, toMinutes } from '../lib/format'
 import { areaKey, placeKeys, trailKeys } from '../lib/photos'
 import { back, navigate } from '../lib/router'
-import { connectionChips, connectionRoutes, uniqueRoutes } from '../lib/scene'
+import { connectionRoutes, localFit, uniqueRoutes } from '../lib/scene'
 import { useMapScene, vh } from '../store/useMap'
 import { estimateFor, useTrip } from '../store/useTrip'
 
@@ -100,6 +100,8 @@ function AreaInner({ area }: { area: Area }) {
         glyph: catGlyph(p.category),
         rank: 1,
         label: p.name,
+        showLabel: it.status !== 'idea' && it.status !== 'skipped',
+        priority: p.category === 'sleep' ? 3 : 1,
         dim: it.status === 'idea' || it.status === 'skipped',
         onClick: () => navigate(`/place/${p.id}`),
       })
@@ -117,14 +119,15 @@ function AreaInner({ area }: { area: Area }) {
         onClick: () => navigate(`/place/${p.id}`),
       })
     }
-    out.push(...connectionChips(conns, picks, () => navigate('/transport')))
     return out
-  }, [areaItems, extras, conns, picks])
+  }, [areaItems, extras])
 
   const fitCoords = useMemo(() => {
-    const pts: [number, number][] = markers.filter((m) => !m.chip).map((m) => m.at)
-    routes.forEach((r) => pts.push(...r.coords))
-    return pts.length ? pts : [area.center]
+    const pts: [number, number][] = markers.filter((m) => m.rank !== 0 && !m.dim).map((m) => m.at)
+    routes.filter((r) => r.kind === 'hike').forEach((r) => pts.push(...r.coords))
+    // a chapter can span two towns (Cartagena + Barranquilla), so allow a wider frame than a day
+    const local = localFit(pts, 160)
+    return local.length ? local : [area.center]
   }, [markers, routes, area.center])
 
   useMapScene({

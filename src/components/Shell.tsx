@@ -4,10 +4,8 @@ import type { Match } from '../lib/router'
 
 const TABS: { key: Match['view']; to: string; label: string; glyph: string }[] = [
   { key: 'today', to: '/today', label: 'Today', glyph: '✺' },
-  { key: 'overview', to: '/', label: 'Route', glyph: '◍' },
-  { key: 'timeline', to: '/timeline', label: 'Days', glyph: '☰' },
-  { key: 'transport', to: '/transport', label: 'Move', glyph: '→' },
-  { key: 'near', to: '/near', label: 'Near', glyph: '⌖' },
+  { key: 'overview', to: '/', label: 'Trip', glyph: '◍' },
+  { key: 'near', to: '/near', label: 'Near me', glyph: '⌖' },
   { key: 'kit', to: '/kit', label: 'Kit', glyph: '✚' },
 ]
 
@@ -34,13 +32,13 @@ export function TabBar({ active }: { active: Match['view'] }) {
                 />
               )}
               <span
-                className="font-mono text-[15px] leading-none transition-transform duration-200 group-active:scale-90"
+                className="font-mono text-[18px] leading-none transition-transform duration-200 group-active:scale-90"
                 style={{ color: on ? 'var(--color-brass)' : 'var(--color-bone-400)' }}
               >
                 {t.glyph}
               </span>
               <span
-                className="text-[9px] tracking-[0.06em] uppercase"
+                className="text-[10px] tracking-[0.06em] uppercase"
                 style={{ color: on ? 'var(--color-bone-100)' : 'var(--color-bone-400)' }}
               >
                 {t.label}

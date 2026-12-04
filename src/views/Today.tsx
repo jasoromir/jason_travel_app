@@ -18,7 +18,7 @@ import { currentDay, daysUntil, fmtDay, hrs, isoForDay, toMinutes, usd } from '.
 import { directionsUrl } from '../lib/geo'
 import { areaKey, placeKeys } from '../lib/photos'
 import { navigate } from '../lib/router'
-import { connectionChips, connectionRoutes, dayPath, pickedOption, thinChips } from '../lib/scene'
+import { connectionRoutes, dayPath, localFit, pickedOption } from '../lib/scene'
 import { describe, useDayWeather } from '../lib/weather'
 import { useMapScene, vh } from '../store/useMap'
 import { useTrip } from '../store/useTrip'
@@ -80,26 +80,33 @@ export default function Today() {
 
   // ── map ──────────────────────────────────────────────────────
   const markers = useMemo<MapMarker[]>(() => {
-    const ms: MapMarker[] = planned
-      .map((i) => PLACE_MAP[i.placeId])
-      .filter(Boolean)
-      .map((p) => ({
+    const seen = new Set<string>()
+    const ms: MapMarker[] = []
+    planned.forEach((it, idx) => {
+      const p = PLACE_MAP[it.placeId]
+      if (!p || seen.has(p.id)) return
+      seen.add(p.id)
+      ms.push({
         id: `t-${p.id}`,
         at: p.at,
         color: catColor(p.category),
-        glyph: catGlyph(p.category),
-        rank: p.id === sleep?.id ? 2 : 1,
+        glyph: String(idx + 1),
+        rank: 1,
         pulse: currentItem ? PLACE_MAP[currentItem.placeId]?.id === p.id : false,
         label: p.name,
+        sub: it.start,
+        showLabel: true,
+        priority: (currentItem?.placeId === p.id ? 20 : 10) - idx / 100,
         onClick: () => navigate(`/place/${p.id}`),
-      }))
-    return [...ms, ...thinChips(connectionChips(conns, picks), 0.08)]
-  }, [planned, sleep, currentItem, conns, picks])
+      })
+    })
+    return ms
+  }, [planned, currentItem])
 
   const routes = useMemo(() => [...connectionRoutes(conns, picks), ...dayPath(planned)], [conns, picks, planned])
   const fit = useMemo(() => {
-    const pts = [...markers.map((m) => m.at), ...conns.flatMap((c) => [c.fromAt, c.toAt])]
-    return pts.length ? pts : [area.center]
+    const pts = localFit(markers.map((m) => m.at))
+    return pts.length ? pts : conns.length ? [conns[0].fromAt, conns[conns.length - 1].toAt] : [area.center]
   }, [markers, conns, area])
 
   useMapScene({ height: vh(0.3, 200, 360), fit, padding: { top: 48, bottom: 40, left: 36, right: 36 }, routes, markers })

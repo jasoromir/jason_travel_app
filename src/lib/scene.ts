@@ -105,3 +105,21 @@ export const uniqueRoutes = (routes: (RoutePath | undefined)[]) => {
   }
   return out
 }
+
+/**
+ * Frame the map on where you actually are. Points far from the median (the
+ * other end of today's flight, a trailhead two hours away) are dropped from
+ * the framing, so a chapter or a day fills the map instead of sitting in a
+ * corner of a country-wide view. They are still drawn — just not fitted.
+ */
+export function localFit(points: LngLat[], maxKm = 70): LngLat[] {
+  if (points.length <= 2) return points
+  const med = (xs: number[]) => {
+    const s = [...xs].sort((a, b) => a - b)
+    return s[Math.floor(s.length / 2)]
+  }
+  const c: LngLat = [med(points.map((p) => p[0])), med(points.map((p) => p[1]))]
+  const deg = maxKm / 111
+  const near = points.filter((p) => Math.hypot((p[0] - c[0]) * Math.cos((c[1] * Math.PI) / 180), p[1] - c[1]) <= deg)
+  return near.length ? near : points
+}
