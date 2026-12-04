@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useUiState } from '../lib/uiState'
 import type { MapMarker } from '../components/MapCanvas'
 import { BaseMapSwitch } from '../components/MapControls'
 import Photo, { PhotoThumb } from '../components/Photo'
@@ -49,7 +50,7 @@ export default function Today() {
   const live = currentDay(startDate, TOTAL_DAYS)
   const toGo = daysUntil(startDate)
   const phase: 'before' | 'during' | 'after' = live ? 'during' : toGo > 0 ? 'before' : 'after'
-  const [day, setDay] = useState<number>(live ?? (phase === 'after' ? TOTAL_DAYS : 1))
+  const [day, setDay] = useUiState<number>('today-day', live ?? (phase === 'after' ? TOTAL_DAYS : 1))
   const isToday = live === day
 
   const spec = DAYS.find((d) => d.day === day) ?? DAYS[0]

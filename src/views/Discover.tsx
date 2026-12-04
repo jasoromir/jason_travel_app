@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useUiState } from '../lib/uiState'
 import type { MapMarker } from '../components/MapCanvas'
 import { BaseMapSwitch } from '../components/MapControls'
 import Photo from '../components/Photo'
@@ -27,7 +28,7 @@ export default function Discover() {
   const shortlist = useTrip((s) => s.shortlist)
   const toggleShortlist = useTrip((s) => s.toggleShortlist)
   const clearShortlist = useTrip((s) => s.clearShortlist)
-  const [tab, setTab] = useState<'ideas' | 'studio'>('ideas')
+  const [tab, setTab] = useUiState<'ideas' | 'studio'>('discover-tab', 'ideas')
   const [appetites, setAppetites] = useState<Appetite[]>([])
   const [maxDays, setMaxDays] = useState(5)
   const [budgetDays, setBudgetDays] = useState(28)

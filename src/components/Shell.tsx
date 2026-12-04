@@ -1,5 +1,9 @@
 import type { ReactNode } from 'react'
-import { navigate } from '../lib/router'
+import { AREA_MAP } from '../data/areas'
+import { DAYS } from '../data/itinerary'
+import { PLACE_MAP } from '../data/places'
+import { ROUTE_MAP } from '../data/routes'
+import { back, backTarget, navigate } from '../lib/router'
 import type { Match } from '../lib/router'
 
 const TABS: { key: Match['view']; to: string; label: string; glyph: string }[] = [
@@ -22,7 +26,7 @@ export function TabBar({ active }: { active: Match['view'] }) {
             <button
               key={t.key}
               type="button"
-              onClick={() => navigate(t.to)}
+              onClick={() => navigate(t.to, { tab: true })}
               className="group relative flex flex-1 flex-col items-center gap-1 py-2.5 transition"
             >
               {on && (
@@ -51,6 +55,56 @@ export function TabBar({ active }: { active: Match['view'] }) {
   )
 }
 
+/** A short, human name for a screen — used on back buttons. */
+export function screenName(path?: string): string {
+  if (!path) return ''
+  const [, kind, id] = path.split('/')
+  switch (kind) {
+    case '':
+    case undefined:
+      return 'Trip'
+    case 'today':
+      return 'Today'
+    case 'near':
+      return 'Near me'
+    case 'kit':
+      return 'Kit'
+    case 'day':
+      return `Day ${id}`
+    case 'area':
+      return AREA_MAP[id]?.short ?? 'Chapter'
+    case 'place':
+      return PLACE_MAP[id]?.name ?? 'Place'
+    case 'route':
+      return ROUTE_MAP[id]?.name ?? 'Trail'
+    case 'transport':
+      return 'Transport'
+    case 'timeline':
+      return 'Days'
+    case 'discover':
+      return 'Ideas'
+    case 'budget':
+      return 'Budget'
+    case 'settings':
+      return 'You'
+    default:
+      return 'Back'
+  }
+}
+
+/** Where "back" goes when there is no history: one level up. */
+function parentOf(path: string): string {
+  const [, kind, id] = path.split('/')
+  if (kind === 'place') return PLACE_MAP[id] ? `/area/${PLACE_MAP[id].areaId}` : '/'
+  if (kind === 'route') return ROUTE_MAP[id]?.areaId ? `/area/${ROUTE_MAP[id].areaId}` : '/'
+  if (kind === 'day') {
+    const d = DAYS.find((x) => String(x.day) === id)
+    return d ? `/area/${d.areaId}` : '/'
+  }
+  if (kind === 'settings' || kind === 'budget') return '/kit'
+  return '/'
+}
+
 export function TopBar({
   title,
   sub,
@@ -70,16 +124,7 @@ export function TopBar({
       style={{ paddingTop: 'var(--safe-t)' }}
     >
       <div className="mx-auto flex max-w-2xl items-center gap-3 px-4 py-3">
-        {onBack && (
-          <button
-            type="button"
-            onClick={onBack}
-            aria-label="Back"
-            className="grid size-9 shrink-0 place-items-center rounded-full border border-bone-100/12 bg-ink-700/60 font-mono text-[15px] text-bone-200 transition active:scale-90"
-          >
-            ‹
-          </button>
-        )}
+        {onBack && <BackButton onBack={onBack} />}
         <div className="min-w-0 flex-1">
           <h1
             className="truncate font-display text-[19px] leading-tight"
@@ -100,5 +145,22 @@ export function Page({ children, className = '' }: { children: ReactNode; classN
     <main className={`mx-auto max-w-2xl px-4 pt-4 ${className}`} style={{ paddingBottom: 'calc(84px + var(--safe-b))' }}>
       {children}
     </main>
+  )
+}
+
+function BackButton({ onBack }: { onBack: () => void }) {
+  const here = window.location.hash.replace(/^#/, '') || '/'
+  const target = backTarget() ?? parentOf(here)
+  const name = screenName(target)
+  return (
+    <button
+      type="button"
+      onClick={() => (onBack === back ? back(parentOf(here)) : onBack())}
+      aria-label={`Back to ${name}`}
+      className="flex h-9 max-w-[42%] shrink-0 items-center gap-1 rounded-full border border-bone-100/15 bg-ink-700/70 pr-3 pl-2.5 text-[12.5px] text-bone-100 transition active:scale-95"
+    >
+      <span className="font-mono text-[16px] leading-none text-brass">‹</span>
+      <span className="truncate">{name}</span>
+    </button>
   )
 }

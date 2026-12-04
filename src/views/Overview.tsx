@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
+import { useUiState } from '../lib/uiState'
 import type { MapMarker } from '../components/MapCanvas'
 import { BaseMapSwitch } from '../components/MapControls'
 import { PhotoThumb } from '../components/Photo'
@@ -97,7 +98,7 @@ function mainMove(day: number, picks: Record<string, number>) {
 export default function Overview() {
   const startDate = useTrip((s) => s.startDate)
   const picks = useTrip((s) => s.transportPicks)
-  const [frame, setFrame] = useState('all')
+  const [frame, setFrame] = useUiState('trip-frame', 'all')
 
   const today = currentDay(startDate, DAYS.length)
   const until = daysUntil(startDate)

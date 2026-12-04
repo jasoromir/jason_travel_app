@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
+import { useUiState } from '../lib/uiState'
 import type { MapMarker } from '../components/MapCanvas'
 import { BaseMapSwitch, MapLegend } from '../components/MapControls'
 import { Page, TopBar } from '../components/Shell'
@@ -37,7 +38,7 @@ const GROUPS: { kind: Connection['kind']; label: string; blurb: string }[] = [
 export default function TransportView() {
   const picks = useTrip((s) => s.transportPicks)
   const startDate = useTrip((s) => s.startDate)
-  const [filter, setFilter] = useState<Connection['kind'] | 'all'>('all')
+  const [filter, setFilter] = useUiState<Connection['kind'] | 'all'>('transport-filter', 'all')
 
   const shown = useMemo(
     () => (filter === 'all' ? CONNECTIONS : CONNECTIONS.filter((c) => c.kind === filter)),

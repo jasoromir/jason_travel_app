@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useUiState } from '../lib/uiState'
 import type { MapMarker } from '../components/MapCanvas'
 import { BaseMapSwitch } from '../components/MapControls'
 import Photo, { PhotoThumb } from '../components/Photo'
@@ -45,7 +46,7 @@ function AreaInner({ area }: { area: Area }) {
   const cycleStatus = useTrip((s) => s.cycleStatus)
   const hidden = useTrip((s) => s.hiddenCategories)
   const toggleCategory = useTrip((s) => s.toggleCategory)
-  const [dayFilter, setDayFilter] = useState<number | 'all'>('all')
+  const [dayFilter, setDayFilter] = useUiState<number | 'all'>(`area-${area.id}-day`, 'all')
   const [editing, setEditing] = useState<ItineraryItem | null>(null)
 
   const areaDays = useMemo(() => DAYS.filter((d) => d.areaId === area.id), [area.id])

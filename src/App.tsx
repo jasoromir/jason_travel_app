@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { TabBar } from './components/Shell'
 import Stage from './components/Stage'
-import { matchRoute, navigate, useHashRoute } from './lib/router'
+import { lastNav, matchRoute, navigate, savedScroll, useHashRoute } from './lib/router'
 import AreaView from './views/AreaView'
 import Budget from './views/Budget'
 import DayView from './views/DayView'
@@ -20,14 +20,24 @@ export default function App() {
   const { path } = useHashRoute()
   const m = matchRoute(path)
 
-  // every navigation starts at the top of the new screen
+  // new screens start at the top; going back returns to where you were. The map
+  // above the page animates its height, so re-apply the position a few times
+  // while the layout settles.
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+    if (lastNav !== 'pop') {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+      return
+    }
+    const y = savedScroll(path)
+    const timers = [0, 80, 250, 520].map((ms) =>
+      window.setTimeout(() => window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior }), ms),
+    )
+    return () => timers.forEach((t) => window.clearTimeout(t))
   }, [path])
 
   // Opening the app with no screen in the URL lands on Today — the one you need on the road.
   useEffect(() => {
-    if (!window.location.hash) navigate('/today')
+    if (!window.location.hash) navigate('/today', { replace: true })
   }, [])
 
   const tab: typeof m.view =

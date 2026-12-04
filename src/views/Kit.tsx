@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useUiState } from '../lib/uiState'
 import { Page, TopBar } from '../components/Shell'
 import { TopSlot } from '../components/Stage'
 import { Card, Chip, Eyebrow, Rule, inputCls } from '../components/ui'
@@ -37,7 +38,7 @@ export default function Kit() {
   const setCopPerEur = useTrip((s) => s.setCopPerEur)
   const setCopPerUsd = useTrip((s) => s.setCopPerUsd)
   const items = useTrip((s) => s.items)
-  const [open, setOpen] = useState<string | null>(null)
+  const [open, setOpen] = useUiState<string | null>('kit-open', null)
   const [showSlang, setShowSlang] = useState(false)
 
   const bookables = useMemo<Bookable[]>(() => {

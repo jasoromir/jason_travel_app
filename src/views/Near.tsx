@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
+import { useUiState } from '../lib/uiState'
 import type { MapMarker } from '../components/MapCanvas'
 import { BaseMapSwitch } from '../components/MapControls'
 import { PhotoThumb } from '../components/Photo'
@@ -70,10 +71,10 @@ export default function Near() {
   const todaySpec = live ? DAYS.find((d) => d.day === live) : undefined
   const defaultBase = todaySpec?.sleepPlaceId ? `sleep:${todaySpec.sleepPlaceId}` : `area:${todaySpec?.areaId ?? AREAS[0].id}`
 
-  const [useGps, setUseGps] = useState(false)
-  const [base, setBase] = useState<string>(defaultBase)
-  const [filter, setFilter] = useState<CategoryId | 'all'>('all')
-  const [limit, setLimit] = useState(25)
+  const [useGps, setUseGps] = useUiState('near-gps', false)
+  const [base, setBase] = useUiState<string>('near-base', defaultBase)
+  const [filter, setFilter] = useUiState<CategoryId | 'all'>('near-filter', 'all')
+  const [limit, setLimit] = useUiState('near-limit', 25)
   const geo = useGeolocation(useGps)
 
   const origin: { at: LngLat; label: string } = useMemo(() => {

@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
+import { useUiState } from '../lib/uiState'
 import { PhotoThumb } from '../components/Photo'
 import { Page, TopBar } from '../components/Shell'
 import { TopSlot } from '../components/Stage'
@@ -17,7 +18,7 @@ import { estimateFor, useTrip } from '../store/useTrip'
 export default function Timeline() {
   const startDate = useTrip((s) => s.startDate)
   const items = useTrip((s) => s.items)
-  const [filter, setFilter] = useState<string | 'all'>('all')
+  const [filter, setFilter] = useUiState<string | 'all'>('timeline-filter', 'all')
 
   const today = currentDay(startDate, DAYS.length)
 
