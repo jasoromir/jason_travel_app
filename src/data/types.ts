@@ -4,6 +4,7 @@ export type CategoryId =
   | 'see'
   | 'hike'
   | 'water'
+  | 'beach'
   | 'spirit'
   | 'culture'
   | 'adventure'

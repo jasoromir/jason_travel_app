@@ -12,6 +12,7 @@ export const CATEGORIES: Category[] = [
   { id: 'see', label: 'See', color: '#d9a13c', glyph: '◈', blurb: 'Miradors, plazas, ruins' },
   { id: 'hike', label: 'Hike', color: '#38a37f', glyph: '△', blurb: 'Trails, summits, cloud forest' },
   { id: 'water', label: 'Water', color: '#3ba9c4', glyph: '≈', blurb: 'Reefs, snorkel, dive, rivers' },
+  { id: 'beach', label: 'Beach', color: '#e8c07a', glyph: '◒', blurb: 'Sand, swims and where not to swim' },
   { id: 'spirit', label: 'Spirit', color: '#a67cc9', glyph: '✧', blurb: 'Sacred ground, ceremony, silence' },
   { id: 'culture', label: 'Culture', color: '#d2607f', glyph: '❋', blurb: 'Barrios, music, craft, memory' },
   { id: 'adventure', label: 'Adventure', color: '#e0763a', glyph: '⚡', blurb: 'Rope, wind, whitewater, caves' },

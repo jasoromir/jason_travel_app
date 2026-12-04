@@ -7,12 +7,24 @@ import { isoForDay, slug, toMinutes } from '../lib/format'
 
 export type BaseMap = 'atlas' | 'terrain' | 'satellite'
 
+export interface Booking {
+  ref?: string
+  contact?: string
+  note?: string
+}
+
 interface TripState {
   startDate: string
   items: ItineraryItem[]
   shortlist: string[]
   expenses: Expense[]
   copPerUsd: number
+  /** pesos per euro, for the converter in the Kit */
+  copPerEur: number
+  setCopPerEur: (n: number) => void
+  /** booking references, keyed by place or connection id */
+  bookings: Record<string, Booking>
+  setBooking: (key: string, patch: Partial<Booking>) => void
   hiddenCategories: CategoryId[]
   baseMap: BaseMap
   seenIntro: boolean
@@ -58,6 +70,8 @@ export const useTrip = create<TripState>()(
       shortlist: [],
       expenses: [],
       copPerUsd: 4100,
+      copPerEur: 4500,
+      bookings: {},
       hiddenCategories: [],
       baseMap: 'atlas',
       seenIntro: false,
@@ -78,6 +92,14 @@ export const useTrip = create<TripState>()(
 
       setStartDate: (iso) => set({ startDate: iso }),
       setCopPerUsd: (n) => set({ copPerUsd: n > 0 ? n : 4100 }),
+      setCopPerEur: (n) => set({ copPerEur: n > 0 ? n : 4500 }),
+      setBooking: (key, patch) =>
+        set((s) => {
+          const next = { ...s.bookings, [key]: { ...s.bookings[key], ...patch } }
+          const b = next[key]
+          if (!b.ref?.trim() && !b.contact?.trim() && !b.note?.trim()) delete next[key]
+          return { bookings: next }
+        }),
       setBaseMap: (b) => set({ baseMap: b }),
       toggleCategory: (c) =>
         set((s) => ({
@@ -131,6 +153,8 @@ export const useTrip = create<TripState>()(
             shortlist: Array.isArray(parsed.shortlist) ? parsed.shortlist : [],
             expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
             copPerUsd: typeof parsed.copPerUsd === 'number' ? parsed.copPerUsd : get().copPerUsd,
+            copPerEur: typeof parsed.copPerEur === 'number' ? parsed.copPerEur : get().copPerEur,
+            bookings: parsed.bookings && typeof parsed.bookings === 'object' ? parsed.bookings : get().bookings,
             checks: parsed.checks && typeof parsed.checks === 'object' ? parsed.checks : get().checks,
             photoOverrides:
               parsed.photoOverrides && typeof parsed.photoOverrides === 'object'
@@ -149,16 +173,17 @@ export const useTrip = create<TripState>()(
     }),
     {
       name: 'ruta-salvaje-v1',
-      version: 2,
+      version: 3,
       /**
-       * v2 reversed the route (Bogotá → coffee → Antioquia → Sierra → islands)
-       * and grew from 24 to 26 days, so every stored item points at the wrong
-       * day. Reset the plan but keep the things you typed: expenses, checklists,
-       * photos and the shortlist.
+       * v2 reversed the route and grew from 24 to 26 days; v3 is the booked
+       * 28-day trip (28 Jan – 24 Feb 2027, Carnival + Rosario, home from
+       * Palomino). Each time every stored item points at the wrong day, so reset
+       * the plan and dates but keep what you typed: expenses, checklists, photos
+       * and the shortlist.
        */
       migrate: (state, from) => {
         const s = state as Partial<TripState>
-        if (from >= 2) return s as TripState
+        if (from >= 3) return s as TripState
         return { ...s, items: SEED_ITEMS, startDate: DEFAULT_START } as TripState
       },
     },
@@ -223,6 +248,8 @@ export function exportPayload(s: TripState) {
       shortlist: s.shortlist,
       expenses: s.expenses,
       copPerUsd: s.copPerUsd,
+      copPerEur: s.copPerEur,
+      bookings: s.bookings,
       checks: s.checks,
       photoOverrides: s.photoOverrides,
       transportPicks: s.transportPicks,

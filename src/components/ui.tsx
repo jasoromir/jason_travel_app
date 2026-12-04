@@ -20,11 +20,11 @@ export function Chip({
   size?: 'sm' | 'md'
 }) {
   const c = color ?? '#9aa198'
+  // a chip with nothing to do is a label, not a button — and must not nest inside one
+  const Tag = onClick ? 'button' : 'span'
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={!onClick}
+    <Tag
+      {...(onClick ? { type: 'button' as const, onClick } : {})}
       className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border transition-all duration-200 ${
         size === 'sm' ? 'px-2 py-[3px] text-[10px]' : 'px-2.5 py-1 text-[11px]'
       } ${onClick ? 'active:scale-95 cursor-pointer' : ''}`}
@@ -36,7 +36,7 @@ export function Chip({
       }}
     >
       {children}
-    </button>
+    </Tag>
   )
 }
 

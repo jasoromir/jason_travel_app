@@ -40,6 +40,9 @@ export interface Match {
     | 'settings'
     | 'timeline'
     | 'transport'
+    | 'today'
+    | 'near'
+    | 'kit'
   id?: string
 }
 
@@ -65,6 +68,12 @@ export function matchRoute(path: string): Match {
       return { view: 'settings' }
     case 'timeline':
       return { view: 'timeline' }
+    case 'today':
+      return { view: 'today' }
+    case 'near':
+      return { view: 'near' }
+    case 'kit':
+      return { view: 'kit' }
     default:
       return { view: 'overview' }
   }

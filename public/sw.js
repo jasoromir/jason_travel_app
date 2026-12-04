@@ -4,7 +4,7 @@
  * no signal. Map tiles: cache-first with a hard cap, so panning around Minca
  * on wifi means you still have those tiles in the Sierra.
  */
-const SHELL = 'rs-shell-v1'
+const SHELL = 'rs-shell-v2'
 const TILES = 'rs-tiles-v1'
 const TILE_CAP = 1200
 
@@ -81,7 +81,27 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
-  // same-origin app shell: cache-first, refresh in the background
+  // the page itself: network first (3 s), so a new deploy shows up on the first
+  // open instead of the second; fall back to the cached copy with no signal
+  if (request.mode === 'navigate' && url.origin === self.location.origin) {
+    event.respondWith(
+      caches.open(SHELL).then(async (cache) => {
+        try {
+          const res = await Promise.race([
+            fetch(request),
+            new Promise((_, reject) => setTimeout(() => reject(new Error('slow')), 3000)),
+          ])
+          if (res.ok) cache.put(request, res.clone())
+          return res
+        } catch {
+          return (await cache.match(request)) ?? (await cache.match('./index.html')) ?? new Response('Offline', { status: 503 })
+        }
+      }),
+    )
+    return
+  }
+
+  // same-origin hashed assets: cache-first, refresh in the background
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.open(SHELL).then(async (cache) => {

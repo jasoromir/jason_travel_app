@@ -1,6 +1,6 @@
 # Ruta Salvaje — Colombia
 
-A field journal for a 26-day Colombia expedition, south to north, finishing horizontal on a reef.
+A field journal for a 28-day Colombia trip (28 Jan – 24 Feb 2027): coffee country, Medellín, the Barranquilla Carnival, the Rosario reef, the Lost City and Tayrona, finishing horizontal in Palomino.
 Offline-first web app: one continuous map, colour-coded chapters, day-by-day timelines, 19 trails
 with elevation profiles and entry-fee tricks, every connection between towns priced across plane /
 bus / boat, and a budget that goes from estimate to reality.
@@ -9,9 +9,10 @@ bus / boat, and a budget that goes from estimate to reality.
 
 ## The route
 
-Bogotá → Eje Cafetero → Medellín & Guatapé → Minca → **Ciudad Perdida** → Santa Marta → Tayrona &
-Palomino → Cartagena → **Islas de San Bernardo**. Altitude first while the lungs are fresh, the
-four-day trek in the middle, and the last three days with nothing scheduled.
+Bogotá → Eje Cafetero → Medellín → Cartagena & the **Barranquilla Carnival** → **Islas del Rosario** →
+Santa Marta → **Ciudad Perdida** → Minca → Tayrona → Palomino → fly Santa Marta → Bogotá → home.
+Built around three dates: the Batalla de Flores (Sat 6 Feb), Tayrona's yearly closure (usually 1–15 Feb,
+so the trek happens while it is shut) and the 22:00 flight home on 24 Feb, reached the same day from Palomino.
 
 ## What it does
 
@@ -25,7 +26,7 @@ four-day trek in the middle, and the last three days with nothing scheduled.
 | **Place detail** | Why it is worth it, best time of day, field notes, booking advice, how to get there, and a hand-off to Google Maps / OSM. |
 | **Find** | 22 alternative detours scored on adventure / nature / spirit / culture. Star them; the Route Studio slots them into the route in geographic order and tells you how many days over you are and what to give up. |
 | **Money** | Estimate vs. logged, by category and chapter, in COP or USD, with a settle-up between two people. |
-| **You** | Trip dates (change one field and all 26 days re-date), exchange rate, prep checklists, export/import for syncing between phones. |
+| **You** | Trip dates (change one field and all 28 days re-date), exchange rate, prep checklists, export/import for syncing between phones. |
 
 ## Design and data notes
 

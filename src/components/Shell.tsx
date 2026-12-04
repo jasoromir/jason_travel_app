@@ -3,12 +3,12 @@ import { navigate } from '../lib/router'
 import type { Match } from '../lib/router'
 
 const TABS: { key: Match['view']; to: string; label: string; glyph: string }[] = [
+  { key: 'today', to: '/today', label: 'Today', glyph: '✺' },
   { key: 'overview', to: '/', label: 'Route', glyph: '◍' },
   { key: 'timeline', to: '/timeline', label: 'Days', glyph: '☰' },
   { key: 'transport', to: '/transport', label: 'Move', glyph: '→' },
-  { key: 'discover', to: '/discover', label: 'Find', glyph: '✧' },
-  { key: 'budget', to: '/budget', label: 'Money', glyph: '₡' },
-  { key: 'settings', to: '/settings', label: 'You', glyph: '⚙' },
+  { key: 'near', to: '/near', label: 'Near', glyph: '⌖' },
+  { key: 'kit', to: '/kit', label: 'Kit', glyph: '✚' },
 ]
 
 export function TabBar({ active }: { active: Match['view'] }) {

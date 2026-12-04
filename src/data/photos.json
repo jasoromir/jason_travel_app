@@ -2,14 +2,32 @@
  "area:bogota": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Bogota%2C_Colombia_%2836668708290%29.jpg/1280px-Bogota%2C_Colombia_%2836668708290%29.jpg"
  },
+ "area:cartagena": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Museo_Naval_del_Caribe.JPG/1280px-Museo_Naval_del_Caribe.JPG"
+ },
+ "area:ciudad-perdida": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/CIUDAD_PERDIDA_2.jpg/1280px-CIUDAD_PERDIDA_2.jpg"
+ },
  "area:eje-cafetero": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/View_of_Salento%2C_Colombia_01.jpg/1280px-View_of_Salento%2C_Colombia_01.jpg"
  },
  "area:medellin": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/El_Poblado_Medell%C3%ADn.jpg"
  },
- "area:ciudad-perdida": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/CIUDAD_PERDIDA_2.jpg/1280px-CIUDAD_PERDIDA_2.jpg"
+ "area:minca": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/La_costa_desde_la_Sierra_Nevada_-_panoramio.jpg/1280px-La_costa_desde_la_Sierra_Nevada_-_panoramio.jpg",
+  "credit": "diego_cue",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:La_costa_desde_la_Sierra_Nevada_-_panoramio.jpg"
+ },
+ "area:rosario": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Karibiska_havet_i_Colombia.jpg"
+ },
+ "area:san-bernardo": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Santa_Cruz_del_Islote_%2853557597857%29.jpg/1280px-Santa_Cruz_del_Islote_%2853557597857%29.jpg",
+  "credit": "Juan Sebastián Echeverry from Manizales, Colombia",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Santa_Cruz_del_Islote_(53557597857).jpg"
  },
  "area:santa-marta": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Bah%C3%ADa_de_Santa_Marta.jpg/1280px-Bah%C3%ADa_de_Santa_Marta.jpg"
@@ -20,419 +38,32 @@
   "license": "CC BY 2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Arrecifes.jpg"
  },
- "area:cartagena": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Museo_Naval_del_Caribe.JPG/1280px-Museo_Naval_del_Caribe.JPG"
- },
- "area:san-bernardo": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Santa_Cruz_del_Islote_%2853557597857%29.jpg/1280px-Santa_Cruz_del_Islote_%2853557597857%29.jpg",
-  "credit": "Juan Sebastián Echeverry from Manizales, Colombia",
-  "license": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Santa_Cruz_del_Islote_(53557597857).jpg"
- },
- "place:bog-hostel": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/BOG_La_Candelaria_alta.JPG/1280px-BOG_La_Candelaria_alta.JPG"
- },
- "place:bog-oro": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/BOG_04_2012_Museo_de_Oro_1273.JPG/1280px-BOG_04_2012_Museo_de_Oro_1273.JPG"
- },
- "place:bog-candelaria": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/BOG_La_Candelaria_alta.JPG/1280px-BOG_La_Candelaria_alta.JPG"
- },
- "place:bog-monserrate": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/2017_Bogot%C3%A1_Bas%C3%ADlica_del_Se%C3%B1or_Ca%C3%ADdo_de_Monserrate.jpg/1280px-2017_Bogot%C3%A1_Bas%C3%ADlica_del_Se%C3%B1or_Ca%C3%ADdo_de_Monserrate.jpg"
- },
- "place:bog-chorrera": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Blechnum_loxense.jpg/1280px-Blechnum_loxense.jpg",
-  "credit": "iNaturalist user: fabien_anthelme",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Blechnum_loxense.jpg"
- },
- "place:bog-lavieja": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Entrada_quebrada_la_vieja.jpg/1280px-Entrada_quebrada_la_vieja.jpg",
-  "credit": "Gokublack2024",
-  "license": "CC0",
-  "page": "https://commons.wikimedia.org/wiki/File:Entrada_quebrada_la_vieja.jpg"
- },
- "place:bog-paloquemao": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Plaza_Samper_Mendoza_06.jpg",
-  "credit": "Zolsemiya",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Plaza_Samper_Mendoza_06.jpg"
- },
- "place:bog-usaquen": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Bogot%C3%A1_-_aerial_view_-_Country_Club.jpg"
- },
- "place:bog-zipaquira": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/The_creation_of_man_-_Zipaquira.JPG/1280px-The_creation_of_man_-_Zipaquira.JPG"
- },
- "place:bog-guatavita": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/LagunaDeGuatavita.jpg",
-  "credit": "Masanalv",
-  "license": "CC BY 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:LagunaDeGuatavita.jpg"
- },
- "place:bog-ajiaco": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Placa_la_puerta_falsa.jpg/1280px-Placa_la_puerta_falsa.jpg",
-  "credit": "cesar.cely",
+ "hl:hike-arvi:1": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/El_Tambo%2C_Medell%C3%ADn%2C_Antioquia%2C_Colombia_-_panoramio_%283%29.jpg/1280px-El_Tambo%2C_Medell%C3%ADn%2C_Antioquia%2C_Colombia_-_panoramio_%283%29.jpg",
+  "credit": "Zack Knowles",
   "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Placa_la_puerta_falsa.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:El_Tambo,_Medell%C3%ADn,_Antioquia,_Colombia_-_panoramio_(3).jpg"
  },
- "place:sal-hostel": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/View_of_Salento%2C_Colombia_01.jpg/1280px-View_of_Salento%2C_Colombia_01.jpg"
- },
- "place:sal-cocora": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Valle_del_cocora_-_general_view.jpg"
- },
- "place:sal-santa-rita": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/View_of_Salento%2C_Colombia_01.jpg/1280px-View_of_Salento%2C_Colombia_01.jpg"
- },
- "place:sal-coffee": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Paisaje-Cafetero-Colombiano.png",
-  "credit": "Jyon",
+ "hl:hike-arvi:2": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/El_Tambo%2C_Medell%C3%ADn%2C_Antioquia%2C_Colombia_-_panoramio_%283%29.jpg/1280px-El_Tambo%2C_Medell%C3%ADn%2C_Antioquia%2C_Colombia_-_panoramio_%283%29.jpg",
+  "credit": "Zack Knowles",
   "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Paisaje-Cafetero-Colombiano.png"
+  "page": "https://commons.wikimedia.org/wiki/File:El_Tambo,_Medell%C3%ADn,_Antioquia,_Colombia_-_panoramio_(3).jpg"
  },
- "place:sal-filandia": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Filandia.jpg",
-  "credit": "Hdhdhdyboot",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Filandia.jpg"
- },
- "place:sal-barbas": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Andinobates_bombetes.jpg/1280px-Andinobates_bombetes.jpg",
+ "hl:hike-barbas-bremen:0": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Andinobates_bombetes.jpg/1280px-Andinobates_bombetes.jpg",
   "credit": "Biodiego88",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Andinobates_bombetes.jpg"
  },
- "place:sal-termales": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Imagen_de_los_Termales_de_Santa_Rosa_de_Cabal.jpg/1280px-Imagen_de_los_Termales_de_Santa_Rosa_de_Cabal.jpg",
-  "credit": "Colombia Turiscol",
-  "license": "CC0",
-  "page": "https://commons.wikimedia.org/wiki/File:Imagen_de_los_Termales_de_Santa_Rosa_de_Cabal.jpg"
+ "hl:hike-barbas-bremen:1": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Alouatta_seniculus_Sorocaba.JPG/1280px-Alouatta_seniculus_Sorocaba.JPG"
  },
- "place:sal-trucha": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Salento%2C_Quindio%2C_Colombia_-_panoramio_-_Jimmy_G%C3%B3mez_N_%2879%29.jpg/1280px-Salento%2C_Quindio%2C_Colombia_-_panoramio_-_Jimmy_G%C3%B3mez_N_%2879%29.jpg",
-  "credit": "Jimmy Gómez N",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Salento,_Quindio,_Colombia_-_panoramio_-_Jimmy_G%C3%B3mez_N_(79).jpg"
- },
- "place:sal-tejo": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Salento%2C_Quindio%2C_Colombia_-_panoramio_-_Jimmy_G%C3%B3mez_N_%2816%29.jpg/1280px-Salento%2C_Quindio%2C_Colombia_-_panoramio_-_Jimmy_G%C3%B3mez_N_%2816%29.jpg",
-  "credit": "Jimmy Gómez N",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Salento,_Quindio,_Colombia_-_panoramio_-_Jimmy_G%C3%B3mez_N_(16).jpg"
- },
- "place:sal-yoga": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Calle_5%2C_Salento_04.jpg/1280px-Calle_5%2C_Salento_04.jpg",
-  "credit": "Bernard Gagnon",
+ "hl:hike-barbas-bremen:2": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Dendropsophus_columbianus_29452862.jpg/1280px-Dendropsophus_columbianus_29452862.jpg",
+  "credit": "Oscar Marín",
   "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Calle_5,_Salento_04.jpg"
- },
- "place:gua-zocalos": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Guatap%C3%A9%2C_Colombia%2C_2015_by_Julian_Andres_Carmona_Serrato_%28Unsplash%29.jpg/1280px-Guatap%C3%A9%2C_Colombia%2C_2015_by_Julian_Andres_Carmona_Serrato_%28Unsplash%29.jpg",
-  "credit": "Julian Andres Carmona Serrato juliancs",
-  "license": "CC0",
-  "page": "https://commons.wikimedia.org/wiki/File:Guatap%C3%A9,_Colombia,_2015_by_Julian_Andres_Carmona_Serrato_(Unsplash).jpg"
- },
- "place:gua-kayak": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/El_Cordero_1_-_Obra_de_Augusto_Parraz.jpg/1280px-El_Cordero_1_-_Obra_de_Augusto_Parraz.jpg",
-  "credit": "[Augusto Parráz]]",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:El_Cordero_1_-_Obra_de_Augusto_Parraz.jpg"
- },
- "place:minca-finca": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Fincas_cafeteras_-_Sierra_Nevada_-_panoramio.jpg/1280px-Fincas_cafeteras_-_Sierra_Nevada_-_panoramio.jpg",
-  "credit": "diego_cue",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Fincas_cafeteras_-_Sierra_Nevada_-_panoramio.jpg"
- },
- "place:minca-yoga": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Nyridela_acroxantha_457701243.jpg/1280px-Nyridela_acroxantha_457701243.jpg",
-  "credit": "Jean-Paul Boerekamps",
-  "license": "CC0",
-  "page": "https://commons.wikimedia.org/wiki/File:Nyridela_acroxantha_457701243.jpg"
- },
- "place:minca-pozoazul": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/La_costa_desde_la_Sierra_Nevada_-_panoramio_%281%29.jpg/1280px-La_costa_desde_la_Sierra_Nevada_-_panoramio_%281%29.jpg",
-  "credit": "diego_cue",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:La_costa_desde_la_Sierra_Nevada_-_panoramio_(1).jpg"
- },
- "place:cp-trek": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/CIUDAD_PERDIDA_2.jpg/1280px-CIUDAD_PERDIDA_2.jpg"
- },
- "place:cp-teyuna": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/CIUDAD_PERDIDA_2.jpg/1280px-CIUDAD_PERDIDA_2.jpg"
- },
- "place:cp-river": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/CIUDAD_PERDIDA_2.jpg/1280px-CIUDAD_PERDIDA_2.jpg"
- },
- "place:smr-hostel": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Bah%C3%ADa_de_Santa_Marta.jpg/1280px-Bah%C3%ADa_de_Santa_Marta.jpg"
- },
- "place:smr-playa-cristal": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Arrecifes.jpg",
-  "credit": "Ben Bowes",
-  "license": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Arrecifes.jpg"
- },
- "place:smr-ceviche": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Club_Med_2_Santa_Marta.jpg/1280px-Club_Med_2_Santa_Marta.jpg",
-  "credit": "Drlorente97",
-  "license": "CC0",
-  "page": "https://commons.wikimedia.org/wiki/File:Club_Med_2_Santa_Marta.jpg"
- },
- "place:smr-quinta": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Terminal_de_buses_de_Santa_Marta.jpg/1280px-Terminal_de_buses_de_Santa_Marta.jpg",
-  "credit": "Taggen",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Terminal_de_buses_de_Santa_Marta.jpg"
- },
- "place:tay-coast": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Arrecifes.jpg",
-  "credit": "Ben Bowes",
-  "license": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Arrecifes.jpg"
- },
- "place:tay-piscina": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Arrecifes.jpg",
-  "credit": "Ben Bowes",
-  "license": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Arrecifes.jpg"
- },
- "place:tay-hammock": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Arrecifes.jpg",
-  "credit": "Ben Bowes",
-  "license": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Arrecifes.jpg"
- },
- "place:tay-pueblito": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Arrecifes.jpg",
-  "credit": "Ben Bowes",
-  "license": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Arrecifes.jpg"
- },
- "place:tay-valencia": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Rawwrr%21_2_%285989100604%29.jpg",
-  "credit": "Alberto Alonso G from London, United Kingdom",
-  "license": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Rawwrr!_2_(5989100604).jpg"
- },
- "place:pal-cabana": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Palomino_beach.JPG/1280px-Palomino_beach.JPG",
-  "credit": "Uhkabu",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Palomino_beach.JPG"
- },
- "place:pal-tubing": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Desembocadura_del_Rio_Palomino_-_panoramio.jpg/1280px-Desembocadura_del_Rio_Palomino_-_panoramio.jpg",
-  "credit": "Wbeimar Muñoz Gonzàl…",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Desembocadura_del_Rio_Palomino_-_panoramio.jpg"
- },
- "place:tay-playa-brava": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Arrecifes.jpg",
-  "credit": "Ben Bowes",
-  "license": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Arrecifes.jpg"
- },
- "place:ctg-walled": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Museo_Naval_del_Caribe.JPG/1280px-Museo_Naval_del_Caribe.JPG"
- },
- "place:ctg-getsemani": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Museo_Naval_del_Caribe.JPG/1280px-Museo_Naval_del_Caribe.JPG"
- },
- "place:ctg-food": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Museo_Naval_del_Caribe.JPG/1280px-Museo_Naval_del_Caribe.JPG"
- },
- "place:sb-snorkel": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Mucura_DSC03477_%2833860714012%29.jpg/1280px-Mucura_DSC03477_%2833860714012%29.jpg",
-  "credit": "Carlos Felipe Pardo from Bogota, Colombia",
-  "license": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Mucura_DSC03477_(33860714012).jpg"
- },
- "place:sb-dive": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Mucura_DSC03465_%2833632588140%29.jpg/1280px-Mucura_DSC03465_%2833632588140%29.jpg",
-  "credit": "Carlos Felipe Pardo from Bogota, Colombia",
-  "license": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Mucura_DSC03465_(33632588140).jpg"
- },
- "place:sb-islote": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Santa_Cruz_del_Islote_%2853558447811%29.jpg/1280px-Santa_Cruz_del_Islote_%2853558447811%29.jpg",
-  "credit": "Juan Sebastián Echeverry from Manizales, Colombia",
-  "license": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Santa_Cruz_del_Islote_(53558447811).jpg"
- },
- "place:sb-hammock-day": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Mucura_DSC03477_%2833860714012%29.jpg/1280px-Mucura_DSC03477_%2833860714012%29.jpg",
-  "credit": "Carlos Felipe Pardo from Bogota, Colombia",
-  "license": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Mucura_DSC03477_(33860714012).jpg"
- },
- "option:opt-nuqui": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/SUNSET_BEACH_NUQUI_CHOCO_COLOMBIA_1.jpg/1280px-SUNSET_BEACH_NUQUI_CHOCO_COLOMBIA_1.jpg",
-  "credit": "leonardo cadavid perdomo",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:SUNSET_BEACH_NUQUI_CHOCO_COLOMBIA_1.jpg"
- },
- "option:opt-villadeleyva": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Balc%C3%B3n_en_la_Plaza_Central_%E2%80%94_Villa_de_Leyva%2C_Boyac%C3%A1%2C_Colombia.jpg/1280px-Balc%C3%B3n_en_la_Plaza_Central_%E2%80%94_Villa_de_Leyva%2C_Boyac%C3%A1%2C_Colombia.jpg",
-  "credit": "Foturcolombia",
-  "license": "CC BY 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Balc%C3%B3n_en_la_Plaza_Central_%E2%80%94_Villa_de_Leyva,_Boyac%C3%A1,_Colombia.jpg"
- },
- "option:opt-capurgana": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Capurgan%C3%A1%2C_centro.JPG/1280px-Capurgan%C3%A1%2C_centro.JPG",
-  "credit": "P.sutermeister",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Capurgan%C3%A1,_centro.JPG"
- },
- "option:opt-guaviare": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Aeropuerto_Antinarcoticos%2C_San_Jose_del_Guaviare_-_panoramio.jpg/1280px-Aeropuerto_Antinarcoticos%2C_San_Jose_del_Guaviare_-_panoramio.jpg",
-  "credit": "CarlosE Duarte",
-  "license": "CC BY 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Aeropuerto_Antinarcoticos,_San_Jose_del_Guaviare_-_panoramio.jpg"
- },
- "option:opt-nevados": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Nevado_del_quindio_-_servicio_geologico_de_colombia.jpg/1280px-Nevado_del_quindio_-_servicio_geologico_de_colombia.jpg",
-  "credit": "Servicio Geológico Colombiano",
-  "license": "CC0",
-  "page": "https://commons.wikimedia.org/wiki/File:Nevado_del_quindio_-_servicio_geologico_de_colombia.jpg"
- },
- "option:opt-mompox": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Mompox_-_Chiesa_di_Santa_Barbara.jpg/1280px-Mompox_-_Chiesa_di_Santa_Barbara.jpg",
-  "credit": "O--o",
-  "license": "CC BY 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Mompox_-_Chiesa_di_Santa_Barbara.jpg"
- },
- "option:opt-cali": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Parrandon_vallenato_en_cali.jpg",
-  "credit": "Jhonatan mancera",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Parrandon_vallenato_en_cali.jpg"
- },
- "route:hike-monserrate": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/2017_Bogot%C3%A1_Bas%C3%ADlica_del_Se%C3%B1or_Ca%C3%ADdo_de_Monserrate.jpg/1280px-2017_Bogot%C3%A1_Bas%C3%ADlica_del_Se%C3%B1or_Ca%C3%ADdo_de_Monserrate.jpg"
- },
- "hl:hike-monserrate:1": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Bombus_hortulanus_7570578.jpg/1280px-Bombus_hortulanus_7570578.jpg",
-  "credit": "juan_carlos_caicedo_hernandez",
-  "license": "CC BY 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Bombus_hortulanus_7570578.jpg"
- },
- "hl:hike-monserrate:2": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/2017_Bogot%C3%A1_Bas%C3%ADlica_del_Se%C3%B1or_Ca%C3%ADdo_de_Monserrate.jpg/1280px-2017_Bogot%C3%A1_Bas%C3%ADlica_del_Se%C3%B1or_Ca%C3%ADdo_de_Monserrate.jpg"
- },
- "route:hike-chorrera": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Card%C3%B3n_de_p%C3%A1ramo_%28Puya_sp.%29.jpg",
-  "credit": "Sophy Martinez",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Card%C3%B3n_de_p%C3%A1ramo_(Puya_sp.).jpg"
- },
- "hl:hike-chorrera:0": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Card%C3%B3n_de_p%C3%A1ramo_%28Puya_sp.%29.jpg",
-  "credit": "Sophy Martinez",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Card%C3%B3n_de_p%C3%A1ramo_(Puya_sp.).jpg"
- },
- "hl:hike-chorrera:1": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Card%C3%B3n_de_p%C3%A1ramo_%28Puya_sp.%29.jpg",
-  "credit": "Sophy Martinez",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Card%C3%B3n_de_p%C3%A1ramo_(Puya_sp.).jpg"
- },
- "hl:hike-chorrera:2": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Blechnum_loxense.jpg/1280px-Blechnum_loxense.jpg",
-  "credit": "iNaturalist user: fabien_anthelme",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Blechnum_loxense.jpg"
- },
- "route:walk-guatavita": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/LagunaDeGuatavita.jpg",
-  "credit": "Masanalv",
-  "license": "CC BY 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:LagunaDeGuatavita.jpg"
- },
- "hl:walk-guatavita:1": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/LagunaDeGuatavita.jpg",
-  "credit": "Masanalv",
-  "license": "CC BY 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:LagunaDeGuatavita.jpg"
- },
- "route:hike-cocora": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Valle_del_cocora_-_general_view.jpg"
- },
- "hl:hike-cocora:3": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Insect_on_leaf_2025.jpg/1280px-Insect_on_leaf_2025.jpg",
-  "credit": "Hannes wilms",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Insect_on_leaf_2025.jpg"
- },
- "hl:hike-cocora:4": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Palms_in_the_valley_of_palms.jpg/1280px-Palms_in_the_valley_of_palms.jpg",
-  "credit": "Hannes wilms",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Palms_in_the_valley_of_palms.jpg"
- },
- "route:hike-santa-rita": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Ave_de_Salento.jpg/1280px-Ave_de_Salento.jpg",
-  "credit": "Rodobuñuel",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Ave_de_Salento.jpg"
- },
- "hl:hike-santa-rita:0": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Ave_de_Salento.jpg/1280px-Ave_de_Salento.jpg",
-  "credit": "Rodobuñuel",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Ave_de_Salento.jpg"
- },
- "hl:hike-santa-rita:1": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Ave_de_Salento.jpg/1280px-Ave_de_Salento.jpg",
-  "credit": "Rodobuñuel",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Ave_de_Salento.jpg"
- },
- "hl:hike-santa-rita:2": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Ave_de_Salento.jpg/1280px-Ave_de_Salento.jpg",
-  "credit": "Rodobuñuel",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Ave_de_Salento.jpg"
- },
- "route:hike-penol": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Vista_desde_la_piedra_El_Pe%C3%B1ol._Guatap%C3%A9%2C_Colombia._20091114.JPG/1280px-Vista_desde_la_piedra_El_Pe%C3%B1ol._Guatap%C3%A9%2C_Colombia._20091114.JPG",
-  "credit": "KarlitoX",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Vista_desde_la_piedra_El_Pe%C3%B1ol._Guatap%C3%A9,_Colombia._20091114.JPG"
- },
- "hl:hike-penol:0": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Guatap%C3%A9%2C_Antioquia%2C_Colombia_-_panoramio_%288%29.jpg/1280px-Guatap%C3%A9%2C_Antioquia%2C_Colombia_-_panoramio_%288%29.jpg",
-  "credit": "Zack Knowles",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Guatap%C3%A9,_Antioquia,_Colombia_-_panoramio_(8).jpg"
- },
- "hl:hike-penol:1": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Guatap%C3%A9%2C_Antioquia%2C_Colombia_-_panoramio_%2811%29.jpg/1280px-Guatap%C3%A9%2C_Antioquia%2C_Colombia_-_panoramio_%2811%29.jpg",
-  "credit": "Zack Knowles",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Guatap%C3%A9,_Antioquia,_Colombia_-_panoramio_(11).jpg"
- },
- "hl:hike-penol:2": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Guatap%C3%A9%2C_Antioquia%2C_Colombia_-_panoramio_%2812%29.jpg/1280px-Guatap%C3%A9%2C_Antioquia%2C_Colombia_-_panoramio_%2812%29.jpg",
-  "credit": "Zack Knowles",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Guatap%C3%A9,_Antioquia,_Colombia_-_panoramio_(12).jpg"
- },
- "route:hike-arvi": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Metro_Cable_Parque_Arvi_-_panoramio.jpg/1280px-Metro_Cable_Parque_Arvi_-_panoramio.jpg",
-  "credit": "Joel Diplan",
-  "license": "CC BY 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Metro_Cable_Parque_Arvi_-_panoramio.jpg"
- },
- "route:hike-cascada-perdida": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Fincas_cafeteras_-_Sierra_Nevada_-_panoramio.jpg/1280px-Fincas_cafeteras_-_Sierra_Nevada_-_panoramio.jpg",
-  "credit": "diego_cue",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Fincas_cafeteras_-_Sierra_Nevada_-_panoramio.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Dendropsophus_columbianus_29452862.jpg"
  },
  "hl:hike-cascada-perdida:0": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Nyridela_acroxantha_457701243.jpg/1280px-Nyridela_acroxantha_457701243.jpg",
@@ -452,14 +83,251 @@
   "license": "CC BY-SA 2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Atalotriccus_pilaris_-_Pale-eyed_Pygmy-Tyrant.jpg"
  },
- "route:hike-cerro-kennedy": {
+ "hl:hike-cerro-kennedy:1": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Pionus_sordidus_60458670.jpg",
   "credit": "William Stephens",
   "license": "CC BY 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Pionus_sordidus_60458670.jpg"
  },
- "route:trek-ciudad-perdida": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/CIUDAD_PERDIDA_2.jpg/1280px-CIUDAD_PERDIDA_2.jpg"
+ "hl:hike-cerro-kennedy:2": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Spizaetus_isidori_42811551.jpg/1280px-Spizaetus_isidori_42811551.jpg",
+  "credit": "Cullen Hanks",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Spizaetus_isidori_42811551.jpg"
+ },
+ "hl:hike-cerro-kennedy:3": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Pico_Cristobal_Colon.jpg/1280px-Pico_Cristobal_Colon.jpg"
+ },
+ "hl:hike-chorrera:0": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Card%C3%B3n_de_p%C3%A1ramo_%28Puya_sp.%29.jpg",
+  "credit": "Sophy Martinez",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Card%C3%B3n_de_p%C3%A1ramo_(Puya_sp.).jpg"
+ },
+ "hl:hike-chorrera:1": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Card%C3%B3n_de_p%C3%A1ramo_%28Puya_sp.%29.jpg",
+  "credit": "Sophy Martinez",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Card%C3%B3n_de_p%C3%A1ramo_(Puya_sp.).jpg"
+ },
+ "hl:hike-chorrera:2": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Blechnum_loxense.jpg/1280px-Blechnum_loxense.jpg",
+  "credit": "iNaturalist user: fabien_anthelme",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Blechnum_loxense.jpg"
+ },
+ "hl:hike-cocora:0": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Valle_Del_Cocora_silhouette_%28Unsplash%29.jpg/1280px-Valle_Del_Cocora_silhouette_%28Unsplash%29.jpg",
+  "credit": "Deivid Sáenz deividsaenz",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Valle_Del_Cocora_silhouette_(Unsplash).jpg"
+ },
+ "hl:hike-cocora:1": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Pteronymia_veia_592251526.jpg/1280px-Pteronymia_veia_592251526.jpg",
+  "credit": "Florencia Grattarola",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pteronymia_veia_592251526.jpg"
+ },
+ "hl:hike-cocora:3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Insect_on_leaf_2025.jpg/1280px-Insect_on_leaf_2025.jpg",
+  "credit": "Hannes wilms",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Insect_on_leaf_2025.jpg"
+ },
+ "hl:hike-cocora:4": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Palms_in_the_valley_of_palms.jpg/1280px-Palms_in_the_valley_of_palms.jpg",
+  "credit": "Hannes wilms",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Palms_in_the_valley_of_palms.jpg"
+ },
+ "hl:hike-minca-cascadas:2": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Fincas_cafeteras_-_Sierra_Nevada_-_panoramio.jpg/1280px-Fincas_cafeteras_-_Sierra_Nevada_-_panoramio.jpg",
+  "credit": "diego_cue",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fincas_cafeteras_-_Sierra_Nevada_-_panoramio.jpg"
+ },
+ "hl:hike-monserrate:0": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Oligactis_sessiliflora_277971371.jpg/1280px-Oligactis_sessiliflora_277971371.jpg",
+  "credit": "Nicolás Baresch Uribe",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Oligactis_sessiliflora_277971371.jpg"
+ },
+ "hl:hike-monserrate:1": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Bombus_hortulanus_7570578.jpg/1280px-Bombus_hortulanus_7570578.jpg",
+  "credit": "juan_carlos_caicedo_hernandez",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bombus_hortulanus_7570578.jpg"
+ },
+ "hl:hike-monserrate:2": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/2017_Bogot%C3%A1_Bas%C3%ADlica_del_Se%C3%B1or_Ca%C3%ADdo_de_Monserrate.jpg/1280px-2017_Bogot%C3%A1_Bas%C3%ADlica_del_Se%C3%B1or_Ca%C3%ADdo_de_Monserrate.jpg"
+ },
+ "hl:hike-penol:0": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Guatap%C3%A9%2C_Antioquia%2C_Colombia_-_panoramio_%288%29.jpg/1280px-Guatap%C3%A9%2C_Antioquia%2C_Colombia_-_panoramio_%288%29.jpg",
+  "credit": "Zack Knowles",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Guatap%C3%A9,_Antioquia,_Colombia_-_panoramio_(8).jpg"
+ },
+ "hl:hike-penol:1": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Guatap%C3%A9%2C_Antioquia%2C_Colombia_-_panoramio_%2811%29.jpg/1280px-Guatap%C3%A9%2C_Antioquia%2C_Colombia_-_panoramio_%2811%29.jpg",
+  "credit": "Zack Knowles",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Guatap%C3%A9,_Antioquia,_Colombia_-_panoramio_(11).jpg"
+ },
+ "hl:hike-penol:2": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Guatap%C3%A9%2C_Antioquia%2C_Colombia_-_panoramio_%2812%29.jpg/1280px-Guatap%C3%A9%2C_Antioquia%2C_Colombia_-_panoramio_%2812%29.jpg",
+  "credit": "Zack Knowles",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Guatap%C3%A9,_Antioquia,_Colombia_-_panoramio_(12).jpg"
+ },
+ "hl:hike-playa-brava:0": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Cebus_malitiosus_29272001.jpg/1280px-Cebus_malitiosus_29272001.jpg",
+  "credit": "Oscar Marín",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cebus_malitiosus_29272001.jpg"
+ },
+ "hl:hike-playa-brava:1": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Cryptobatrachus_boulengeri_348682926.jpg/1280px-Cryptobatrachus_boulengeri_348682926.jpg",
+  "credit": "Elkin Meriño",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cryptobatrachus_boulengeri_348682926.jpg"
+ },
+ "hl:hike-playa-brava:2": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Santa_Marta_-_Playa_Cristal_en_el_Tayrona_-_panoramio.jpg/1280px-Santa_Marta_-_Playa_Cristal_en_el_Tayrona_-_panoramio.jpg",
+  "credit": "Alonso Cárdenas",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Santa_Marta_-_Playa_Cristal_en_el_Tayrona_-_panoramio.jpg"
+ },
+ "hl:hike-pueblito:0": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Identidades_resilientes.jpg/1280px-Identidades_resilientes.jpg",
+  "credit": "Sara viaja",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Identidades_resilientes.jpg"
+ },
+ "hl:hike-pueblito:1": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/ISS032-E-18955_-_View_of_Earth.jpg/1280px-ISS032-E-18955_-_View_of_Earth.jpg",
+  "credit": "Earth Science and Remote Sensing Unit, Lyndon B. Johnson Space Center",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:ISS032-E-18955_-_View_of_Earth.jpg"
+ },
+ "hl:hike-pueblito:2": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Cebus_malitiosus_29272001.jpg/1280px-Cebus_malitiosus_29272001.jpg",
+  "credit": "Oscar Marín",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cebus_malitiosus_29272001.jpg"
+ },
+ "hl:hike-quebrada-la-vieja:0": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Chapinero%2C_Bogot%C3%A1%2C_Bogota%2C_Colombia_-_panoramio_-_aalozadag.jpg/1280px-Chapinero%2C_Bogot%C3%A1%2C_Bogota%2C_Colombia_-_panoramio_-_aalozadag.jpg",
+  "credit": "aalozadag",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chapinero,_Bogot%C3%A1,_Bogota,_Colombia_-_panoramio_-_aalozadag.jpg"
+ },
+ "hl:hike-quebrada-la-vieja:1": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Chapinero%2C_Bogot%C3%A1%2C_Bogota%2C_Colombia_-_panoramio_-_aalozadag_%2824%29.jpg/1280px-Chapinero%2C_Bogot%C3%A1%2C_Bogota%2C_Colombia_-_panoramio_-_aalozadag_%2824%29.jpg",
+  "credit": "aalozadag",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chapinero,_Bogot%C3%A1,_Bogota,_Colombia_-_panoramio_-_aalozadag_(24).jpg"
+ },
+ "hl:hike-quebrada-la-vieja:2": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Chapinero%2C_Bogot%C3%A1%2C_Bogota%2C_Colombia_-_panoramio_-_aalozadag_%2816%29.jpg/1280px-Chapinero%2C_Bogot%C3%A1%2C_Bogota%2C_Colombia_-_panoramio_-_aalozadag_%2816%29.jpg",
+  "credit": "aalozadag",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chapinero,_Bogot%C3%A1,_Bogota,_Colombia_-_panoramio_-_aalozadag_(16).jpg"
+ },
+ "hl:hike-quebrada-valencia:0": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Rawwrr%21_2_%285989100604%29.jpg",
+  "credit": "Alberto Alonso G from London, United Kingdom",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rawwrr!_2_(5989100604).jpg"
+ },
+ "hl:hike-quebrada-valencia:1": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Rawwrr%21_2_%285989100604%29.jpg",
+  "credit": "Alberto Alonso G from London, United Kingdom",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rawwrr!_2_(5989100604).jpg"
+ },
+ "hl:hike-quebrada-valencia:2": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Rawwrr%21_2_%285989100604%29.jpg",
+  "credit": "Alberto Alonso G from London, United Kingdom",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rawwrr!_2_(5989100604).jpg"
+ },
+ "hl:hike-quebrada-valencia:3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Rawwrr%21_2_%285989100604%29.jpg",
+  "credit": "Alberto Alonso G from London, United Kingdom",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rawwrr!_2_(5989100604).jpg"
+ },
+ "hl:hike-santa-rita:0": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Ave_de_Salento.jpg/1280px-Ave_de_Salento.jpg",
+  "credit": "Rodobuñuel",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ave_de_Salento.jpg"
+ },
+ "hl:hike-santa-rita:1": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Ave_de_Salento.jpg/1280px-Ave_de_Salento.jpg",
+  "credit": "Rodobuñuel",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ave_de_Salento.jpg"
+ },
+ "hl:hike-santa-rita:2": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Ave_de_Salento.jpg/1280px-Ave_de_Salento.jpg",
+  "credit": "Rodobuñuel",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ave_de_Salento.jpg"
+ },
+ "hl:hike-tayrona-coast:0": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Nica_flavilla_535747440.jpg/1280px-Nica_flavilla_535747440.jpg",
+  "credit": "EstebanMH",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nica_flavilla_535747440.jpg"
+ },
+ "hl:hike-tayrona-coast:1": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Anolis_gaigei_95916.jpg/1280px-Anolis_gaigei_95916.jpg",
+  "credit": "Scott Loarie",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Anolis_gaigei_95916.jpg"
+ },
+ "hl:hike-tayrona-coast:2": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/126_Arrecifes_Beach_Tayrona_Colombia.JPG/1280px-126_Arrecifes_Beach_Tayrona_Colombia.JPG",
+  "credit": "David Shankbone",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:126_Arrecifes_Beach_Tayrona_Colombia.JPG"
+ },
+ "hl:hike-tayrona-coast:3": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Stephanopoides_simoni_459023576.jpg/1280px-Stephanopoides_simoni_459023576.jpg",
+  "credit": "Jean-Paul Boerekamps",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Stephanopoides_simoni_459023576.jpg"
+ },
+ "hl:hike-tayrona-coast:4": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Arrecifes.jpg",
+  "credit": "Ben Bowes",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Arrecifes.jpg"
+ },
+ "hl:hike-termales-waterfall:0": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Necyria_bellona_incendiaria_422639875.jpg/1280px-Necyria_bellona_incendiaria_422639875.jpg",
+  "credit": "ChrisMcV",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Necyria_bellona_incendiaria_422639875.jpg"
+ },
+ "hl:hike-termales-waterfall:1": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Necyria_bellona_incendiaria_422639875.jpg/1280px-Necyria_bellona_incendiaria_422639875.jpg",
+  "credit": "ChrisMcV",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Necyria_bellona_incendiaria_422639875.jpg"
+ },
+ "hl:hike-termales-waterfall:2": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Necyria_bellona_incendiaria_422639875.jpg/1280px-Necyria_bellona_incendiaria_422639875.jpg",
+  "credit": "ChrisMcV",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Necyria_bellona_incendiaria_422639875.jpg"
+ },
+ "hl:trek-ciudad-perdida:3": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Stone_Stairway_to_Ciudad_Perdida.jpg",
+  "credit": "Dwayne Reilander",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Stone_Stairway_to_Ciudad_Perdida.jpg"
  },
  "hl:trek-ciudad-perdida:4": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Teyuna_-_Lost_City_Aerial_Image.jpg/1280px-Teyuna_-_Lost_City_Aerial_Image.jpg",
@@ -476,11 +344,17 @@
  "hl:trek-ciudad-perdida:6": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/CIUDAD_PERDIDA_2.jpg/1280px-CIUDAD_PERDIDA_2.jpg"
  },
- "route:walk-playa-cristal": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Playa_Cristal_Santa_Marta_Colombia_-_panoramio.jpg/1280px-Playa_Cristal_Santa_Marta_Colombia_-_panoramio.jpg",
-  "credit": "adelmotrujillo@gmail…",
+ "hl:walk-guatavita:0": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Flores_Monocromo_%28117724641%29.jpeg/1280px-Flores_Monocromo_%28117724641%29.jpeg",
+  "credit": "Jusezam",
   "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Playa_Cristal_Santa_Marta_Colombia_-_panoramio.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Flores_Monocromo_(117724641).jpeg"
+ },
+ "hl:walk-guatavita:1": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/LagunaDeGuatavita.jpg",
+  "credit": "Masanalv",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:LagunaDeGuatavita.jpg"
  },
  "hl:walk-playa-cristal:0": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Cryptobatrachus_boulengeri_348682926.jpg/1280px-Cryptobatrachus_boulengeri_348682926.jpg",
@@ -494,29 +368,605 @@
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Carpintero_en_casa.jpg"
  },
- "route:hike-tayrona-coast": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Arrecifes.jpg",
-  "credit": "Ben Bowes",
-  "license": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Arrecifes.jpg"
+ "hl:walk-playa-cristal:2": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Playa_Cristal_Santa_Marta_Colombia_-_panoramio.jpg/1280px-Playa_Cristal_Santa_Marta_Colombia_-_panoramio.jpg",
+  "credit": "adelmotrujillo@gmail…",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Playa_Cristal_Santa_Marta_Colombia_-_panoramio.jpg"
  },
- "hl:hike-tayrona-coast:4": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Arrecifes.jpg",
-  "credit": "Ben Bowes",
-  "license": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Arrecifes.jpg"
+ "option:opt-barichara": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Street_in_Barichara_02.jpg/1280px-Street_in_Barichara_02.jpg"
  },
- "hl:hike-pueblito:1": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/ISS032-E-18955_-_View_of_Earth.jpg/1280px-ISS032-E-18955_-_View_of_Earth.jpg",
-  "credit": "Earth Science and Remote Sensing Unit, Lyndon B. Johnson Space Center",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:ISS032-E-18955_-_View_of_Earth.jpg"
- },
- "hl:hike-pueblito:2": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Cebus_malitiosus_29272001.jpg/1280px-Cebus_malitiosus_29272001.jpg",
-  "credit": "Oscar Marín",
+ "option:opt-buritaca": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Carnival_tent_in_Buritaca.jpg/1280px-Carnival_tent_in_Buritaca.jpg",
+  "credit": "Ejegg",
   "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Cebus_malitiosus_29272001.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Carnival_tent_in_Buritaca.jpg"
+ },
+ "option:opt-cali": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Parrandon_vallenato_en_cali.jpg",
+  "credit": "Jhonatan mancera",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Parrandon_vallenato_en_cali.jpg"
+ },
+ "option:opt-canocristales": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Ca%C3%B1o_Cristales_01.jpg/1280px-Ca%C3%B1o_Cristales_01.jpg"
+ },
+ "option:opt-capurgana": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Capurgan%C3%A1%2C_centro.JPG/1280px-Capurgan%C3%A1%2C_centro.JPG",
+  "credit": "P.sutermeister",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Capurgan%C3%A1,_centro.JPG"
+ },
+ "option:opt-cocuy": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Cocuy_Pico_Aguja_22.01.2009.jpg/1280px-Cocuy_Pico_Aguja_22.01.2009.jpg"
+ },
+ "option:opt-guajira": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Cabo_de_la_Vela%2C_Colombia.jpg/1280px-Cabo_de_la_Vela%2C_Colombia.jpg"
+ },
+ "option:opt-guaviare": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Aeropuerto_Antinarcoticos%2C_San_Jose_del_Guaviare_-_panoramio.jpg/1280px-Aeropuerto_Antinarcoticos%2C_San_Jose_del_Guaviare_-_panoramio.jpg",
+  "credit": "CarlosE Duarte",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aeropuerto_Antinarcoticos,_San_Jose_del_Guaviare_-_panoramio.jpg"
+ },
+ "option:opt-honda-magdalena": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Honda_Tolima_Calle_de_las_trampas.jpg"
+ },
+ "option:opt-islafuerte": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Arbol_que_camina%2C_Isla_Fuerte.jpg/1280px-Arbol_que_camina%2C_Isla_Fuerte.jpg",
+  "credit": "Anfecaro",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Arbol_que_camina,_Isla_Fuerte.jpg"
+ },
+ "option:opt-jardin": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Panor%C3%A1micaJard%C3%ADnAntioquia.jpg/1280px-Panor%C3%A1micaJard%C3%ADnAntioquia.jpg",
+  "credit": "No machine-readable author provided. Scabredon~commonswiki assumed (based on copyright cla",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1micaJard%C3%ADnAntioquia.jpg"
+ },
+ "option:opt-lajas": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Santuario_de_Las_Lajas%2C_Ipiales%2C_Colombia%2C_2015-07-21%2C_DD_26-27_HDR.JPG/1280px-Santuario_de_Las_Lajas%2C_Ipiales%2C_Colombia%2C_2015-07-21%2C_DD_26-27_HDR.JPG"
+ },
+ "option:opt-mompox": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Mompox_-_Chiesa_di_Santa_Barbara.jpg/1280px-Mompox_-_Chiesa_di_Santa_Barbara.jpg",
+  "credit": "O--o",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mompox_-_Chiesa_di_Santa_Barbara.jpg"
+ },
+ "option:opt-nevados": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Nevado_del_quindio_-_servicio_geologico_de_colombia.jpg/1280px-Nevado_del_quindio_-_servicio_geologico_de_colombia.jpg",
+  "credit": "Servicio Geológico Colombiano",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nevado_del_quindio_-_servicio_geologico_de_colombia.jpg"
+ },
+ "option:opt-nuqui": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/SUNSET_BEACH_NUQUI_CHOCO_COLOMBIA_1.jpg/1280px-SUNSET_BEACH_NUQUI_CHOCO_COLOMBIA_1.jpg",
+  "credit": "leonardo cadavid perdomo",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:SUNSET_BEACH_NUQUI_CHOCO_COLOMBIA_1.jpg"
+ },
+ "option:opt-providencia": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Divine_Providencia_%28cropped%29.jpg"
+ },
+ "option:opt-sanagustin": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/San_Agustin_%28Huila%29_Village.JPG"
+ },
+ "option:opt-sanvicente": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Parque_las_araucarias_%28Santa_Rosa_de_Cabal%29.jpg/1280px-Parque_las_araucarias_%28Santa_Rosa_de_Cabal%29.jpg"
+ },
+ "option:opt-silvia": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Silvia_Cauca_3.JPG/1280px-Silvia_Cauca_3.JPG"
+ },
+ "option:opt-tatacoa": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Desierto_de_la_Tatacoa_-_camilogaleano%28com%29.jpg"
+ },
+ "option:opt-villadeleyva": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Balc%C3%B3n_en_la_Plaza_Central_%E2%80%94_Villa_de_Leyva%2C_Boyac%C3%A1%2C_Colombia.jpg/1280px-Balc%C3%B3n_en_la_Plaza_Central_%E2%80%94_Villa_de_Leyva%2C_Boyac%C3%A1%2C_Colombia.jpg",
+  "credit": "Foturcolombia",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Balc%C3%B3n_en_la_Plaza_Central_%E2%80%94_Villa_de_Leyva,_Boyac%C3%A1,_Colombia.jpg"
+ },
+ "option:opt-yage": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Ayahuasca_brewing_02.jpg/1280px-Ayahuasca_brewing_02.jpg"
+ },
+ "place:baq-arepa": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Arepitas_Food_Macro.jpg"
+ },
+ "place:baq-batalla": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Carnaval_de_barranquilla.png"
+ },
+ "place:baq-museo": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Carnaval_de_barranquilla.png"
+ },
+ "place:baq-parada": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Carnaval_de_barranquilla.png"
+ },
+ "place:baq-stay": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Antigua_Aduana_de_Barranquilla.jpg/1280px-Antigua_Aduana_de_Barranquilla.jpg"
+ },
+ "place:bog-ajiaco": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Placa_la_puerta_falsa.jpg/1280px-Placa_la_puerta_falsa.jpg",
+  "credit": "cesar.cely",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Placa_la_puerta_falsa.jpg"
+ },
+ "place:bog-candelaria": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/BOG_La_Candelaria_alta.JPG/1280px-BOG_La_Candelaria_alta.JPG"
+ },
+ "place:bog-chorrera": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Blechnum_loxense.jpg/1280px-Blechnum_loxense.jpg",
+  "credit": "iNaturalist user: fabien_anthelme",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Blechnum_loxense.jpg"
+ },
+ "place:bog-guatavita": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/LagunaDeGuatavita.jpg",
+  "credit": "Masanalv",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:LagunaDeGuatavita.jpg"
+ },
+ "place:bog-hostel": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/BOG_La_Candelaria_alta.JPG/1280px-BOG_La_Candelaria_alta.JPG"
+ },
+ "place:bog-lavieja": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Entrada_quebrada_la_vieja.jpg/1280px-Entrada_quebrada_la_vieja.jpg",
+  "credit": "Gokublack2024",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Entrada_quebrada_la_vieja.jpg"
+ },
+ "place:bog-monserrate": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/2017_Bogot%C3%A1_Bas%C3%ADlica_del_Se%C3%B1or_Ca%C3%ADdo_de_Monserrate.jpg/1280px-2017_Bogot%C3%A1_Bas%C3%ADlica_del_Se%C3%B1or_Ca%C3%ADdo_de_Monserrate.jpg"
+ },
+ "place:bog-oro": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/BOG_04_2012_Museo_de_Oro_1273.JPG/1280px-BOG_04_2012_Museo_de_Oro_1273.JPG"
+ },
+ "place:bog-paloquemao": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Plaza_Samper_Mendoza_06.jpg",
+  "credit": "Zolsemiya",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Plaza_Samper_Mendoza_06.jpg"
+ },
+ "place:bog-tejo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Tejo_cancha.jpg/1280px-Tejo_cancha.jpg"
+ },
+ "place:bog-usaquen": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Bogot%C3%A1_-_aerial_view_-_Country_Club.jpg"
+ },
+ "place:bog-zipaquira": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/The_creation_of_man_-_Zipaquira.JPG/1280px-The_creation_of_man_-_Zipaquira.JPG"
+ },
+ "place:cp-mutanyi": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Hombrekogui.jpg/1280px-Hombrekogui.jpg",
+  "credit": "Mäůřıçîö Bolaño",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hombrekogui.jpg"
+ },
+ "place:cp-river": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/CIUDAD_PERDIDA_2.jpg/1280px-CIUDAD_PERDIDA_2.jpg"
+ },
+ "place:cp-teyuna": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/CIUDAD_PERDIDA_2.jpg/1280px-CIUDAD_PERDIDA_2.jpg"
+ },
+ "place:cp-trek": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/CIUDAD_PERDIDA_2.jpg/1280px-CIUDAD_PERDIDA_2.jpg"
+ },
+ "place:ctg-food": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Museo_Naval_del_Caribe.JPG/1280px-Museo_Naval_del_Caribe.JPG"
+ },
+ "place:ctg-getsemani": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Museo_Naval_del_Caribe.JPG/1280px-Museo_Naval_del_Caribe.JPG"
+ },
+ "place:ctg-hostel": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Plazuela_del_Pozo%2C_Getseman%C3%AD%2C_Cartagena_02.jpg/1280px-Plazuela_del_Pozo%2C_Getseman%C3%AD%2C_Cartagena_02.jpg",
+  "credit": "Bernard Gagnon",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Plazuela_del_Pozo,_Getseman%C3%AD,_Cartagena_02.jpg"
+ },
+ "place:ctg-lux": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Calles_de_Getseman%C3%AD.jpg/1280px-Calles_de_Getseman%C3%AD.jpg",
+  "credit": "LinaBuitrago10",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Calles_de_Getseman%C3%AD.jpg"
+ },
+ "place:ctg-palenque": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Palenque1.jpg",
+  "credit": "Wehwalt",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Palenque1.jpg"
+ },
+ "place:ctg-salsa": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Calle_del_Guerrero%2C_Getseman%C3%AD%2C_Cartagena.jpg/1280px-Calle_del_Guerrero%2C_Getseman%C3%AD%2C_Cartagena.jpg",
+  "credit": "Bernard Gagnon",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Calle_del_Guerrero,_Getseman%C3%AD,_Cartagena.jpg"
+ },
+ "place:ctg-sanfelipe": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/62_-_Carthag%C3%A8ne_-_D%C3%A9cembre_2008.jpg/1280px-62_-_Carthag%C3%A8ne_-_D%C3%A9cembre_2008.jpg"
+ },
+ "place:ctg-walled": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Museo_Naval_del_Caribe.JPG/1280px-Museo_Naval_del_Caribe.JPG"
+ },
+ "place:gua-kayak": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/El_Cordero_1_-_Obra_de_Augusto_Parraz.jpg/1280px-El_Cordero_1_-_Obra_de_Augusto_Parraz.jpg",
+  "credit": "[Augusto Parráz]]",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:El_Cordero_1_-_Obra_de_Augusto_Parraz.jpg"
+ },
+ "place:gua-penol": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/El_Pe%C3%B1ol_de_Guatap%C3%A9_%28The_Rock_of_Guatape%29_2017-04-10.jpg/1280px-El_Pe%C3%B1ol_de_Guatap%C3%A9_%28The_Rock_of_Guatape%29_2017-04-10.jpg"
+ },
+ "place:gua-stay": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Guatape_-_Antioquia_-_camilogaleano%28.%29com.jpg"
+ },
+ "place:gua-zocalos": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Guatap%C3%A9%2C_Colombia%2C_2015_by_Julian_Andres_Carmona_Serrato_%28Unsplash%29.jpg/1280px-Guatap%C3%A9%2C_Colombia%2C_2015_by_Julian_Andres_Carmona_Serrato_%28Unsplash%29.jpg",
+  "credit": "Julian Andres Carmona Serrato juliancs",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Guatap%C3%A9,_Colombia,_2015_by_Julian_Andres_Carmona_Serrato_(Unsplash).jpg"
+ },
+ "place:mde-arvi": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/MetrocableArv%C3%AD1.JPG",
+  "credit": "Sebas1000",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:MetrocableArv%C3%AD1.JPG"
+ },
+ "place:mde-comuna13": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Santuario_Santa_Laura_Montoya_-_exterior_06.jpg/1280px-Santuario_Santa_Laura_Montoya_-_exterior_06.jpg",
+  "credit": "XalD",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Santuario_Santa_Laura_Montoya_-_exterior_06.jpg"
+ },
+ "place:mde-food": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Bandeja_paisa%2C_plato_Colombiano.jpg/1280px-Bandeja_paisa%2C_plato_Colombiano.jpg"
+ },
+ "place:mde-hostel": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Mirar_a_ver._En_Medallo_no_me_hallo.jpg/1280px-Mirar_a_ver._En_Medallo_no_me_hallo.jpg",
+  "credit": "XalD",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mirar_a_ver._En_Medallo_no_me_hallo.jpg"
+ },
+ "place:mde-metrocable": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Metrocablemed.jpg",
+  "credit": "Camilo Sanchez (talk · contribs)",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Metrocablemed.jpg"
+ },
+ "place:mde-realcity": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Centro_de_Medell%C3%ADn_en_dron_04.jpg/1280px-Centro_de_Medell%C3%ADn_en_dron_04.jpg"
+ },
+ "place:mde-salsa": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/John_Narvaez_%26_Liz_Rojas_at_California_Dance_Festival_2025_01_%28cropped%29.jpg/1280px-John_Narvaez_%26_Liz_Rojas_at_California_Dance_Festival_2025_01_%28cropped%29.jpg"
+ },
+ "place:minca-birds": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Scytalopus_sanctaemartae_255939514.jpg/1280px-Scytalopus_sanctaemartae_255939514.jpg",
+  "credit": "Guy Babineau",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Scytalopus_sanctaemartae_255939514.jpg"
+ },
+ "place:minca-cacao": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/LAND_ROVER_TOURS_COLOMBIA_-_panoramio.jpg",
+  "credit": "MINCA EXPRESS",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:LAND_ROVER_TOURS_COLOMBIA_-_panoramio.jpg"
+ },
+ "place:minca-escondida": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Amanecer_en_la_Sierra.jpg/1280px-Amanecer_en_la_Sierra.jpg"
+ },
+ "place:minca-finca": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Fincas_cafeteras_-_Sierra_Nevada_-_panoramio.jpg/1280px-Fincas_cafeteras_-_Sierra_Nevada_-_panoramio.jpg",
+  "credit": "diego_cue",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fincas_cafeteras_-_Sierra_Nevada_-_panoramio.jpg"
+ },
+ "place:minca-kennedy": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Amanecer_en_la_Sierra.jpg/1280px-Amanecer_en_la_Sierra.jpg"
+ },
+ "place:minca-lazyc": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Close_up_of_rainbow_trout_fish_underwater_oncorhynchus_mykiss.jpg/1280px-Close_up_of_rainbow_trout_fish_underwater_oncorhynchus_mykiss.jpg"
+ },
+ "place:minca-marinka": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Amanecer_en_la_Sierra.jpg/1280px-Amanecer_en_la_Sierra.jpg"
+ },
+ "place:minca-pozoazul": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/La_costa_desde_la_Sierra_Nevada_-_panoramio_%281%29.jpg/1280px-La_costa_desde_la_Sierra_Nevada_-_panoramio_%281%29.jpg",
+  "credit": "diego_cue",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:La_costa_desde_la_Sierra_Nevada_-_panoramio_(1).jpg"
+ },
+ "place:minca-victoria": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Saltator_maximus_-_cello_caruso-turiello_-_728449480.jpeg/1280px-Saltator_maximus_-_cello_caruso-turiello_-_728449480.jpeg",
+  "credit": "cello caruso-turiello",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Saltator_maximus_-_cello_caruso-turiello_-_728449480.jpeg"
+ },
+ "place:minca-yoga": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Nyridela_acroxantha_457701243.jpg/1280px-Nyridela_acroxantha_457701243.jpg",
+  "credit": "Jean-Paul Boerekamps",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nyridela_acroxantha_457701243.jpg"
+ },
+ "place:pal-cabana": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Palomino_beach.JPG/1280px-Palomino_beach.JPG",
+  "credit": "Uhkabu",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Palomino_beach.JPG"
+ },
+ "place:pal-costeno": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Cebus_malitiosus_341107969.jpg/1280px-Cebus_malitiosus_341107969.jpg",
+  "credit": "Madeleine Claire",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cebus_malitiosus_341107969.jpg"
+ },
+ "place:pal-fish": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Frito_gaditano-_2009.jpg/1280px-Frito_gaditano-_2009.jpg"
+ },
+ "place:pal-kogui": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Hombrekogui.jpg/1280px-Hombrekogui.jpg",
+  "credit": "Mäůřıçîö Bolaño",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hombrekogui.jpg"
+ },
+ "place:pal-surf": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Mavericks_Surf_Contest_2010b.jpg/1280px-Mavericks_Surf_Contest_2010b.jpg"
+ },
+ "place:pal-tubing": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Desembocadura_del_Rio_Palomino_-_panoramio.jpg/1280px-Desembocadura_del_Rio_Palomino_-_panoramio.jpg",
+  "credit": "Wbeimar Muñoz Gonzàl…",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Desembocadura_del_Rio_Palomino_-_panoramio.jpg"
+ },
+ "place:pal-yoga": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Shiva_Bangalore.jpg"
+ },
+ "place:ros-biolum": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Photinus_pyralis_Firefly_glowing.jpg"
+ },
+ "place:ros-dive": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Underwater_photograph_of_a_recreational_scuba_diver_in_Playa_del_Carmen_2006.jpg"
+ },
+ "place:ros-hammock-day": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Hammock11.jpg/1280px-Hammock11.jpg",
+  "credit": "Wikipediuh",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hammock11.jpg"
+ },
+ "place:ros-kayak": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Sonneratia_alba_-_Manado_%282%29.JPG/1280px-Sonneratia_alba_-_Manado_%282%29.JPG"
+ },
+ "place:ros-posada": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Karibiska_havet_i_Colombia.jpg"
+ },
+ "place:ros-snorkel": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Archipielago_Islas_del_Rosario.jpg/1280px-Archipielago_Islas_del_Rosario.jpg",
+  "credit": "Santiago Augusto Páez Pulido",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Archipielago_Islas_del_Rosario.jpg"
+ },
+ "place:sal-balsaje": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/PanacaImg.jpg/1280px-PanacaImg.jpg",
+  "credit": "Lukaspuerco",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:PanacaImg.jpg"
+ },
+ "place:sal-barbas": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Andinobates_bombetes.jpg/1280px-Andinobates_bombetes.jpg",
+  "credit": "Biodiego88",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Andinobates_bombetes.jpg"
+ },
+ "place:sal-cocora": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Valle_del_cocora_-_general_view.jpg"
+ },
+ "place:sal-coffee": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Paisaje-Cafetero-Colombiano.png",
+  "credit": "Jyon",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Paisaje-Cafetero-Colombiano.png"
+ },
+ "place:sal-filandia": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Filandia.jpg",
+  "credit": "Hdhdhdyboot",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Filandia.jpg"
+ },
+ "place:sal-hostel": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/View_of_Salento%2C_Colombia_01.jpg/1280px-View_of_Salento%2C_Colombia_01.jpg"
+ },
+ "place:sal-santa-rita": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/View_of_Salento%2C_Colombia_01.jpg/1280px-View_of_Salento%2C_Colombia_01.jpg"
+ },
+ "place:sal-tejo": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Salento%2C_Quindio%2C_Colombia_-_panoramio_-_Jimmy_G%C3%B3mez_N_%2816%29.jpg/1280px-Salento%2C_Quindio%2C_Colombia_-_panoramio_-_Jimmy_G%C3%B3mez_N_%2816%29.jpg",
+  "credit": "Jimmy Gómez N",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Salento,_Quindio,_Colombia_-_panoramio_-_Jimmy_G%C3%B3mez_N_(16).jpg"
+ },
+ "place:sal-termales": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Imagen_de_los_Termales_de_Santa_Rosa_de_Cabal.jpg/1280px-Imagen_de_los_Termales_de_Santa_Rosa_de_Cabal.jpg",
+  "credit": "Colombia Turiscol",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Imagen_de_los_Termales_de_Santa_Rosa_de_Cabal.jpg"
+ },
+ "place:sal-trucha": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Salento%2C_Quindio%2C_Colombia_-_panoramio_-_Jimmy_G%C3%B3mez_N_%2879%29.jpg/1280px-Salento%2C_Quindio%2C_Colombia_-_panoramio_-_Jimmy_G%C3%B3mez_N_%2879%29.jpg",
+  "credit": "Jimmy Gómez N",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Salento,_Quindio,_Colombia_-_panoramio_-_Jimmy_G%C3%B3mez_N_(79).jpg"
+ },
+ "place:sal-yoga": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Calle_5%2C_Salento_04.jpg/1280px-Calle_5%2C_Salento_04.jpg",
+  "credit": "Bernard Gagnon",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Calle_5,_Salento_04.jpg"
+ },
+ "place:sb-dive": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Mucura_DSC03465_%2833632588140%29.jpg/1280px-Mucura_DSC03465_%2833632588140%29.jpg",
+  "credit": "Carlos Felipe Pardo from Bogota, Colombia",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mucura_DSC03465_(33632588140).jpg"
+ },
+ "place:sb-hammock-day": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Mucura_DSC03477_%2833860714012%29.jpg/1280px-Mucura_DSC03477_%2833860714012%29.jpg",
+  "credit": "Carlos Felipe Pardo from Bogota, Colombia",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mucura_DSC03477_(33860714012).jpg"
+ },
+ "place:sb-islote": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Santa_Cruz_del_Islote_%2853558447811%29.jpg/1280px-Santa_Cruz_del_Islote_%2853558447811%29.jpg",
+  "credit": "Juan Sebastián Echeverry from Manizales, Colombia",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Santa_Cruz_del_Islote_(53558447811).jpg"
+ },
+ "place:sb-snorkel": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Mucura_DSC03477_%2833860714012%29.jpg/1280px-Mucura_DSC03477_%2833860714012%29.jpg",
+  "credit": "Carlos Felipe Pardo from Bogota, Colombia",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mucura_DSC03477_(33860714012).jpg"
+ },
+ "place:smr-bahia-concha": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Playa_Bah%C3%ADa_Concha.jpg/1280px-Playa_Bah%C3%ADa_Concha.jpg",
+  "credit": "Xemenendura",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Playa_Bah%C3%ADa_Concha.jpg"
+ },
+ "place:smr-ceviche": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Club_Med_2_Santa_Marta.jpg/1280px-Club_Med_2_Santa_Marta.jpg",
+  "credit": "Drlorente97",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Club_Med_2_Santa_Marta.jpg"
+ },
+ "place:smr-hostel": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Bah%C3%ADa_de_Santa_Marta.jpg/1280px-Bah%C3%ADa_de_Santa_Marta.jpg"
+ },
+ "place:smr-playa-cristal": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Arrecifes.jpg",
+  "credit": "Ben Bowes",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Arrecifes.jpg"
+ },
+ "place:smr-quinta": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Terminal_de_buses_de_Santa_Marta.jpg/1280px-Terminal_de_buses_de_Santa_Marta.jpg",
+  "credit": "Taggen",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Terminal_de_buses_de_Santa_Marta.jpg"
+ },
+ "place:smr-taganga-dive": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Taganga%2C_Santa_Marta%2C_Colombia.jpg/1280px-Taganga%2C_Santa_Marta%2C_Colombia.jpg"
+ },
+ "place:tay-arrecifes": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Arrecifes.jpg"
+ },
+ "place:tay-cabo-beach": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Arrecifes.jpg"
+ },
+ "place:tay-coast": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Arrecifes.jpg",
+  "credit": "Ben Bowes",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Arrecifes.jpg"
+ },
+ "place:tay-hammock": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Arrecifes.jpg",
+  "credit": "Ben Bowes",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Arrecifes.jpg"
+ },
+ "place:tay-lodge": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Arrecifes.jpg",
+  "credit": "Ben Bowes",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Arrecifes.jpg"
+ },
+ "place:tay-piscina": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Arrecifes.jpg",
+  "credit": "Ben Bowes",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Arrecifes.jpg"
+ },
+ "place:tay-playa-brava": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Arrecifes.jpg",
+  "credit": "Ben Bowes",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Arrecifes.jpg"
+ },
+ "place:tay-pueblito": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Arrecifes.jpg",
+  "credit": "Ben Bowes",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Arrecifes.jpg"
+ },
+ "place:tay-valencia": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Rawwrr%21_2_%285989100604%29.jpg",
+  "credit": "Alberto Alonso G from London, United Kingdom",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rawwrr!_2_(5989100604).jpg"
+ },
+ "route:hike-arvi": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Metro_Cable_Parque_Arvi_-_panoramio.jpg/1280px-Metro_Cable_Parque_Arvi_-_panoramio.jpg",
+  "credit": "Joel Diplan",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Metro_Cable_Parque_Arvi_-_panoramio.jpg"
+ },
+ "route:hike-barbas-bremen": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Andinobates_bombetes.jpg/1280px-Andinobates_bombetes.jpg",
+  "credit": "Biodiego88",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Andinobates_bombetes.jpg"
+ },
+ "route:hike-cascada-perdida": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Fincas_cafeteras_-_Sierra_Nevada_-_panoramio.jpg/1280px-Fincas_cafeteras_-_Sierra_Nevada_-_panoramio.jpg",
+  "credit": "diego_cue",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fincas_cafeteras_-_Sierra_Nevada_-_panoramio.jpg"
+ },
+ "route:hike-cerro-kennedy": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Pionus_sordidus_60458670.jpg",
+  "credit": "William Stephens",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pionus_sordidus_60458670.jpg"
+ },
+ "route:hike-chorrera": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Card%C3%B3n_de_p%C3%A1ramo_%28Puya_sp.%29.jpg",
+  "credit": "Sophy Martinez",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Card%C3%B3n_de_p%C3%A1ramo_(Puya_sp.).jpg"
+ },
+ "route:hike-cocora": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Valle_del_cocora_-_general_view.jpg"
+ },
+ "route:hike-minca-cascadas": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/La_costa_desde_la_Sierra_Nevada_-_panoramio_%281%29.jpg/1280px-La_costa_desde_la_Sierra_Nevada_-_panoramio_%281%29.jpg",
+  "credit": "diego_cue",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:La_costa_desde_la_Sierra_Nevada_-_panoramio_(1).jpg"
+ },
+ "route:hike-monserrate": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/2017_Bogot%C3%A1_Bas%C3%ADlica_del_Se%C3%B1or_Ca%C3%ADdo_de_Monserrate.jpg/1280px-2017_Bogot%C3%A1_Bas%C3%ADlica_del_Se%C3%B1or_Ca%C3%ADdo_de_Monserrate.jpg"
+ },
+ "route:hike-penol": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Vista_desde_la_piedra_El_Pe%C3%B1ol._Guatap%C3%A9%2C_Colombia._20091114.JPG/1280px-Vista_desde_la_piedra_El_Pe%C3%B1ol._Guatap%C3%A9%2C_Colombia._20091114.JPG",
+  "credit": "KarlitoX",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vista_desde_la_piedra_El_Pe%C3%B1ol._Guatap%C3%A9,_Colombia._20091114.JPG"
+ },
+ "route:hike-playa-brava": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Santa_Marta_-_Playa_Cristal_en_el_Tayrona_-_panoramio.jpg/1280px-Santa_Marta_-_Playa_Cristal_en_el_Tayrona_-_panoramio.jpg",
+  "credit": "Alonso Cárdenas",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Santa_Marta_-_Playa_Cristal_en_el_Tayrona_-_panoramio.jpg"
+ },
+ "route:hike-pueblito": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Cryptobatrachus_boulengeri_348682926.jpg/1280px-Cryptobatrachus_boulengeri_348682926.jpg",
+  "credit": "Elkin Meriño",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cryptobatrachus_boulengeri_348682926.jpg"
+ },
+ "route:hike-quebrada-la-vieja": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Chapinero%2C_Bogot%C3%A1%2C_Bogota%2C_Colombia_-_panoramio_-_aalozadag_%2824%29.jpg/1280px-Chapinero%2C_Bogot%C3%A1%2C_Bogota%2C_Colombia_-_panoramio_-_aalozadag_%2824%29.jpg",
+  "credit": "aalozadag",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chapinero,_Bogot%C3%A1,_Bogota,_Colombia_-_panoramio_-_aalozadag_(24).jpg"
  },
  "route:hike-quebrada-valencia": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Rawwrr%21_2_%285989100604%29.jpg",
@@ -524,16 +974,31 @@
   "license": "CC BY 2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Rawwrr!_2_(5989100604).jpg"
  },
- "hl:hike-quebrada-valencia:0": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Rawwrr%21_2_%285989100604%29.jpg",
-  "credit": "Alberto Alonso G from London, United Kingdom",
-  "license": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Rawwrr!_2_(5989100604).jpg"
+ "route:hike-santa-rita": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Ave_de_Salento.jpg/1280px-Ave_de_Salento.jpg",
+  "credit": "Rodobuñuel",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ave_de_Salento.jpg"
  },
- "hl:hike-quebrada-valencia:1": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Rawwrr%21_2_%285989100604%29.jpg",
-  "credit": "Alberto Alonso G from London, United Kingdom",
+ "route:hike-tayrona-coast": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Arrecifes.jpg",
+  "credit": "Ben Bowes",
   "license": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Rawwrr!_2_(5989100604).jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Arrecifes.jpg"
+ },
+ "route:trek-ciudad-perdida": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/CIUDAD_PERDIDA_2.jpg/1280px-CIUDAD_PERDIDA_2.jpg"
+ },
+ "route:walk-guatavita": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/LagunaDeGuatavita.jpg",
+  "credit": "Masanalv",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:LagunaDeGuatavita.jpg"
+ },
+ "route:walk-playa-cristal": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Playa_Cristal_Santa_Marta_Colombia_-_panoramio.jpg/1280px-Playa_Cristal_Santa_Marta_Colombia_-_panoramio.jpg",
+  "credit": "adelmotrujillo@gmail…",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Playa_Cristal_Santa_Marta_Colombia_-_panoramio.jpg"
  }
 }
