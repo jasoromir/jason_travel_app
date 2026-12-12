@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { TabBar } from './components/Shell'
+import { useApplyTheme } from './lib/theme'
 import Stage from './components/Stage'
 import { lastNav, matchRoute, navigate, savedScroll, useHashRoute } from './lib/router'
 import AreaView from './views/AreaView'
@@ -17,6 +18,7 @@ import Near from './views/Near'
 import Today from './views/Today'
 
 export default function App() {
+  useApplyTheme()
   const { path } = useHashRoute()
   const m = matchRoute(path)
 

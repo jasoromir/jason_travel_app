@@ -105,7 +105,7 @@ export default function Settings() {
                         <span
                           className="mt-[2px] grid size-[18px] shrink-0 place-items-center rounded-[5px] border font-mono text-[10px] transition"
                           style={{
-                            borderColor: on ? 'var(--color-jade)' : 'rgba(231,223,205,.22)',
+                            borderColor: on ? 'var(--color-jade)' : 'rgb(var(--line) / .22)',
                             background: on ? 'var(--color-jade)' : 'transparent',
                             color: '#070d0b',
                           }}

@@ -8,13 +8,13 @@ export const TRAVELLERS = ['Jason', 'Novia'] as const
  * Wed 24 Feb 2027 at 22:00. Change it in Settings and everything re-dates.
  * The route is built around three fixed dates: the Barranquilla Carnival
  * (Batalla de Flores Sat 6 Feb), Tayrona's yearly closure (usually 1–15 Feb —
- * confirm the 2027 dates) and the Ciudad Perdida trek, which is open in February.
+ * confirm the 2027 dates) and the 22:00 flight home on 24 Feb.
  */
 export const DEFAULT_START = '2027-01-28'
 
 /**
- * Bogotá → coffee country → Medellín → Cartagena & the Carnival → Rosario →
- * the Lost City while Tayrona is closed → Minca → Tayrona → Palomino → home.
+ * Bogotá → coffee country → night bus → Medellín & Guatapé → Barranquilla Carnival → Cartagena →
+ * Rosario → five nights in Minca while Tayrona is closed → Tayrona → Palomino → home.
  */
 export const DAYS: DaySpec[] = [
   {
@@ -32,7 +32,7 @@ export const DAYS: DaySpec[] = [
     areaId: 'bogota',
     title: 'One full day in the capital',
     brief:
-      'Monserrate on foot at dawn (free, and the best acclimatisation there is), Paloquemao for breakfast and fruit you have never heard of, the Museo del Oro when it opens, the graffiti tour through La Candelaria, and tejo with beer to finish.',
+      'Monserrate on foot at dawn, Paloquemao for breakfast and fruit you have never heard of, the Museo del Oro, the graffiti tour through La Candelaria, and tejo with beer to finish.',
     connectionIds: ['t-bog-monserrate'],
     routeIds: ['hike-monserrate'],
     sleepPlaceId: 'bog-hostel',
@@ -50,9 +50,10 @@ export const DAYS: DaySpec[] = [
   {
     day: 4,
     areaId: 'eje-cafetero',
-    title: 'Coffee and Filandia (Sunday)',
+    title: 'Coffee and hot springs (Sunday)',
     brief:
-      'Cocora is packed on Sundays, so today is the slow one: yoga on the deck, a few hours on a family finca (pick, pulp, roast, cup — skip it if coffee bores you), then Filandia for the mirador tower and dinner.',
+      'Cocora is packed on Sundays, so today is the slow one: yoga, a few hours on a family coffee finca (skip it if coffee bores you), then the evening session at the Termales de Santa Rosa — volcanic pools under a 170 m waterfall.',
+    connectionIds: ['t-salento-termales'],
     sleepPlaceId: 'sal-hostel',
   },
   {
@@ -60,7 +61,7 @@ export const DAYS: DaySpec[] = [
     areaId: 'eje-cafetero',
     title: 'Valle de Cocora',
     brief:
-      'First Willys jeep at 06:30 on a Monday, when the valley is quiet. Anticlockwise loop: cloud forest and hanging bridges first, hot chocolate with cheese at Acaime, then down through 60-metre wax palms. Tejo in the evening.',
+      'First Willys jeep at 06:30 on a Monday, when the valley is quiet. Anticlockwise loop: cloud forest and hanging bridges first, hot chocolate at Acaime, then down through 60-metre wax palms. Tejo in the evening.',
     connectionIds: ['t-salento-cocora'],
     routeIds: ['hike-cocora'],
     sleepPlaceId: 'sal-hostel',
@@ -68,51 +69,47 @@ export const DAYS: DaySpec[] = [
   {
     day: 6,
     areaId: 'eje-cafetero',
-    title: 'A waterfall, then 70 °C water',
+    title: 'Waterfall, Filandia, night bus',
     brief:
-      'Cascada Santa Rita in the morning — three falls and a cold pool — then the evening session at the Termales de Santa Rosa, volcanic pools under a 170 m waterfall. Pack tonight.',
-    connectionIds: ['t-salento-termales'],
-    routeIds: ['hike-santa-rita'],
-    sleepPlaceId: 'sal-hostel',
+      'Cascada Santa Rita in the morning, check out, the afternoon and dinner in Filandia, then the bus to Pereira and the overnight bus to Medellín (~22:30 → ~05:30). Jumper on — the AC is arctic.',
+    connectionIds: ['c-eje-mde'],
+    routeIds: ['hike-santa-rita', 'road-salento-medellin'],
   },
   {
     day: 7,
     areaId: 'medellin',
-    title: 'North to eternal spring',
+    title: 'Dawn in Medellín, Comuna 13',
     brief:
-      'Taxi to Pereira airport and the 45-minute flight into Olaya Herrera, inside Medellín. Laureles by lunchtime. Salsa class in the evening, then try it out on La 70.',
-    connectionIds: ['c-eje-mde'],
-    routeIds: ['air-pei-mde'],
+      'Off the bus at first light, breakfast and a nap in Laureles. Comuna 13 with a local guide in the afternoon, then the metrocable over the valley as the lights come on.',
+    connectionIds: ['t-mde-comuna13'],
     sleepPlaceId: 'mde-hostel',
   },
   {
     day: 8,
     areaId: 'medellin',
-    title: 'Comuna 13, then cloud forest',
+    title: 'Day trip: Guatapé & El Peñol',
     brief:
-      'Metro to San Javier for a 09:00 Comuna 13 tour with someone who grew up there. Then the metrocables up into Parque Arví, and back down as the valley lights come on. Bandeja paisa, once.',
-    connectionIds: ['t-mde-comuna13', 't-mde-arvi'],
-    routeIds: ['hike-arvi'],
+      'Early bus from Terminal del Norte (~2 h). 740 steps up La Piedra del Peñol before the queues, a boat among the islands, lunch and the painted zócalos of Guatapé, back to Medellín by evening — salsa class in Laureles if you still have legs.',
+    connectionIds: ['c-mde-guatape', 't-guatape-penol'],
+    routeIds: ['road-mde-guatape', 'hike-penol'],
     sleepPlaceId: 'mde-hostel',
   },
   {
     day: 9,
-    areaId: 'cartagena',
-    title: 'Fly to the Caribbean',
+    areaId: 'medellin',
+    title: 'Medellín, then fly to the Carnival',
     brief:
-      'Midday flight from Rionegro to Cartagena — book it early, it is Carnival week. Drop bags in Getsemaní, then the walls at sunset with a shop-bought beer.',
-    connectionIds: ['c-mde-ctg', 'a-ctg-in'],
-    routeIds: ['local-mde-airport', 'air-mde-ctg', 'local-ctg-airport'],
-    sleepPlaceId: 'ctg-hostel',
+      'Real City walking tour of the centre and Plaza Botero, or the metrocable up to Parque Arví. Afternoon free, then the evening flight from Rionegro to Barranquilla.',
+    connectionIds: ['t-mde-arvi', 'c-mde-baq'],
+    routeIds: ['local-mde-airport', 'air-mde-baq'],
+    sleepPlaceId: 'baq-stay',
   },
   {
     day: 10,
     areaId: 'cartagena',
     title: 'Carnival: Batalla de Flores',
     brief:
-      'Door-to-door van at 07:30 to Barranquilla. Drop bags in El Prado, and be in your palco by 11:00 for the Batalla de Flores — floats, marimondas, cumbia and a city covered in cornstarch. Arepa de huevo in the evening.',
-    connectionIds: ['c-ctg-baq'],
-    routeIds: ['road-ctg-baq'],
+      'You are already in Barranquilla. Slow breakfast, then be in your palco by 11:00 for the Batalla de Flores — floats, marimondas, cumbia and a city covered in cornstarch. Arepa de huevo in the evening.',
     sleepPlaceId: 'baq-stay',
   },
   {
@@ -120,15 +117,15 @@ export const DAYS: DaySpec[] = [
     areaId: 'cartagena',
     title: 'Carnival: Gran Parada de Tradición',
     brief:
-      'Slow morning, then the Gran Parada: hundreds of traditional dance groups from all over the coast, no floats. The soul of the Carnival.',
+      'Slow morning (the Carnival museum, if open), then the Gran Parada: hundreds of traditional dance groups from all over the coast, no floats. The soul of the Carnival.',
     sleepPlaceId: 'baq-stay',
   },
   {
     day: 12,
     areaId: 'cartagena',
-    title: 'Back to Cartagena, one soft bed',
+    title: 'To Cartagena, one soft bed',
     brief:
-      'Van back to Cartagena in the morning. A cooking class with a market visit, check into the splurge, plunge pool on the roof, then Getsemaní after dark.',
+      'Van down the coast in the morning (~2 h). A cooking class or a walk on the walls, check into the splurge, plunge pool on the roof, then Getsemaní after dark.',
     connectionIds: ['c-baq-ctg'],
     routeIds: ['road-baq-ctg'],
     sleepPlaceId: 'ctg-lux',
@@ -153,52 +150,24 @@ export const DAYS: DaySpec[] = [
   },
   {
     day: 15,
-    areaId: 'santa-marta',
-    title: 'Boat back, along the coast',
+    areaId: 'rosario',
+    title: 'Dive, or the other islands',
     brief:
-      'Earliest boat back to Cartagena, then the van along the coast to Santa Marta (~4.5 h). Repack into a 6 kg trek bag tonight and leave the rest with the operator.',
-    connectionIds: ['c-rosario-smr'],
-    routeIds: ['boat-rosario-ctg', 'road-ctg-smr'],
-    sleepPlaceId: 'smr-hostel',
+      'The extra island day: a try-dive or two tanks, a boat trip around the archipelago, or simply more of yesterday. Last plankton swim tonight.',
+    sleepPlaceId: 'ros-posada',
   },
   {
     day: 16,
-    areaId: 'ciudad-perdida',
-    title: 'Trek day 1 — into the Sierra',
+    areaId: 'minca',
+    title: 'Islands to the cloud forest',
     brief:
-      'Operator jeep at 09:00 to El Mamey. Lunch, then 8 km and 700 m of climbing to the first camp. River swim before dinner. No signal from here.',
-    connectionIds: ['t-smr-mamey'],
-    routeIds: ['trek-ciudad-perdida'],
-    sleepPlaceId: 'cp-trek',
-  },
-  {
-    day: 17,
-    areaId: 'ciudad-perdida',
-    title: 'Trek day 2 — the long one',
-    brief:
-      '15 km, endless mud, the Kogui village of Mutanyi and three river crossings. Camp by mid-afternoon.',
-    sleepPlaceId: 'cp-trek',
-  },
-  {
-    day: 18,
-    areaId: 'ciudad-perdida',
-    title: 'Trek day 3 — 1 200 steps',
-    brief:
-      'Wade the Buritaca, then the mossy staircase up to Teyuna: 169 terraces at 1 200 m with mist pouring off them. Back down to sleep.',
-    sleepPlaceId: 'cp-trek',
-  },
-  {
-    day: 19,
-    areaId: 'ciudad-perdida',
-    title: 'Trek day 4 — walk out, up to Minca',
-    brief:
-      'Long descent to El Mamey, the best cold beer of your life, jeep back to Santa Marta. Pick up your bags and take the colectivo up to Minca for three nights of recovery.',
-    connectionIds: ['t-smr-minca'],
-    routeIds: ['road-perdida-smr', 'road-smr-minca'],
+      'The long one: earliest boat back, the van along the coast to Santa Marta (~4.5 h), and a taxi up to Minca for five nights. Dinner at the finca and an early night.',
+    connectionIds: ['c-rosario-smr'],
+    routeIds: ['boat-rosario-ctg', 'road-ctg-smr', 'road-smr-minca'],
     sleepPlaceId: 'minca-finca',
   },
   {
-    day: 20,
+    day: 17,
     areaId: 'minca',
     title: 'Waterfall pools and a water-powered mill',
     brief:
@@ -207,25 +176,43 @@ export const DAYS: DaySpec[] = [
     sleepPlaceId: 'minca-finca',
   },
   {
-    day: 21,
+    day: 18,
     areaId: 'minca',
-    title: 'Rest, or Cerro Kennedy',
+    title: 'Cerro Kennedy at sunrise',
     brief:
-      'A rest day for trek legs. If you still have energy, the 03:00 jeep to Cerro Kennedy for sunrise at 3 080 m; otherwise birds at dawn and a hammock.',
+      'Alarm at 03:00, jeep to La Tagua, three hours walking in the dark for sunrise at 3 080 m over Pico Colón. Back by noon, sleep in the afternoon. (Too much? Swap for Cascada Escondida.)',
+    connectionIds: ['t-minca-tagua'],
+    routeIds: ['hike-cerro-kennedy'],
     sleepPlaceId: 'minca-finca',
   },
   {
-    day: 22,
+    day: 19,
+    areaId: 'minca',
+    title: 'Birds, cacao and Los Pinos',
+    brief:
+      'A gentle day: birding at dawn, a cacao tour where you make your own chocolate, and Los Pinos viewpoint for sunset over Santa Marta and the sea.',
+    sleepPlaceId: 'minca-finca',
+  },
+  {
+    day: 20,
+    areaId: 'minca',
+    title: 'A day down at the coast',
+    brief:
+      'Down to the sea for the day: a two-tank dive out of Taganga, or a boat to Playa Cristal for the clearest snorkelling in the area. Back up to Minca for the last night.',
+    sleepPlaceId: 'minca-finca',
+  },
+  {
+    day: 21,
     areaId: 'tayrona',
     title: 'To the gates of Tayrona',
     brief:
-      'Colectivo down to Santa Marta and the Palomino bus to El Zaino (~2.5 h). Sleep at a lodge by the gate so you are first in tomorrow. Tayrona should have reopened on the 16th — check.',
+      'Colectivo down to Santa Marta and the Palomino bus to El Zaino (~2.5 h). Sleep at a lodge by the gate so you are first in tomorrow. Tayrona usually reopens on the 16th — check.',
     connectionIds: ['t-smr-zaino'],
     routeIds: ['road-smr-minca', 'road-smr-tayrona'],
     sleepPlaceId: 'tay-lodge',
   },
   {
-    day: 23,
+    day: 22,
     areaId: 'tayrona',
     title: 'Into Tayrona, hammock on a rock',
     brief:
@@ -234,7 +221,7 @@ export const DAYS: DaySpec[] = [
     sleepPlaceId: 'tay-hammock',
   },
   {
-    day: 24,
+    day: 23,
     areaId: 'tayrona',
     title: 'Pueblito, a waterfall, and east',
     brief:
@@ -244,7 +231,7 @@ export const DAYS: DaySpec[] = [
     sleepPlaceId: 'pal-cabana',
   },
   {
-    day: 25,
+    day: 24,
     areaId: 'tayrona',
     title: 'Float the Río Palomino',
     brief:
@@ -252,11 +239,19 @@ export const DAYS: DaySpec[] = [
     sleepPlaceId: 'pal-cabana',
   },
   {
+    day: 25,
+    areaId: 'tayrona',
+    title: 'Palomino: surf and yoga',
+    brief:
+      'Beach yoga in the morning, a beginner surf lesson, and the sunset at the river mouth.',
+    sleepPlaceId: 'pal-cabana',
+  },
+  {
     day: 26,
     areaId: 'tayrona',
     title: 'Palomino: nothing scheduled',
     brief:
-      'Beach, hammock, surf lesson or yoga. A Kogui community visit if you want one, arranged through the community.',
+      'Beach and hammock. A half day at Costeño Beach, or a Kogui community visit arranged through the community, if you want one.',
     sleepPlaceId: 'pal-cabana',
   },
   {
@@ -282,7 +277,7 @@ export const TOTAL_DAYS = DAYS.length
 
 /**
  * [day, placeId, start?, end?, note?, budgetOverride?, status?]
- * The budget override exists so a multi-day item — the trek, a 4-night finca —
+ * The budget override exists so a multi-day item — a 5-night finca —
  * is only charged to the budget once instead of on every day it appears.
  * Status 'idea' marks an alternative rather than a commitment.
  */
@@ -295,107 +290,101 @@ const SEEDS: Seed[] = [
   [2, 'bog-monserrate', '06:00', '08:30', 'Walk up — free. Funicular down if the knees complain.'],
   [2, 'bog-paloquemao', '09:30', '11:00', 'Caldo de costilla for breakfast'],
   [2, 'bog-oro', '11:30', '13:30', 'Offering Room last · closed Mondays (today is a Friday)'],
-  [2, 'bog-candelaria', '15:00', '18:00', 'Graffiti tour + chicha at Chorro de Quevedo'],
   [2, 'bog-ajiaco', '13:45', '14:45'],
+  [2, 'bog-candelaria', '15:00', '18:00', 'Graffiti tour + chicha at Chorro de Quevedo'],
   [2, 'bog-tejo', '19:00', '21:00', 'Gunpowder and beer'],
   [2, 'bog-chorrera', '07:00', '17:00', 'ALTERNATIVE: a 590 m waterfall instead of the city', undefined, 'idea'],
 
   // ── Eje Cafetero ──
-  [3, 'sal-hostel', '15:00', undefined, '4 nights. Bus from Pereira drops at the plaza.'],
+  [3, 'sal-hostel', '15:00', undefined, '3 nights. Bus from Pereira drops at the plaza.'],
   [3, 'sal-trucha', '18:30', '20:00'],
   [4, 'sal-yoga', '07:30', '09:00'],
   [4, 'sal-coffee', '09:30', '13:00', 'Optional if coffee is not your thing'],
-  [4, 'sal-filandia', '15:00', '20:00', 'Dinner at Helena Adentro'],
+  [4, 'sal-termales', '15:00', '21:00', 'Buy the BALNEARIO ticket, not Hotel Termales'],
+  [4, 'sal-horse', '14:00', '17:00', 'Instead of the termales if you want to move', undefined, 'idea'],
   [5, 'sal-cocora', '06:30', '13:30', 'ANTICLOCKWISE. First Willys at 06:30. Monday = quiet.'],
   [5, 'sal-tejo', '19:00', '21:00'],
-  [6, 'sal-santa-rita', '07:30', '10:30', 'Swim under the middle fall'],
-  [6, 'sal-termales', '15:00', '21:00', 'Buy the BALNEARIO ticket, not Hotel Termales'],
-  [4, 'sal-horse', '14:00', '17:00', 'Instead of Filandia if you want to move', undefined, 'idea'],
-  [6, 'sal-balsaje', '08:00', '13:00', 'ALTERNATIVE to Santa Rita', undefined, 'idea'],
-  [6, 'sal-barbas', '06:00', '10:00', 'Swap for Santa Rita if you want howler monkeys instead', undefined, 'idea'],
+  [6, 'sal-santa-rita', '07:30', '10:30', 'Swim under the middle fall, then check out'],
+  [6, 'sal-filandia', '13:00', '19:30', 'Bags with you. Dinner at Helena Adentro.'],
+  [6, 'sal-balsaje', '08:00', '13:00', 'ALTERNATIVE morning to Santa Rita', undefined, 'idea'],
 
-  // ── Medellín ──
-  [7, 'mde-hostel', '12:00', undefined, '2 nights in Laureles'],
-  [7, 'mde-salsa', '19:00', '23:00'],
-  [8, 'mde-comuna13', '09:00', '13:00', 'Casa Kolacho or Zippy — book direct'],
-  [8, 'mde-arvi', '14:00', '18:30', 'Line L does not run on Mondays (today is a Thursday)'],
-  [8, 'mde-metrocable', '18:30', '19:30', 'Ride line K back down as the lights come on', 0],
-  [8, 'mde-food', '20:00', '21:30'],
-  [8, 'mde-realcity', '09:30', '13:30', 'ALTERNATIVE morning: the centre instead of Comuna 13', undefined, 'idea'],
-  [8, 'gua-penol', '08:00', '18:00', 'Dropped on purpose — here only if you change your mind', undefined, 'idea'],
+  // ── Medellín & Guatapé ──
+  [7, 'mde-hostel', '07:00', undefined, '2 nights in Laureles. Ask for early check-in or bag drop.'],
+  [7, 'mde-comuna13', '14:00', '17:30', 'Casa Kolacho or Zippy — book direct'],
+  [7, 'mde-metrocable', '18:00', '19:00', 'Ride line J or K at dusk', 0],
+  [7, 'mde-food', '20:00', '21:30'],
+  [8, 'gua-penol', '09:00', '10:30', '740 steps before the queues'],
+  [8, 'gua-boat', '11:00', '12:00'],
+  [8, 'gua-zocalos', '12:30', '15:30', 'Lunch on the plaza'],
+  [8, 'gua-quad', '13:00', '15:00', 'Instead of the village afternoon', undefined, 'idea'],
+  [8, 'mde-salsa', '20:00', '22:30', 'Back by ~18:30; class at 20:00'],
+  [9, 'mde-realcity', '09:30', '13:30', 'Book online'],
+  [9, 'mde-arvi', '09:00', '13:00', 'ALTERNATIVE: cloud forest instead of the centre', undefined, 'idea'],
+  [9, 'mde-paragliding', '08:00', '12:00', 'ALTERNATIVE: fly over the valley', undefined, 'idea'],
+  [9, 'baq-stay', '21:30', undefined, '3 nights. BOOK NOW — Carnival.'],
 
-  // ── Cartagena & the Carnival ──
-  [9, 'ctg-hostel', '15:00', undefined],
-  [9, 'ctg-walled', '17:00', '19:00', 'Beer from the shop, not Café del Mar'],
-  [9, 'ctg-getsemani', '20:00', '23:00', 'If you still have energy', undefined, 'idea'],
-  [10, 'baq-stay', '10:00', undefined, '2 nights. BOOK NOW — Carnival.'],
+  // ── Barranquilla Carnival & Cartagena ──
   [10, 'baq-batalla', '11:00', '18:00', 'Palco by 11:00. Cornstarch-proof clothes.'],
   [10, 'baq-arepa', '19:00', '20:00'],
   [11, 'baq-museo', '09:00', '10:30', 'Slow morning, if it is open', undefined, 'idea'],
   [11, 'baq-parada', '11:00', '17:00'],
-  [11, 'baq-puerto-colombia', '17:30', '19:30', 'Sunset at the pier, if you still have legs', undefined, 'idea'],
   [11, 'baq-arepa', '18:00', '19:00', undefined, 0],
-  [12, 'ctg-food', '11:00', '14:00', 'Cooking class with a market visit (Bazurto is best at dawn)'],
-  [12, 'ctg-lux', '15:00', undefined, '★ THE SPLURGE'],
+  [11, 'baq-puerto-colombia', '17:30', '19:30', 'Sunset at the pier, if you still have legs', undefined, 'idea'],
+  [12, 'ctg-walled', '11:00', '13:00', 'Walls and old town before the heat peaks'],
+  [12, 'ctg-food', '13:30', '16:00', 'Cooking class with a market visit'],
+  [12, 'ctg-lux', '16:00', undefined, '★ THE SPLURGE'],
   [12, 'ctg-getsemani', '20:00', '23:00'],
   [12, 'ctg-salsa', '18:00', '19:30', 'Champeta class', undefined, 'idea'],
-  [12, 'ctg-palenque', '08:00', '14:00', 'ALTERNATIVE to the cooking class — needs an early van back', undefined, 'idea'],
-  [12, 'ctg-playa-blanca', '08:00', '15:00', 'Fallback beach day if plans change', undefined, 'idea'],
-  [12, 'ctg-sanfelipe', '16:00', '17:30', 'Late afternoon, when it cools', undefined, 'idea'],
+  [12, 'ctg-sanfelipe', '16:30', '17:30', 'Late afternoon, when it cools', undefined, 'idea'],
 
   // ── Islas del Rosario ──
-  [13, 'ros-posada', '10:00', undefined, '2 nights. CASH for everything.'],
+  [13, 'ros-posada', '10:00', undefined, '3 nights. CASH for everything.'],
   [13, 'ros-snorkel', '11:00', '14:00'],
   [13, 'ros-biolum', '19:30', '21:30', 'Close to new moon — good timing'],
   [14, 'ros-hammock-day', '08:00', '16:00'],
   [14, 'ros-kayak', '16:00', '18:00'],
-  [14, 'ros-dive', '08:00', '12:00', 'Try-dive or two tanks if you want one', undefined, 'idea'],
-
-  // ── Santa Marta ──
-  [15, 'smr-hostel', '19:00', undefined, 'Pack ≤6 kg for the trek. Leave the rest at the operator office.'],
-
-  // ── Ciudad Perdida ──
-  [16, 'cp-trek', '09:00', '17:00', 'Jeep + 8 km to the first camp. Full package price charged here.'],
-  [16, 'cp-river', '16:30', '17:30'],
-  [17, 'cp-trek', '06:30', '15:00', '15 km. The long day.', 0],
-  [17, 'cp-mutanyi', '11:00', '12:00', 'Ask before every photo'],
-  [18, 'cp-trek', '05:30', '16:00', undefined, 0],
-  [18, 'cp-teyuna', '07:00', '10:00', 'Ask the guide to go up before the other groups'],
-  [19, 'cp-trek', '06:00', '13:00', 'Walk out', 0],
-  [19, 'minca-finca', '17:00', undefined, '3 nights. Mototaxi up before dark.'],
-  [19, 'minca-lazyc', '19:00', '20:30'],
+  [15, 'ros-dive', '08:00', '12:00', 'Try-dive or two tanks'],
+  [15, 'ros-oceanario', '13:30', '17:00', 'Or another lazy afternoon', undefined, 'idea'],
+  [15, 'ros-biolum', '19:30', '21:00', 'One more time', 0],
 
   // ── Minca ──
-  [20, 'minca-yoga', '07:00', '08:30'],
-  [20, 'minca-pozoazul', '08:45', '11:00', 'Free, and empty before 09:00'],
-  [20, 'minca-victoria', '13:00', '15:30'],
-  [20, 'minca-marinka', '16:00', '18:00'],
-  [21, 'minca-birds', '06:00', '09:00', 'Gentle — trek legs'],
-  [21, 'minca-cacao', '15:00', '17:00'],
-  [21, 'minca-kennedy', '03:30', '12:00', 'Only if the legs have recovered', undefined, 'idea'],
-  [21, 'minca-escondida', '09:00', '13:00', 'Short, easy alternative', undefined, 'idea'],
+  [16, 'minca-finca', '19:00', undefined, '5 nights. Taxi up from Santa Marta.'],
+  [17, 'minca-yoga', '07:00', '08:30'],
+  [17, 'minca-pozoazul', '08:45', '11:00', 'Free, and empty before 09:00'],
+  [17, 'minca-victoria', '13:00', '15:30'],
+  [17, 'minca-marinka', '16:00', '18:00'],
+  [17, 'minca-lazyc', '19:00', '20:30'],
+  [18, 'minca-kennedy', '03:30', '12:00', 'Jeep to La Tagua booked the night before'],
+  [18, 'minca-escondida', '09:00', '13:00', 'Easier alternative to Cerro Kennedy', undefined, 'idea'],
+  [19, 'minca-birds', '06:00', '09:00'],
+  [19, 'minca-cacao', '11:00', '13:00'],
+  [19, 'minca-lospinos', '16:30', '19:00', 'Mototaxi up, torch for the way down'],
+  [19, 'minca-bike', '08:00', '12:00', 'Downhill to the coast instead of birds', undefined, 'idea'],
+  [20, 'smr-taganga-dive', '07:30', '14:00', 'Two tanks — book the day before'],
+  [20, 'smr-playa-cristal', '08:00', '15:00', 'ALTERNATIVE: snorkel the clearest bay', undefined, 'idea'],
+  [20, 'smr-ceviche', '15:00', '17:00', 'On the Camellín before going back up'],
 
   // ── Tayrona & Palomino ──
-  [22, 'tay-lodge', '13:00', undefined, 'Check the 2027 reopening date and buy the entrance online'],
-  [23, 'tay-coast', '08:00', '12:00', 'First through the gate'],
-  [23, 'tay-arrecifes', '09:15', '09:45', 'Look, do not swim'],
-  [23, 'tay-piscina', '12:00', '14:00', 'The only safe swim in the park'],
-  [23, 'tay-hammock', '14:00', undefined, 'Mirador hut. CASH.'],
-  [23, 'tay-cabo-beach', '15:30', '18:00', 'Swim once the day-trippers leave'],
-  [24, 'tay-pueblito', '07:00', '11:30', 'Exit via Calabazo — no backtracking'],
-  [24, 'tay-valencia', '12:30', '15:00', 'Get off the bus, swim, get back on'],
-  [24, 'pal-cabana', '16:30', undefined, '4 nights'],
-  [24, 'pal-fish', '18:30', '20:00'],
+  [21, 'tay-lodge', '13:00', undefined, 'Check the reopening date and buy the entrance online'],
+  [22, 'tay-coast', '08:00', '12:00', 'First through the gate'],
+  [22, 'tay-arrecifes', '09:15', '09:45', 'Look, do not swim'],
+  [22, 'tay-piscina', '12:00', '14:00', 'The only safe swim in the park'],
+  [22, 'tay-hammock', '14:00', undefined, 'Mirador hut. CASH.'],
+  [22, 'tay-cabo-beach', '15:30', '18:00', 'Swim once the day-trippers leave'],
+  [23, 'tay-pueblito', '07:00', '11:30', 'Exit via Calabazo — no backtracking'],
+  [23, 'tay-valencia', '12:30', '15:00', 'Get off the bus, swim, get back on'],
+  [23, 'pal-cabana', '16:30', undefined, '5 nights'],
+  [23, 'pal-fish', '18:30', '20:00'],
+  [24, 'pal-tubing', '09:00', '13:00'],
+  [24, 'pal-beach', '17:00', '18:30', 'Sunset — snow peaks if it is clear'],
   [25, 'pal-yoga', '07:00', '08:30'],
-  [25, 'pal-tubing', '09:00', '13:00'],
-  [25, 'pal-beach', '17:00', '18:30', 'Sunset — snow peaks if it is clear'],
-  [26, 'pal-surf', '08:00', '10:00'],
+  [25, 'pal-surf', '09:00', '11:00'],
   [26, 'pal-costeno', '11:00', '17:00', 'A half day at the surf camp down the coast', undefined, 'idea'],
   [26, 'pal-kogui', '14:00', '18:00', 'Arrange through the community, not an agency', undefined, 'idea'],
-  [26, 'smr-taganga-dive', '07:00', '15:00', 'A long day trip back west, only if you miss the water', undefined, 'idea'],
   [27, 'pal-beach', '06:00', '07:30', 'Sunrise for the snow peaks', 0],
   [27, 'pal-fish', '18:30', '20:00', 'Last dinner on the coast'],
 ]
+
 export const SEED_ITEMS: ItineraryItem[] = SEEDS.map(
   ([day, placeId, start, end, note, budget, status], i) => ({
     id: `s${i}-d${day}-${placeId}`,

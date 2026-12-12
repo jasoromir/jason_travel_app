@@ -47,10 +47,10 @@ export default function Photo({
         className={`relative overflow-hidden ${rounded} ${className}`}
         style={{
           aspectRatio: ratio,
-          background: `linear-gradient(${angle}deg, ${color}2e, #0b1512 62%), radial-gradient(circle at ${
+          background: `linear-gradient(${angle}deg, ${color}2e, var(--color-ink-800) 62%), radial-gradient(circle at ${
             30 + (h % 40)
           }% ${20 + (h % 30)}%, ${color}44, transparent 60%)`,
-          border: '1px solid rgb(231 223 205 / 0.08)',
+          border: '1px solid rgb(var(--line) / 0.08)',
         }}
       >
         <div className="topo absolute inset-0 opacity-40" />
@@ -82,7 +82,7 @@ export default function Photo({
       />
       <div
         className="pointer-events-none absolute inset-0"
-        style={{ boxShadow: 'inset 0 0 0 1px rgb(231 223 205 / 0.1), inset 0 -50px 60px -40px rgb(7 13 11 / 0.95)' }}
+        style={{ boxShadow: 'inset 0 0 0 1px rgb(var(--line) / 0.1), inset 0 -50px 60px -40px rgb(var(--deep) / 0.95)' }}
       />
       {showCredit && ref.credit && (
         <div className="pointer-events-none absolute right-1.5 bottom-1 max-w-[70%] truncate font-mono text-[8px] text-bone-100/45">

@@ -9,7 +9,6 @@ import { Chip, Eyebrow } from '../components/ui'
 import { AREAS, AREA_MAP } from '../data/areas'
 import { DAYS, TRIP_NAME } from '../data/itinerary'
 import { PLACE_MAP } from '../data/places'
-import { ROUTE_MAP } from '../data/routes'
 import { CONNECTION_MAP, MODE_META } from '../data/transport'
 import type { Connection, LngLat, RoutePath } from '../data/types'
 import { currentDay, daysUntil, fmtDay, hrs } from '../lib/format'
@@ -109,8 +108,6 @@ export default function Overview() {
       .map((c) => CONNECTION_MAP[c])
       .filter((c): c is Connection => !!c && (c.kind === 'intercity' || c.kind === 'airport'))
     const out = connectionRoutes(conns, picks)
-    const trek = ROUTE_MAP['trek-ciudad-perdida']
-    if (trek) out.push(trek)
     return out
   }, [picks])
 
@@ -198,7 +195,7 @@ export default function Overview() {
                 <button type="button" onClick={() => navigate(`/area/${a.id}`)} className="relative flex w-full items-center gap-3 py-2 text-left">
                   <span
                     className="tabnum relative z-[1] grid size-[44px] shrink-0 place-items-center rounded-full font-display text-[18px]"
-                    style={{ background: a.color, color: '#070d0b', boxShadow: `0 0 0 4px #070d0b, 0 0 18px ${a.color}66` }}
+                    style={{ background: a.color, color: '#070d0b', boxShadow: `0 0 0 4px var(--color-ink-900), 0 0 18px ${a.color}66` }}
                   >
                     {ai + 1}
                   </span>
@@ -225,8 +222,8 @@ export default function Overview() {
                         onClick={() => navigate(`/day/${d.day}`)}
                         className="relative flex w-full items-center gap-2.5 rounded-xl border px-2.5 py-2 text-left transition active:scale-[0.99]"
                         style={{
-                          borderColor: isToday ? a.color : 'rgba(231,223,205,.07)',
-                          background: isToday ? `${a.color}1f` : 'rgba(16,31,26,.55)',
+                          borderColor: isToday ? a.color : 'rgb(var(--line) / .07)',
+                          background: isToday ? `${a.color}1f` : 'rgb(var(--surf3) / .55)',
                         }}
                       >
                         <span className="absolute top-1/2 -left-[34px] h-[2px] w-[26px]" style={{ background: `${a.color}40` }} />

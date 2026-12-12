@@ -29,8 +29,8 @@ export function Chip({
         size === 'sm' ? 'px-2 py-[3px] text-[10px]' : 'px-2.5 py-1 text-[11px]'
       } ${onClick ? 'active:scale-95 cursor-pointer' : ''}`}
       style={{
-        borderColor: active ? c : 'rgba(231,223,205,.16)',
-        background: active ? `${c}26` : 'rgba(231,223,205,.04)',
+        borderColor: active ? c : 'rgb(var(--line) / .16)',
+        background: active ? `${c}26` : 'rgb(var(--line) / .04)',
         color: active ? c : 'var(--color-bone-300)',
         boxShadow: active ? `0 0 0 1px ${c}44, 0 0 14px ${c}26` : 'none',
       }}
@@ -128,7 +128,7 @@ export function Meter({
   max,
   color = '#d9a13c',
   height = 6,
-  track = 'rgba(231,223,205,.08)',
+  track = 'rgb(var(--line) / .08)',
 }: {
   value: number
   max: number
@@ -216,7 +216,7 @@ export function Btn({
       ? { background: color, color: '#070d0b', boxShadow: `0 6px 22px -10px ${color}` }
       : variant === 'outline'
         ? { border: `1px solid ${color}66`, color, background: `${color}12` }
-        : { color: 'var(--color-bone-300)', background: 'rgba(231,223,205,.06)' }
+        : { color: 'var(--color-bone-300)', background: 'rgb(var(--line) / .06)' }
   return (
     <button type={type} onClick={onClick} disabled={disabled} className={`${base} ${className}`} style={style}>
       {children}

@@ -180,7 +180,7 @@ export default function Today() {
                     style={{
                       width: on ? 26 : 8,
                       background: on ? c : `${c}55`,
-                      boxShadow: d.day === live ? `0 0 0 2px #070d0b, 0 0 0 3px ${c}` : 'none',
+                      boxShadow: d.day === live ? `0 0 0 2px var(--color-ink-900), 0 0 0 3px ${c}` : 'none',
                     }}
                   />
                 )

@@ -23,6 +23,14 @@
       rel="stylesheet"
     />
     <title>Ruta Salvaje · Colombia</title>
+    <script>
+      // pick the theme before the first paint, so light mode never flashes dark
+      try {
+        var t = (JSON.parse(localStorage.getItem('ruta-salvaje-v1') || '{}').state || {}).theme || 'auto'
+        if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

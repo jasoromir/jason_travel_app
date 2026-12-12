@@ -305,8 +305,8 @@ function RouteInner({ route }: { route: RoutePath }) {
                     <div
                       className="flex gap-3 overflow-hidden rounded-2xl border p-2.5 transition"
                       style={{
-                        borderColor: on ? 'rgba(240,200,119,.5)' : 'rgb(231 223 205 / 0.1)',
-                        background: on ? 'rgba(240,200,119,.08)' : 'rgb(11 21 18 / 0.5)',
+                        borderColor: on ? 'rgba(240,200,119,.5)' : 'rgb(var(--line) / 0.1)',
+                        background: on ? 'rgba(240,200,119,.08)' : 'rgb(var(--surf) / 0.5)',
                       }}
                     >
                       <div className="w-[76px] shrink-0">

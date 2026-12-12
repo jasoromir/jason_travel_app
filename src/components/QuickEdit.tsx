@@ -110,9 +110,9 @@ export default function QuickEdit({ item, onClose }: { item: ItineraryItem; onCl
                     onClick={() => updateItem(item.id, { status: s.id })}
                     className="rounded-xl py-2.5 text-[11.5px] font-medium transition active:scale-95"
                     style={{
-                      background: on ? s.color : 'rgb(231 223 205 / 0.05)',
+                      background: on ? s.color : 'rgb(var(--line) / 0.05)',
                       color: on ? '#070d0b' : 'var(--color-bone-300)',
-                      border: `1px solid ${on ? s.color : 'rgb(231 223 205 / 0.12)'}`,
+                      border: `1px solid ${on ? s.color : 'rgb(var(--line) / 0.12)'}`,
                     }}
                   >
                     {s.label}
@@ -267,7 +267,7 @@ export default function QuickEdit({ item, onClose }: { item: ItineraryItem; onCl
                     onClick={() => updateItem(item.id, { day: d.day })}
                     className="tabnum w-[44px] shrink-0 rounded-xl border py-2 transition active:scale-90"
                     style={{
-                      borderColor: on ? c : 'rgb(231 223 205 / 0.12)',
+                      borderColor: on ? c : 'rgb(var(--line) / 0.12)',
                       background: on ? `${c}33` : 'transparent',
                     }}
                   >

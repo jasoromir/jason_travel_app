@@ -46,6 +46,57 @@
   --radius-card: 18px;
 }
 
+/*
+ * Light theme: same tokens, paper instead of ink. Everything that used to be a
+ * hard-coded rgba() now reads one of the --line / --deep / --surf triplets, so
+ * flipping data-theme on <html> repaints the whole app.
+ */
+:root {
+  --line: 231 223 205;
+  --hi: 246 241 228;
+  --deep: 7 13 11;
+  --surf: 11 21 18;
+  --surf2: 30 55 46;
+  --surf3: 16 31 26;
+  --halo: #070d0b;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-ink-900: #f3eee2;
+  --color-ink-800: #ebe4d3;
+  --color-ink-700: #e2d9c4;
+  --color-ink-600: #d6ccb3;
+  --color-ink-500: #c6baa0;
+  --color-ink-400: #ad9f82;
+  --color-bone-100: #13201a;
+  --color-bone-200: #26362f;
+  --color-bone-300: #46564e;
+  --color-bone-400: #626d66;
+  --color-brass: #b07818;
+  --color-brass-soft: #94600f;
+  --color-clay: #b4471f;
+  --color-jade: #1f7a5a;
+  --color-lagoon: #1c7893;
+  --color-orchid: #7a52a3;
+  --color-rose: #b03c60;
+  --color-slate: #55686b;
+  --line: 28 44 37;
+  --hi: 255 255 255;
+  --deep: 250 247 239;
+  --surf: 255 252 245;
+  --surf2: 255 255 255;
+  --surf3: 255 253 247;
+  --halo: #f8f4ea;
+}
+:root[data-theme='light'] .card {
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 12px 30px -20px rgb(20 32 27 / 0.45);
+}
+:root[data-theme='light'] .grain::after {
+  opacity: 0.03;
+}
+
 @layer base {
   :root {
     color-scheme: dark;
@@ -150,16 +201,16 @@
 
 /* hairline card, journal-ish */
 .card {
-  background: linear-gradient(168deg, rgb(30 55 46 / 0.75), rgb(11 21 18 / 0.9));
-  border: 1px solid rgb(231 223 205 / 0.09);
+  background: linear-gradient(168deg, rgb(var(--surf2) / 0.75), rgb(var(--surf) / 0.9));
+  border: 1px solid rgb(var(--line) / 0.09);
   border-radius: var(--radius-card);
   box-shadow:
-    0 1px 0 rgb(246 241 228 / 0.05) inset,
+    0 1px 0 rgb(var(--hi) / 0.05) inset,
     0 18px 40px -24px rgb(0 0 0 / 0.9);
 }
 
 .hairline {
-  border-color: rgb(231 223 205 / 0.1);
+  border-color: rgb(var(--line) / 0.1);
 }
 
 /* stitched divider like a journal seam */
@@ -168,8 +219,8 @@
   background-image: linear-gradient(
     to right,
     transparent,
-    rgb(231 223 205 / 0.22) 12%,
-    rgb(231 223 205 / 0.22) 88%,
+    rgb(var(--line) / 0.22) 12%,
+    rgb(var(--line) / 0.22) 88%,
     transparent
   );
   mask-image: repeating-linear-gradient(to right, #000 0 7px, transparent 7px 12px);
@@ -243,7 +294,7 @@
 
 .maplibregl-ctrl-attrib,
 .maplibregl-ctrl-attrib a {
-  background: rgb(7 13 11 / 0.6) !important;
+  background: rgb(var(--deep) / 0.6) !important;
   color: var(--color-bone-400) !important;
   font-size: 9px !important;
   font-family: var(--font-mono);
@@ -254,15 +305,15 @@
 }
 
 .maplibregl-ctrl-group {
-  background: rgb(11 21 18 / 0.82) !important;
-  border: 1px solid rgb(231 223 205 / 0.12) !important;
+  background: rgb(var(--surf) / 0.82) !important;
+  border: 1px solid rgb(var(--line) / 0.12) !important;
   border-radius: 12px !important;
   overflow: hidden;
   backdrop-filter: blur(8px);
 }
 
 .maplibregl-ctrl-group button + button {
-  border-top: 1px solid rgb(231 223 205 / 0.1) !important;
+  border-top: 1px solid rgb(var(--line) / 0.1) !important;
 }
 
 .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
@@ -326,7 +377,7 @@
   text-align: left;
   line-height: 1.1;
   color: var(--color-bone-100);
-  text-shadow: 0 1px 2px #070d0b, 0 0 6px #070d0b, 0 0 12px #070d0b;
+  text-shadow: 0 1px 2px var(--halo), 0 0 6px var(--halo), 0 0 12px var(--halo);
 }
 .pin-label b {
   font: 600 12px/1.1 var(--font-sans);

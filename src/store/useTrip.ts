@@ -26,6 +26,9 @@ interface TripState {
   bookings: Record<string, Booking>
   setBooking: (key: string, patch: Partial<Booking>) => void
   hiddenCategories: CategoryId[]
+  /** light / dark / follow the phone */
+  theme: 'auto' | 'light' | 'dark'
+  setTheme: (t: 'auto' | 'light' | 'dark') => void
   baseMap: BaseMap
   seenIntro: boolean
   checks: Record<string, boolean>
@@ -73,6 +76,7 @@ export const useTrip = create<TripState>()(
       copPerEur: 4500,
       bookings: {},
       hiddenCategories: [],
+      theme: 'auto',
       baseMap: 'atlas',
       seenIntro: false,
       checks: {},
@@ -92,6 +96,7 @@ export const useTrip = create<TripState>()(
 
       setStartDate: (iso) => set({ startDate: iso }),
       setCopPerUsd: (n) => set({ copPerUsd: n > 0 ? n : 4100 }),
+      setTheme: (theme) => set({ theme }),
       setCopPerEur: (n) => set({ copPerEur: n > 0 ? n : 4500 }),
       setBooking: (key, patch) =>
         set((s) => {
@@ -173,17 +178,18 @@ export const useTrip = create<TripState>()(
     }),
     {
       name: 'ruta-salvaje-v1',
-      version: 3,
+      version: 4,
       /**
        * v2 reversed the route and grew from 24 to 26 days; v3 is the booked
        * 28-day trip (28 Jan – 24 Feb 2027, Carnival + Rosario, home from
-       * Palomino). Each time every stored item points at the wrong day, so reset
+       * Palomino); v4 drops Ciudad Perdida for Medellín, Minca and Rosario days
+       * and the night bus. Each time every stored item points at the wrong day, so reset
        * the plan and dates but keep what you typed: expenses, checklists, photos
        * and the shortlist.
        */
       migrate: (state, from) => {
         const s = state as Partial<TripState>
-        if (from >= 3) return s as TripState
+        if (from >= 4) return s as TripState
         return { ...s, items: SEED_ITEMS, startDate: DEFAULT_START } as TripState
       },
     },

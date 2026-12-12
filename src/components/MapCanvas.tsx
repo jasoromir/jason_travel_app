@@ -1,3 +1,4 @@
+import { useEffectiveTheme } from '../lib/theme'
 import { Map as MlMap, Marker, NavigationControl, type GeoJSONSource } from 'maplibre-gl'
 import '../lib/maplibre-setup'
 import { useEffect, useMemo, useRef, type CSSProperties } from 'react'
@@ -115,13 +116,13 @@ function markerEl(m: MapMarker) {
     el.innerHTML = `<span style="
       display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
       padding:3px 7px;border-radius:99px;
-      background:rgba(7,13,11,.86);border:1px solid ${m.color}88;
+      background:rgb(var(--deep) / .86);border:1px solid ${m.color}88;
       color:${m.color};font-family:'IBM Plex Mono',monospace;font-size:10px;
-      letter-spacing:.02em;box-shadow:0 2px 10px rgba(7,13,11,.8);
+      letter-spacing:.02em;box-shadow:0 2px 10px rgb(var(--deep) / .8);
       backdrop-filter:blur(6px);
     ">${m.glyph} ${m.chip}</span>`
   } else if (rank === 0) {
-    el.innerHTML = `<span style="display:block;width:10px;height:10px;border-radius:99px;background:${m.color};box-shadow:0 0 0 3px rgba(7,13,11,.75), 0 0 14px ${m.color}"></span>`
+    el.innerHTML = `<span style="display:block;width:10px;height:10px;border-radius:99px;background:${m.color};box-shadow:0 0 0 3px rgb(var(--deep) / .75), 0 0 14px ${m.color}"></span>`
   } else {
     const ring = m.pulse
       ? `<span style="position:absolute;inset:0;border-radius:99px;border:1.5px solid ${m.color};animation:pulse-ring 2.6s ease-out infinite"></span>`
@@ -133,8 +134,8 @@ function markerEl(m: MapMarker) {
           position:relative;display:grid;place-items:center;
           width:100%;height:100%;border-radius:99px;
           background:radial-gradient(circle at 32% 26%, ${m.color}, ${m.color}bb 62%, ${m.color}66);
-          border:1.5px solid rgba(246,241,228,.72);
-          box-shadow:0 3px 12px rgba(7,13,11,.85), 0 0 18px ${m.color}55;
+          border:1.5px solid rgb(var(--hi) / .72);
+          box-shadow:0 3px 12px rgb(var(--deep) / .85), 0 0 18px ${m.color}55;
           color:#070d0b;font-size:${wide ? 12 : rank === 2 ? 16 : 12}px;font-weight:700;line-height:1;
           font-family:'IBM Plex Mono',monospace;
         ">${m.glyph}</span>
@@ -178,6 +179,7 @@ export default function MapCanvas({
   const latest = useRef({ routes, markers, center, zoom, fit, fitPadding })
   latest.current = { routes, markers, center, zoom, fit, fitPadding }
   const baseMap = useTrip((s) => s.baseMap)
+  const theme = useEffectiveTheme()
 
   const markerKey = useMemo(
     () =>
@@ -359,7 +361,7 @@ export default function MapCanvas({
     const m = map.current
     if (!m || !ready.current) return
     const want: Record<BaseMap, string[]> = {
-      atlas: ['base-atlas', 'base-atlas-labels'],
+      atlas: theme === 'light' ? ['base-atlas-light', 'base-atlas-light-labels'] : ['base-atlas', 'base-atlas-labels'],
       terrain: ['base-terrain'],
       satellite: ['base-satellite'],
     }
@@ -367,7 +369,7 @@ export default function MapCanvas({
       if (m.getLayer(id)) m.setLayoutProperty(id, 'visibility', want[baseMap].includes(id) ? 'visible' : 'none')
     }
   }
-  useEffect(applyBase, [baseMap])
+  useEffect(applyBase, [baseMap, theme])
 
   // ── markers ───────────────────────────────────────────────────
   useEffect(() => {

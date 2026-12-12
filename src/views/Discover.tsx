@@ -430,7 +430,7 @@ function IdeaCard({
           aria-label={on ? 'Remove from shortlist' : 'Add to shortlist'}
           className="grid size-10 shrink-0 place-items-center rounded-full border transition active:scale-90"
           style={{
-            borderColor: on ? '#f0c877' : 'rgba(231,223,205,.18)',
+            borderColor: on ? '#f0c877' : 'rgb(var(--line) / .18)',
             background: on ? '#f0c87722' : 'transparent',
             color: on ? '#f0c877' : 'var(--color-bone-400)',
             boxShadow: on ? '0 0 18px rgba(240,200,119,.35)' : 'none',

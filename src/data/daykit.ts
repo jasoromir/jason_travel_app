@@ -33,57 +33,74 @@ export const HEADS_UP: Record<number, HeadsUp[]> = {
   ],
   3: [
     { kind: 'fly', text: 'BOG → PEI this morning. Domestic: be at the airport 1.5 h before.' },
-    { kind: 'cash', text: 'Salento has ATMs on the plaza, but they run dry at weekends — take enough in Bogotá.' },
+    { kind: 'cash', text: 'Salento ATMs run dry at weekends — take enough in Bogotá.' },
   ],
-  4: [{ kind: 'book', text: 'Book the 06:30 Willys to Cocora for tomorrow at the plaza tonight.' }],
+  4: [
+    { kind: 'pack', text: 'Swimwear and a towel for the termales tonight.' },
+    { kind: 'book', text: 'Book the 06:30 Willys to Cocora for tomorrow at the plaza.' },
+  ],
   5: [
     { kind: 'early', text: 'First Willys at 06:30 from the plaza.' },
-    { kind: 'pack', text: 'Rain shell, mud shoes, ~10 000 COP pp for the private farm crossings and Acaime.' },
+    { kind: 'book', text: 'Buy or reserve tomorrow night\'s Pereira → Medellín bus (ask your hostel, or at the Pereira terminal).' },
   ],
-  6: [{ kind: 'pack', text: 'Swimwear and a towel for Santa Rita and the termales. Pack tonight — flight tomorrow.' }],
-  7: [{ kind: 'fly', text: 'PEI → EOH (Olaya Herrera, inside Medellín). Small plane: check the bag allowance.' }],
+  6: [
+    { kind: 'pack', text: 'Check out this morning — bags with you all day. Night bus: jumper, socks, snacks, water.' },
+    { kind: 'safety', text: 'On the night bus keep passport, phone and cards on your body, not in the overhead rack.' },
+    { kind: 'early', text: 'Check the last Salento/Filandia → Pereira bus (~18:00–19:00) so you do not miss the connection.' },
+  ],
+  7: [
+    { kind: 'safety', text: 'Arriving before daylight: wait in the terminal until ~06:00, then a taxi or Uber.' },
+    { kind: 'book', text: 'Book tomorrow\'s salsa class and check Guatapé bus times.' },
+  ],
   8: [
-    { kind: 'book', text: 'Confirm tomorrow\'s MDE → CTG flight — it leaves from Rionegro, ~1 h away.' },
-    { kind: 'safety', text: 'Comuna 13 is fine by day with a guide; don\'t wander off the tour route.' },
+    { kind: 'early', text: 'Bus to Guatapé from Terminal del Norte from ~06:00 — be up El Peñol before the queues.' },
+    { kind: 'cash', text: 'El Peñol entrance, boats and tuk-tuks are cash.' },
   ],
   9: [
-    { kind: 'fly', text: 'Flight from Rionegro (MDE): leave Laureles 2.5 h before departure.' },
-    { kind: 'book', text: 'Book tomorrow\'s 07:30 van to Barranquilla today.' },
+    { kind: 'fly', text: 'Evening flight MDE → BAQ from Rionegro: leave Laureles 2.5 h before departure.' },
+    { kind: 'pack', text: 'Carnival kit in the hand luggage: clothes you can ruin, hat, sunscreen, the palco tickets.' },
   ],
   10: [
-    { kind: 'early', text: 'Van at 07:30 — roads into Barranquilla close around the parade.' },
-    { kind: 'pack', text: 'Clothes you can ruin (cornstarch and foam), hat, sunscreen, water, the palco tickets.' },
+    { kind: 'early', text: 'Roads around the Vía 40 close in the morning — be in your palco by 11:00.' },
     { kind: 'safety', text: 'Phone in a front pocket, little cash, no jewellery. Crowds are huge.' },
   ],
   11: [{ kind: 'safety', text: 'Same rules as yesterday: phone in a front pocket, little cash.' }],
-  12: [{ kind: 'book', text: 'Confirm tomorrow\'s 08:30 boat from La Bodeguita with the posada, and the earliest return on the 11th.' }],
+  12: [
+    { kind: 'book', text: 'Book this morning\'s van to Cartagena last night; confirm tomorrow\'s 08:30 boat with the posada.' },
+    { kind: 'cash', text: 'Withdraw enough cash in Cartagena for three island days — no ATM out there.' },
+  ],
   13: [
-    { kind: 'cash', text: 'Take cash for both island days — no ATM, cards rarely work. Port fee is paid in cash at the dock.' },
+    { kind: 'cash', text: 'Port fee in cash at the dock; islands run on cash.' },
     { kind: 'tide', text: 'No sunscreen or repellent in the plankton lagoon tonight.' },
   ],
   14: [{ kind: 'tide', text: 'A day of nothing. Reef-safe sunscreen; the sun is brutal on the water.' }],
   15: [
-    { kind: 'early', text: 'Earliest boat back, then the van to Santa Marta (~4.5 h).' },
-    { kind: 'book', text: 'Message the trek operator: you arrive tonight; confirm pickup time tomorrow.' },
-    { kind: 'pack', text: 'Repack: ≤ 6 kg for the trek. Leave the rest at the operator office.' },
+    { kind: 'book', text: 'Confirm tomorrow\'s EARLIEST boat back and book the van Cartagena → Santa Marta from the dock.' },
+    { kind: 'tide', text: 'No flying within 18 h of diving — fine, tomorrow is by road.' },
   ],
   16: [
-    { kind: 'signal', text: 'No signal for four days from El Mamey. Download offline maps and tell home.' },
-    { kind: 'cash', text: 'Cash for drinks and snacks at the camps (~100 000 COP pp).' },
+    { kind: 'early', text: 'First boat back, then ~4.5 h along the coast and 45 min up to Minca.' },
+    { kind: 'safety', text: 'If you reach Santa Marta after dark, sleep there and go up to Minca in the morning.' },
   ],
-  17: [{ kind: 'signal', text: 'No signal. Long, muddy day — start early with the group.' }],
-  18: [{ kind: 'early', text: 'Ask the guide to reach Teyuna before the other groups.' }],
-  19: [{ kind: 'pack', text: 'Pick up your bags at the operator office before the colectivo to Minca.' }],
-  21: [{ kind: 'book', text: 'Check the Tayrona reopening date and buy tomorrow\'s entrance online. Book the Cabo San Juan hammock for the 19th.' }],
-  22: [
+  17: [{ kind: 'book', text: 'Book the 03:00 jeep to La Tagua for Cerro Kennedy tomorrow (through your finca).' }],
+  18: [
+    { kind: 'early', text: 'Alarm 03:00. Headlamp, warm layer, water, snacks — it is cold on top.' },
+    { kind: 'signal', text: 'Little or no signal on the mountain.' },
+  ],
+  19: [{ kind: 'book', text: 'Book tomorrow\'s Taganga dive (or the Playa Cristal boat) and the transport down.' }],
+  20: [
+    { kind: 'book', text: 'Check the Tayrona reopening date and buy tomorrow\'s entrance online. Reserve the Cabo San Juan hammock for the 18th.' },
+    { kind: 'tide', text: 'Diving today — bring your certification card if you have one.' },
+  ],
+  21: [
     { kind: 'cash', text: 'Tayrona: cash for hammocks, food and lockers inside the park. Passport for the gate.' },
     { kind: 'safety', text: 'Sandflies at dusk — long sleeves and repellent.' },
   ],
-  23: [
+  22: [
     { kind: 'early', text: 'Through the gate at 08:00, before the buses arrive.' },
     { kind: 'tide', text: 'Swim only at La Piscina and Cabo San Juan. Arrecifes kills people every year.' },
   ],
-  24: [{ kind: 'cash', text: '~5 000 COP pp for Quebrada Valencia.' }],
+  23: [{ kind: 'cash', text: '~5 000 COP pp for Quebrada Valencia.' }],
   26: [{ kind: 'book', text: 'Book the driver to Santa Marta airport for the 24th at 08:30 with your hotel.' }],
   27: [
     { kind: 'book', text: 'Online check-in for tomorrow\'s domestic flight and for the 22:00 flight home.' },
@@ -123,8 +140,14 @@ export const WEATHER_AT: Record<string, [number, number]> = {
 
 /** Days where the chapter's centre is the wrong place to forecast. */
 export const WEATHER_DAY_AT: Record<number, [number, number]> = {
+  6: [-75.6083, 4.7187],
+  8: [-75.159, 6.232],
+  9: [-75.5932, 6.2452],
   10: [-74.8015, 10.9965],
   11: [-74.8015, 10.9965],
+  12: [-75.547, 10.42],
+  20: [-74.205, 11.235],
+  23: [-73.5688, 11.2565],
   24: [-73.5688, 11.2565],
   25: [-73.5688, 11.2565],
   26: [-73.5688, 11.2565],

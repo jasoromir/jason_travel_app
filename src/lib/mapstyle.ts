@@ -26,6 +26,19 @@ export const BASE_STYLE: StyleSpecification = {
       tileSize: 256,
       maxzoom: 16,
     },
+    atlasLight: {
+      type: 'raster',
+      tiles: [ESRI('Canvas/World_Light_Gray_Base')],
+      tileSize: 256,
+      maxzoom: 16,
+      attribution: '© Esri · HERE · Garmin · © OpenStreetMap contributors',
+    },
+    atlasLightLabels: {
+      type: 'raster',
+      tiles: [ESRI('Canvas/World_Light_Gray_Reference')],
+      tileSize: 256,
+      maxzoom: 16,
+    },
     terrain: {
       type: 'raster',
       tiles: ['a', 'b', 'c'].map((s) => `https://${s}.tile.opentopomap.org/{z}/{x}/{y}.png`),
@@ -61,6 +74,21 @@ export const BASE_STYLE: StyleSpecification = {
       paint: { 'raster-opacity': 1, 'raster-saturation': -1, 'raster-brightness-min': 0.42, 'raster-contrast': 0.2 },
     },
     {
+      id: 'base-atlas-light',
+      type: 'raster',
+      source: 'atlasLight',
+      layout: { visibility: 'none' },
+      paint: { 'raster-opacity': 1, 'raster-saturation': 0.15, 'raster-contrast': 0.05, 'raster-hue-rotate': 20 },
+    },
+    {
+      id: 'base-atlas-light-labels',
+      type: 'raster',
+      source: 'atlasLightLabels',
+      layout: { visibility: 'none' },
+      maxzoom: 10.5,
+      paint: { 'raster-opacity': 0.95 },
+    },
+    {
       id: 'base-terrain',
       type: 'raster',
       source: 'terrain',
@@ -77,7 +105,7 @@ export const BASE_STYLE: StyleSpecification = {
   ],
 }
 
-export const BASE_LAYERS = ['base-atlas', 'base-atlas-labels', 'base-terrain', 'base-satellite'] as const
+export const BASE_LAYERS = ['base-atlas', 'base-atlas-labels', 'base-atlas-light', 'base-atlas-light-labels', 'base-terrain', 'base-satellite'] as const
 
 export function routeFeature(r: RoutePath): Feature {
   return {

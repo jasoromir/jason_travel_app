@@ -14,9 +14,10 @@ import { navigate } from '../lib/router'
 import { pickedOption } from '../lib/scene'
 import { useMapScene } from '../store/useMap'
 import { useTrip } from '../store/useTrip'
+import { THEME_META } from '../lib/theme'
 
 /** Places that are bookings even though they are not beds. */
-const BOOKABLE_PLACES = ['cp-trek', 'baq-batalla', 'baq-parada', 'mde-comuna13', 'ros-biolum']
+const BOOKABLE_PLACES = ['baq-batalla', 'baq-parada', 'mde-comuna13', 'mde-salsa', 'ros-dive', 'minca-kennedy', 'smr-taganga-dive']
 
 interface Bookable {
   key: string
@@ -75,7 +76,7 @@ export default function Kit() {
   return (
     <>
       <TopSlot>
-        <TopBar title="Kit" sub="Bookings · money · help · words" />
+        <TopBar title="Kit" sub="Bookings · money · help · words" right={<ThemeSwitch />} />
       </TopSlot>
       <Page>
         {/* converter */}
@@ -272,5 +273,28 @@ function Converter({
         </div>
       )}
     </Card>
+  )
+}
+
+function ThemeSwitch() {
+  const theme = useTrip((s) => s.theme)
+  const setTheme = useTrip((s) => s.setTheme)
+  return (
+    <div className="flex overflow-hidden rounded-full border border-bone-100/15 bg-ink-700/70" role="radiogroup" aria-label="Theme">
+      {(['light', 'auto', 'dark'] as const).map((t) => (
+        <button
+          key={t}
+          type="button"
+          role="radio"
+          aria-checked={theme === t}
+          aria-label={THEME_META[t].label}
+          onClick={() => setTheme(t)}
+          className="grid h-8 w-9 place-items-center font-mono text-[14px] transition"
+          style={{ background: theme === t ? 'var(--color-brass)' : 'transparent', color: theme === t ? '#070d0b' : 'var(--color-bone-300)' }}
+        >
+          {THEME_META[t].glyph}
+        </button>
+      ))}
+    </div>
   )
 }

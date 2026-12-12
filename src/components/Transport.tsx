@@ -62,7 +62,7 @@ function Comfort({ n }: { n: number }) {
         <span
           key={i}
           className="size-[4px] rounded-full"
-          style={{ background: i <= n ? 'var(--color-bone-300)' : 'rgb(231 223 205 / 0.18)' }}
+          style={{ background: i <= n ? 'var(--color-bone-300)' : 'rgb(var(--line) / 0.18)' }}
         />
       ))}
     </span>
@@ -89,8 +89,8 @@ export function OptionRow({
     <div
       className="overflow-hidden rounded-xl border transition"
       style={{
-        borderColor: picked ? `${m.color}88` : 'rgb(231 223 205 / 0.1)',
-        background: picked ? `${m.color}12` : 'rgb(11 21 18 / 0.5)',
+        borderColor: picked ? `${m.color}88` : 'rgb(var(--line) / 0.1)',
+        background: picked ? `${m.color}12` : 'rgb(var(--surf) / 0.5)',
       }}
     >
       <div className="flex items-start gap-2.5 p-2.5">
@@ -131,7 +131,7 @@ export function OptionRow({
             aria-label={picked ? 'Chosen' : 'Choose this option'}
             className="grid size-7 shrink-0 place-items-center rounded-full border transition active:scale-90"
             style={{
-              borderColor: picked ? m.color : 'rgb(231 223 205 / 0.2)',
+              borderColor: picked ? m.color : 'rgb(var(--line) / 0.2)',
               background: picked ? m.color : 'transparent',
               color: picked ? '#070d0b' : 'var(--color-bone-400)',
             }}

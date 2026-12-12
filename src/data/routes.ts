@@ -618,7 +618,7 @@ export const ROUTES: RoutePath[] = [
     id: 'trek-ciudad-perdida',
     name: 'Ciudad Perdida trek — Teyuna',
     kind: 'hike',
-    areaId: 'ciudad-perdida',
+    areaId: 'minca',
     difficulty: 'epic',
     distanceKm: 46,
     ascentM: 2300,
@@ -693,7 +693,7 @@ export const ROUTES: RoutePath[] = [
     id: 'walk-playa-cristal',
     name: 'Playa Cristal & Bahía Concha',
     kind: 'hike',
-    areaId: 'santa-marta',
+    areaId: 'minca',
     difficulty: 'easy',
     distanceKm: 2,
     ascentM: 40,
@@ -1548,6 +1548,17 @@ export const ROUTES: RoutePath[] = [
       [-74.1469, 4.7016],
     ],
     notes: 'Avianca / LATAM, many daily. Take one landing by mid-afternoon for the 22:00 flight home.',
+  },
+  {
+    id: 'air-mde-baq',
+    name: 'Medellín → Barranquilla',
+    kind: 'flight',
+    hours: 1.25,
+    coords: [
+      [-75.4231, 6.1645],
+      [-74.7808, 10.8896],
+    ],
+    notes: 'Avianca / LATAM / JetSMART from Rionegro (MDE), several daily.',
   },
 ]
 
